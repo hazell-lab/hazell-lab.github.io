@@ -4,7 +4,7 @@ import { byId, headerOffset, scrollBehavior } from './env';
 import { closeMenu } from './menu';
 
 /** scroll to an element below the header, and move keyboard focus there too */
-export function scrollToTarget(target: HTMLElement, hash: string): void {
+function scrollToTarget(target: HTMLElement, hash: string): void {
   const top = hash === '#home' || hash === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - headerOffset();
   window.scrollTo({ top, behavior: scrollBehavior() });
 

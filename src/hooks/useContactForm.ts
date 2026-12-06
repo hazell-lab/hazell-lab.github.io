@@ -21,7 +21,7 @@ type Action =
   | { type: 'sent' }
   | { type: 'failed' };
 
-export const emptyValues: ContactValues = { name: '', email: '', subject: '', message: '' };
+const emptyValues: ContactValues = { name: '', email: '', subject: '', message: '' };
 
 export const initialContactState: ContactState = { values: emptyValues, errors: {}, status: 'idle', sentBy: '' };
 
