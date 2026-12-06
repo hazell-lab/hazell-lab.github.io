@@ -49,7 +49,7 @@ export const projects: Project[] = [
     type: 'Front-end portfolio project with a live API',
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Axios', 'Vitest', 'TMDB API'],
     links: {
-      demo: 'https://streamix-hazim.netlify.app',
+      demo: 'https://hazell-lab.github.io/Streamix/',
       code: 'https://github.com/hazell-lab/Streamix',
     },
     cover: {
@@ -273,16 +273,16 @@ tests/              50 unit tests with a fake audio element`,
     category: 'web',
     featured: true,
     summary:
-      'A responsive electronics store built as a React single page app, with routed shop, product, bag, wishlist and checkout pages. Search, filters and sorting live in the URL, products can be compared side by side, and the demo checkout validates Malaysian phone numbers and postcodes. 91 Vitest tests and 44 Playwright browser tests run on every push with GitHub Actions.',
+      'A responsive electronics store built as a React single page app, with routed shop, product, bag, wishlist and checkout pages. Search, filters and sorting live in the URL, products can be compared side by side, and the demo checkout validates Malaysian phone numbers and postcodes. Every product page is pre-rendered with its own link preview, and 105 Vitest tests and 44 Playwright browser tests run on every push with GitHub Actions.',
     lede:
       'A responsive e-commerce front end for a fictional electronics shop. I first built it in plain JavaScript, then rebuilt it in React and Vite with real routes, reusable components, custom hooks and an automated test suite.',
-    figure: { value: '91', label: 'Vitest tests' },
-    tests: { count: 91, tool: 'Vitest' },
-    role: 'Solo project: design, front-end code and tests',
+    figure: { value: '105', label: 'Vitest tests' },
+    tests: { count: 105, tool: 'Vitest' },
+    role: 'Solo project: design, front-end code, tests and deployment',
     type: 'React front-end portfolio project',
-    stack: ['React', 'Vite', 'React Router', 'Context API', 'Vitest', 'React Testing Library', 'Playwright', 'axe-core', 'ESLint', 'GitHub Actions', 'localStorage'],
+    stack: ['React', 'Vite', 'React Router', 'Context API', 'Vitest', 'React Testing Library', 'Playwright', 'axe-core', 'ESLint', 'GitHub Actions', 'GitHub Pages', 'localStorage'],
     links: {
-      demo: 'https://hazstore-ecommerce.netlify.app',
+      demo: 'https://hazell-lab.github.io/haz-store/',
       code: 'https://github.com/hazell-lab/haz-store',
     },
     cover: {
@@ -309,6 +309,8 @@ tests/              50 unit tests with a fake audio element`,
       'The shop and product pages are code-split with `React.lazy`, so they only download when you visit them.',
       'After every route change, focus moves to the new page heading, and drawers keep the Tab key inside and close with Escape.',
       'Product images are WebP, the font is self-hosted and preloaded, and a small Vite plugin builds the sitemap from the product catalog.',
+      'Another Vite plugin **pre-renders a page for every product** at build time, with its own title, description, link preview tags and schema.org Product data, so search engines and link previews see the product without running JavaScript.',
+      'A strict **Content Security Policy** allows only files from the shop itself, with the one inline theme script allowed by its hash. A unit test fails if that script changes without the hash being updated.',
       '**ESLint** with the React hooks rules and **Prettier** keep the code consistent; fixing what ESLint found removed several effects that set state and caused extra renders.',
     ],
     decisions: [
@@ -321,6 +323,10 @@ tests/              50 unit tests with a fake audio element`,
         decision: 'The filters are read from and written to the URL query, so links, bookmarks and the back button all restore the same results.',
       },
       {
+        challenge: 'GitHub Pages serves the shop from `/haz-store/` and has no rewrites, so deep links like `/haz-store/shop` would return a 404.',
+        decision: 'The build reads a base path that the router, images, font preload and robots.txt all follow, and writes `404.html` as a copy of the app so any deep link still opens the right page.',
+      },
+      {
         challenge: 'A missing product image would make the shop look broken.',
         decision: 'A placeholder image is shown instead, so the page never shows a broken image.',
       },
@@ -331,13 +337,13 @@ tests/              50 unit tests with a fake audio element`,
         '44 **Playwright** tests run against the production build on a desktop and a phone screen: every page opens from its own link, filters and the back button, the bag drawer and its focus trap, the mobile filter sheet, the demo checkout, and an **axe-core** accessibility check of 10 pages in light and dark. The axe check found buttons whose accessible names did not match their visible text, which I fixed.',
       ],
       stats: [
-        { value: '91', label: 'Vitest tests across 14 files' },
+        { value: '105', label: 'Vitest tests across 16 files' },
         { value: '44', label: 'Playwright tests' },
         { value: '89%', label: 'of lines covered' },
       ],
       notes: [
-        'I last ran them on 24 November 2026: all 91 Vitest tests passed, and the Playwright tests had 87 passed and 1 skipped (the mobile filter sheet test on the desktop screen).',
-        'GitHub Actions runs lint, the format check, the tests with coverage, the build and the browser tests on every push and pull request.',
+        'I last ran them on 7 December 2026: all 105 Vitest tests passed, and the Playwright tests had 87 passed and 1 skipped (the mobile filter sheet test on the desktop screen).',
+        'GitHub Actions runs lint, the format check, the tests with coverage, the build and the browser tests on every push and pull request, and a second workflow publishes the shop to GitHub Pages.',
       ],
     },
     gallery: {

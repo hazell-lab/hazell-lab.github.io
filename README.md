@@ -235,9 +235,9 @@ Then drop the `dist` folder (not the project folder) onto **Deploys** in the Net
 
 | Project | Type | Stack | Links |
 |---|---|---|---|
-| Streamix | Web (featured) | React, TypeScript, Vite, Tailwind, Vitest | [Demo](https://streamix-hazim.netlify.app) · [Code](https://github.com/hazell-lab/Streamix) |
+| Streamix | Web (featured) | React, TypeScript, Vite, Tailwind, Vitest | [Demo](https://hazell-lab.github.io/Streamix/) · [Code](https://github.com/hazell-lab/Streamix) |
 | WaveMusic | Web (featured) | HTML, CSS, JavaScript, Media Session API | [Demo](https://hazell-lab.github.io/wavemusic/) · [Code](https://github.com/hazell-lab/wavemusic) |
-| HazStore | Web (featured) | React, Vite, React Router, Vitest, Playwright | [Demo](https://hazstore-ecommerce.netlify.app) · [Code](https://github.com/hazell-lab/haz-store) |
+| HazStore | Web (featured) | React, Vite, React Router, Vitest, Playwright | [Demo](https://hazell-lab.github.io/haz-store/) · [Code](https://github.com/hazell-lab/haz-store) |
 | HazFocus | Web (featured) | HTML, CSS, JavaScript | [Demo](https://hazell-lab.github.io/haz-focus/) · [Code](https://github.com/hazell-lab/haz-focus) |
 | HazCast | Web | HTML, CSS, JavaScript, Open-Meteo API | [Demo](https://hazell-lab.github.io/Haz-Cast/) · [Code](https://github.com/hazell-lab/Haz-Cast) |
 | Yes, Halal | Mobile (team final year project) | Flutter, Dart, Node.js, Firestore | — |
