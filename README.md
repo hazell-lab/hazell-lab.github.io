@@ -6,7 +6,7 @@ My personal portfolio: an editorial, responsive site with light and dark themes 
 
 ![Portfolio home page on desktop](docs/screenshots/01-hero-desktop-light.png)
 
-> Software Engineering student at German-Malaysian Institute (GMI) and aspiring front-end developer. I build responsive, accessible web interfaces with React, TypeScript and JavaScript.
+> Software Engineering student at German-Malaysian Institute (GMI) and front-end developer. I build responsive, accessible web interfaces with React, TypeScript and JavaScript.
 > **Available for internship: 11 January – 14 May 2027.**
 
 ---

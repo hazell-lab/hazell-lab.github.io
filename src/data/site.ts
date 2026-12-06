@@ -5,12 +5,12 @@ export const person: Person = {
   name: 'Hazim Aqil',
   firstName: 'Hazim',
   lastName: 'Aqil',
-  title: 'Software Engineering Student / Aspiring Front-End Developer',
+  title: 'Software Engineering Student / Front-End Developer',
   location: 'Melaka, Malaysia',
   timeZone: 'Asia/Kuala_Lumpur',
   email: 'mdhazim.aqil@gmail.com',
   summary:
-    'Software Engineering student at German-Malaysian Institute and aspiring front-end developer who builds responsive, accessible web apps with React and TypeScript.',
+    'Software Engineering student at German-Malaysian Institute and front-end developer who builds responsive, accessible web apps with React and TypeScript.',
   availability: {
     label: '11 January – 14 May 2027',
     from: '2027-01-11',

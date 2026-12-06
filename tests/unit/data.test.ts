@@ -83,7 +83,7 @@ describe('profile', () => {
   });
 
   it('uses the agreed title', () => {
-    expect(person.title).toBe('Software Engineering Student / Aspiring Front-End Developer');
+    expect(person.title).toBe('Software Engineering Student / Front-End Developer');
   });
 
   it('has a nav item for every home section and safe social links', () => {
