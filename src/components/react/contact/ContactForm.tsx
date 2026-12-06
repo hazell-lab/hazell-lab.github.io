@@ -1,11 +1,13 @@
 // the contact form, sent to netlify forms in the background.
 // success is only shown after netlify answers ok. locally there is no netlify, so the
 // request fails and the form says so, with the email address as the way to reach me.
-// without javascript the same form still posts to netlify the normal way.
+// without javascript the same form still posts to netlify the normal way, and the browser's
+// own required and email checks stay on until react takes over, so it never posts empty.
 import { useRef } from 'react';
 import { fieldLimits, type ContactField } from '@/lib/validation';
 import { contactFormName } from '@/services/contact';
 import { useContactForm } from '@/hooks/useContactForm';
+import { useIsClient } from '@/hooks/useIsClient';
 import { FormField } from './FormField';
 import { Icon } from '../ui/Icon';
 
@@ -13,6 +15,7 @@ type FieldElement = HTMLInputElement & HTMLTextAreaElement;
 
 export function ContactForm({ email }: { email: string }) {
   const { state, change, submit } = useContactForm();
+  const isClient = useIsClient();
   const honeypot = useRef<HTMLInputElement>(null);
   const fields = useRef<Partial<Record<ContactField, FieldElement | null>>>({});
   const bind = (field: ContactField) => (element: FieldElement | null) => {
@@ -36,7 +39,7 @@ export function ContactForm({ email }: { email: string }) {
       name={contactFormName}
       method="POST"
       action="/"
-      noValidate
+      noValidate={isClient}
       onSubmit={async (event) => {
         event.preventDefault();
         const invalid = await submit(honeypot.current?.value ?? '');

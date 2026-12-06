@@ -2,6 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderToString } from 'react-dom/server';
 import { ContactForm } from '@/components/react/contact/ContactForm';
 
 const email = 'me@example.com';
@@ -14,6 +15,17 @@ async function fillIn(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe('ContactForm', () => {
+  it('keeps the browser checks on until react runs, so it never posts empty', () => {
+    // before hydration the plain html form posts to netlify, so required fields must block it
+    const html = renderToString(<ContactForm email={email} />);
+    expect(html).not.toMatch(/novalidate/i);
+    expect(html).toMatch(/required/);
+
+    // once react runs, its own validation takes over from the browser's
+    const { container } = render(<ContactForm email={email} />);
+    expect(container.querySelector('form')).toHaveAttribute('novalidate');
+  });
+
   it('shows every error on submit, links it to its field and focuses the first one', async () => {
     const user = userEvent.setup();
     const fetchMock = vi.spyOn(globalThis, 'fetch');
