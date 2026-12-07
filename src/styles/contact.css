@@ -2,41 +2,6 @@
    13. contact
 ========================= */
 
-.section-contact {
-  background: #1b1b1d;
-  color: #f3f1ec;
-  /* inside this block the colours flip, so the end of the page feels like a full stop */
-  --ink: #f3f1ec;
-  --ink-2: rgba(243, 241, 236, 0.74);
-  --ink-3: rgba(243, 241, 236, 0.6);
-  --rule: rgba(243, 241, 236, 0.16);
-  --rule-strong: rgba(243, 241, 236, 0.8);
-  --on-ink: #1b1b1d;
-  --accent: #8fa0ff;
-  --on-accent: #0d1340;
-  --success: #6fcf8f;
-  --surface: transparent;
-}
-
-[data-theme="dark"] .section-contact {
-  background: #ece9e3;
-  color: #1b1b1d;
-  --ink: #1b1b1d;
-  --ink-2: rgba(27, 27, 29, 0.76);
-  --ink-3: rgba(27, 27, 29, 0.68);
-  --rule: rgba(27, 27, 29, 0.16);
-  --rule-strong: rgba(27, 27, 29, 0.85);
-  --on-ink: #ece9e3;
-  --accent: #2a44c4;
-  --on-accent: #ffffff;
-  --success: #2a6e43;
-}
-
-.section-contact ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
 .section-contact .section-head {
   margin-bottom: 0;
 }

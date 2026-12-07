@@ -1,0 +1,88 @@
+/* =========================
+   stats band
+========================= */
+
+.stats {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+.stats-title {
+  display: block;
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  padding-bottom: 18px;
+  border-bottom: var(--hairline);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: var(--space-5);
+  border-left: var(--hairline);
+}
+
+.stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+/* the number sits above its label, while the label stays first in the html */
+.stat-value {
+  order: -1;
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 2rem + 5vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.stat:nth-child(2) .stat-value {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.stat-label {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.stat-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+
+@media (max-width: 960px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-7);
+  }
+
+  .stat:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 340px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

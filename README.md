@@ -18,6 +18,7 @@ My personal portfolio: an editorial, responsive site with light and dark themes 
 - **A page for every project**: nine case studies built from one data file, with overview, team role, features, a "How the front end works" section (checked against each project's source code), architecture, challenges and decisions, testing, screenshots and what I learned. A section only appears when there is real content for it.
 - **Live repository panel** (React island): project pages with a public repository show its last push, main language and a commit history link, read from the GitHub REST API. It starts as a plain link, shows a loading note, handles rate limits and errors, caches answers for 30 minutes and cancels the request if you leave.
 - **Screenshot gallery** (React island) on the native `<dialog>`: arrow buttons and keys, Esc or the backdrop to close, page scroll locked while open, focus back to the button that opened it.
+- **Stats band and "How I work"**: the totals under the hero (projects, tests, live demos, CGPA) are worked out from the project data and count up once when they scroll into view; screen readers, no JavaScript and reduced motion get the final numbers straight away. Four rising step cards show the process behind every project: plan, build, test, ship.
 - **Skills connected to projects**: front-end skills first, tools and supporting knowledge after. Each skill shows the numbers of the projects that use it, and a `site` tag where this portfolio itself uses it. No percentage bars.
 - **Light and dark themes** (React island) that follow the system setting, can be switched by hand, are saved in localStorage and load without a flash.
 - **Contact form** (React island) on Netlify Forms with a spam honeypot, per-field errors linked to their fields, a sending state, a 15 second time limit, and a success message only when Netlify really accepted the message. Without JavaScript the same form posts to Netlify the normal way.
@@ -71,7 +72,7 @@ src/data/*.ts  ──►  src/lib/*.ts (pure helpers)  ──►  src/components
   - `http.ts`: `fetchWithTimeout`, which combines a time limit with the caller's abort signal.
   - `github.ts`: validates the API answer before use, and caches it in sessionStorage.
   - `contact.ts`: posts to Netlify Forms.
-- **`src/scripts/`** keeps the small vanilla parts that need no React: menu, scroll progress and active section, reveal on scroll, and the clock. `main.ts` starts each one on its own.
+- **`src/scripts/`** keeps the small vanilla parts that need no React: menu, scroll progress and active section, reveal on scroll, the stats count-up, and the clock. `main.ts` starts each one on its own.
 - **`src/pages/projects/[slug].astro`** builds one page per project with `getStaticPaths`, so adding a project to `projects.ts` adds its page, card, filter count, sitemap entry and links automatically.
 
 ## Folder structure
@@ -85,7 +86,7 @@ portfolio/
 ├── src/
 │   ├── assets/images/         images optimised at build time (projects, case, people)
 │   ├── components/
-│   │   ├── home/              Hero, About, Skills, Projects, Education, Experience, Contact
+│   │   ├── home/              Hero, Stats, About, Skills, Projects, Process, Education, Experience, Contact
 │   │   ├── layout/            BaseHead, Header, Footer
 │   │   ├── project/           CaseIntro, CaseSection, CaseGallery, CasePager
 │   │   ├── react/             islands: ThemeToggle, projects/, contact/, ui/

@@ -51,6 +51,12 @@ const hrefFor = (id: string) => (onHome ? `#${id}` : `/#${id}`);
     </nav>
 
     <div class="nav-tools">
+      <!-- the main call to action, always one click from the contact form -->
+      <a class="nav-cta" href={hrefFor('contact')}>
+        <span>Let's talk</span>
+        <span class="nav-cta-icon" aria-hidden="true"><Icon name="arrow" /></span>
+      </a>
+
       <!-- a react island, hydrated once the browser is idle so react stays off the critical path.
            the label always names the theme you will switch to -->
       <ThemeToggle client:idle />

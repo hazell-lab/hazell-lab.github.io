@@ -1,0 +1,36 @@
+---
+// how i work: four steps from idea to live demo, set as cards that rise like a staircase.
+import SectionHead from '@/components/ui/SectionHead.astro';
+import { processSteps } from '@/data/profile';
+import { pad } from '@/lib/projects';
+---
+
+<section class="section section-process" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <SectionHead num="04" eyebrow="How I work" titleId="process-title" split>
+      From idea to <em>live demo</em>
+      <Fragment slot="subtitle">
+        The same four steps sit behind every project above, from the first sketch to the deploy.
+      </Fragment>
+    </SectionHead>
+
+    <ol class="process-steps">
+      {
+        processSteps.map((step, index) => (
+          <li class="process-step reveal" data-delay={index * 110}>
+            <span class="process-num" aria-hidden="true">
+              {pad(index + 1)}
+            </span>
+            <h3 class="process-title">{step.title}</h3>
+            <p class="process-text">{step.text}</p>
+            <ul class="process-tools" aria-label={`Tools for ${step.title.toLowerCase()}`}>
+              {step.tools.map((tool) => (
+                <li>{tool}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

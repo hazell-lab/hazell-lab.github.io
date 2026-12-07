@@ -1,0 +1,113 @@
+/* =========================
+   how i work
+========================= */
+
+/* four cobalt cards, each a step taller than the last, standing on one baseline */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.process-step {
+  --rise: 0px;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(330px + var(--rise));
+  padding: var(--space-5);
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+}
+
+.process-step:nth-child(2) { --rise: 56px; }
+.process-step:nth-child(3) { --rise: 112px; }
+.process-step:nth-child(4) { --rise: 168px; }
+
+.process-step:hover,
+.js .process-step.reveal.visible:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 40px -24px color-mix(in srgb, var(--accent) 80%, black);
+}
+
+.process-num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.process-title {
+  margin: auto 0 var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px dashed color-mix(in srgb, var(--on-accent) 40%, transparent);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.process-text {
+  margin: 0 0 var(--space-4);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  opacity: 0.9;
+}
+
+.process-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process-tools li {
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--on-accent) 35%, transparent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 960px) {
+  .process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-step,
+  .process-step:nth-child(n) {
+    --rise: 0px;
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  .process-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .process-step,
+  .process-step:nth-child(n) {
+    min-height: 0;
+  }
+
+  .process-title {
+    margin-top: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-step:hover,
+  .js .process-step.reveal.visible:hover {
+    transform: none;
+  }
+}

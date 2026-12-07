@@ -189,3 +189,10 @@ export interface Job {
   place: string;
   text: string;
 }
+
+export interface ProcessStep {
+  title: string;
+  text: string;
+  /** the tools used in this step */
+  tools: string[];
+}

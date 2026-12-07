@@ -98,6 +98,34 @@ test.describe('navigation', () => {
   });
 });
 
+test.describe('stats and how i work', () => {
+  test('the stats band counts up to the real totals', async ({ page }) => {
+    await page.goto('/');
+    const counts = page.locator('.stats .count');
+    await expect(counts).toHaveCount(4);
+    await page.locator('.stats').scrollIntoViewIfNeeded();
+    // the totals come from the project data, so check them against the hidden copies screen readers read
+    const finals = await page.locator('.stats .stat-value .visually-hidden').allTextContents();
+    expect(finals[0]).toMatch(/^\d+$/);
+    for (const [index, value] of finals.entries()) {
+      await expect(counts.nth(index)).toHaveText(value);
+    }
+  });
+
+  test('shows the four steps in order', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#process .process-title')).toHaveText(['Plan', 'Build', 'Test', 'Ship']);
+  });
+
+  test("let's talk jumps to the contact section", async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the button is hidden on phones, where the menu has contact');
+    await page.goto('/');
+    await page.locator('.nav-cta').click();
+    await expect(page).toHaveURL(/#contact$/);
+    await expect(page.locator('#contact')).toBeInViewport();
+  });
+});
+
 test.describe('mobile menu', () => {
   test.skip(({ isMobile }) => !isMobile, 'only on small screens');
 

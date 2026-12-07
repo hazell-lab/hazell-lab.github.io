@@ -8,6 +8,23 @@
     display: none;
   }
 
+  /* room for the pill links and "let's talk": the name stays on one line, the theme switch is icon only */
+  .logo-text {
+    white-space: nowrap;
+  }
+
+  .theme-label {
+    display: none;
+  }
+
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
   .nav-link {
     padding: 10px 9px;
   }
@@ -160,15 +177,6 @@
 
   .hero-text {
     margin-top: var(--space-4);
-  }
-
-  .hero-ledger .meta-key,
-  .ledger-text {
-    grid-column: 1 / -1;
-  }
-
-  .hero-ledger {
-    gap: var(--space-3);
   }
 
   .section-title,
@@ -469,12 +477,5 @@
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
-  }
-}
-
-/* very small phones */
-@media (max-width: 380px) {
-  .ledger-text {
-    font-size: 1.3rem;
   }
 }

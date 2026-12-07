@@ -31,14 +31,12 @@
 .js .hero-portrait { transition-delay: 0.24s; }
 
 /* the intro text and the buttons are not hidden: they are the main content and should paint at once */
-.js .hero-meta,
-.js .hero-ledger {
+.js .hero-meta {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 1s var(--ease-out) 0.35s, transform 1s var(--ease-out) 0.35s;
 }
 
-.js .hero-ledger { transition-delay: 0.5s; }
 
 .loaded .hero-word,
 .loaded .hero-portrait,
@@ -47,8 +45,7 @@
   transform: none;
 }
 
-.js.loaded .hero-meta,
-.js.loaded .hero-ledger {
+.js.loaded .hero-meta {
   opacity: 1;
   transform: none;
 }
@@ -84,8 +81,7 @@
   .js .hero-word,
   .js .hero-portrait,
   .js .hero-meta,
-  .js .hero-grid,
-  .js .hero-ledger {
+  .js .hero-grid {
     opacity: 1;
     transform: none;
   }

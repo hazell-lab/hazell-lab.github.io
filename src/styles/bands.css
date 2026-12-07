@@ -1,0 +1,42 @@
+/* =========================
+   contrast bands
+   a section with .band-ink flips its colours: charcoal in the light theme, warm paper in the
+   dark theme. every component inside reads the same tokens, so it adapts on its own.
+   used for the stats band near the top and the contact section at the end.
+========================= */
+
+.band-ink {
+  background: #1b1b1d;
+  color: #f3f1ec;
+  --bg: #1b1b1d;
+  --ink: #f3f1ec;
+  --ink-2: rgba(243, 241, 236, 0.74);
+  --ink-3: rgba(243, 241, 236, 0.6);
+  --rule: rgba(243, 241, 236, 0.16);
+  --rule-strong: rgba(243, 241, 236, 0.8);
+  --on-ink: #1b1b1d;
+  --accent: #8fa0ff;
+  --on-accent: #0d1340;
+  --success: #6fcf8f;
+  --surface: transparent;
+}
+
+[data-theme="dark"] .band-ink {
+  background: #ece9e3;
+  color: #1b1b1d;
+  --bg: #ece9e3;
+  --ink: #1b1b1d;
+  --ink-2: rgba(27, 27, 29, 0.76);
+  --ink-3: rgba(27, 27, 29, 0.68);
+  --rule: rgba(27, 27, 29, 0.16);
+  --rule-strong: rgba(27, 27, 29, 0.85);
+  --on-ink: #ece9e3;
+  --accent: #2a44c4;
+  --on-accent: #ffffff;
+  --success: #2a6e43;
+}
+
+.band-ink ::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}

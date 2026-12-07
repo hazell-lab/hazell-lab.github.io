@@ -6,12 +6,7 @@ import Icon from '@/components/ui/Icon.astro';
 import ExternalLink from '@/components/ui/ExternalLink.astro';
 import portrait from '@/assets/images/people/portrait-hero.webp';
 import { person, socials } from '@/data/site';
-import { projects } from '@/data/projects';
-import { education } from '@/data/profile';
-import { totals, projectPath } from '@/lib/projects';
-
-const sum = totals(projects);
-const cgpa = education[0]?.badge.value;
+import { projectPath } from '@/lib/projects';
 ---
 
 <section class="hero" id="home" aria-labelledby="hero-name">
@@ -110,16 +105,5 @@ const cgpa = education[0]?.badge.value;
         </ul>
       </div>
     </div>
-
-    <!-- real numbers from the project data, written as a sentence -->
-    <p class="hero-ledger">
-      <span class="meta-key">So far</span>
-      <span class="ledger-text">
-        <b>{sum.projects}</b> projects built across web, Windows and mobile,
-        <b>{sum.vitest + sum.dotnet}</b> automated tests written
-        <span class="ledger-aside">({sum.vitest} Vitest + {sum.dotnet} .NET)</span>,
-        <b>{sum.liveDemos}</b> live demos, and a <b>{cgpa}</b> diploma CGPA.
-      </span>
-    </p>
   </div>
 </section>

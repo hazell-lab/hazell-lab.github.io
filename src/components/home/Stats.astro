@@ -1,0 +1,40 @@
+---
+// the numbers band under the hero: real totals from the project data, so they never drift.
+// the big numbers count up once when the band scrolls into view (src/scripts/counters.ts);
+// without javascript, or with reduced motion, they simply show their final value.
+import { projects } from '@/data/projects';
+import { education } from '@/data/profile';
+import { totals } from '@/lib/projects';
+
+const sum = totals(projects);
+const cgpa = education[0]?.badge.value ?? '';
+
+const stats = [
+  { value: String(sum.projects), label: 'Projects built', note: 'Web, Windows and mobile' },
+  { value: String(sum.vitest + sum.dotnet), label: 'Automated tests', note: `${sum.vitest} Vitest + ${sum.dotnet} .NET` },
+  { value: String(sum.liveDemos), label: 'Live demos', note: 'All on GitHub Pages' },
+  { value: cgpa, label: 'Diploma CGPA', note: 'Software Engineering, GMI' },
+];
+---
+
+<section class="stats band-ink" aria-labelledby="stats-title">
+  <div class="container">
+    <h2 class="stats-title meta-key" id="stats-title">So far</h2>
+    <dl class="stats-grid">
+      {
+        stats.map((stat, index) => (
+          <div class="stat reveal" data-delay={index * 90}>
+            <dt class="stat-label">{stat.label}</dt>
+            <dd class="stat-value">
+              <span class="count" data-count={stat.value} aria-hidden="true">
+                {stat.value}
+              </span>
+              <span class="visually-hidden">{stat.value}</span>
+            </dd>
+            <dd class="stat-note">{stat.note}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

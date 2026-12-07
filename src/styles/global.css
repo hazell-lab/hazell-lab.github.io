@@ -8,12 +8,15 @@
 @import "./base.css";
 @import "./helpers.css";
 @import "./buttons.css";
+@import "./bands.css";
 @import "./navigation.css";
 @import "./hero.css";
+@import "./stats.css";
 @import "./section-heads.css";
 @import "./about.css";
 @import "./skills.css";
 @import "./projects.css";
+@import "./process.css";
 @import "./education.css";
 @import "./experience.css";
 @import "./contact.css";

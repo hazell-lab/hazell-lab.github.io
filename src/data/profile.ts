@@ -1,5 +1,5 @@
 // skills, education and experience. every skill group links to the projects that use it.
-import type { Course, EducationEntry, ExperienceArea, Job, SkillGroup } from '@/types/content';
+import type { Course, EducationEntry, ExperienceArea, Job, ProcessStep, SkillGroup } from '@/types/content';
 
 // web projects, used below so the lists stay short
 const vanillaWeb = ['wavemusic', 'hazstore', 'hazcast', 'hazfocus'];
@@ -220,3 +220,27 @@ export const about = {
     { label: 'Internship availability', value: '11 January – 14 May 2027' },
   ],
 };
+
+/** how a project goes from idea to live demo, shown as rising steps on the home page */
+export const processSteps: ProcessStep[] = [
+  {
+    title: 'Plan',
+    text: 'I start from the person using it: the screens they need, every loading, empty and error state, and which choices should live in the URL so a view can be shared.',
+    tools: ['Figma', 'User flows'],
+  },
+  {
+    title: 'Build',
+    text: 'Small components and custom hooks, strict TypeScript where it fits, and the logic kept in pure functions so it is easy to test and reuse.',
+    tools: ['React', 'TypeScript', 'Vite'],
+  },
+  {
+    title: 'Test',
+    text: 'Unit and component tests for the logic, browser tests for the real flows on desktop and phone, and an accessibility check on every page.',
+    tools: ['Vitest', 'Playwright', 'axe-core'],
+  },
+  {
+    title: 'Ship',
+    text: 'Every push runs lint, tests and the build in CI before it deploys. Then I measure the live site with Lighthouse and fix what it finds.',
+    tools: ['GitHub Actions', 'GitHub Pages', 'Lighthouse'],
+  },
+];

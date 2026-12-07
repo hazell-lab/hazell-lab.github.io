@@ -205,3 +205,92 @@
   top: 21px;
   transform: rotate(-45deg);
 }
+
+/* "let's talk": a dark pill with the arrow in an accent circle that turns on hover */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 4px 0 18px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+
+.nav-cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.nav-cta-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nav-cta:hover .nav-cta-icon,
+.nav-cta:focus-visible .nav-cta-icon {
+  transform: rotate(45deg);
+}
+
+/* desktop: the section links become soft pills, the current one filled */
+@media (min-width: 961px) {
+  .nav-list {
+    gap: 6px;
+  }
+
+  .nav-link {
+    padding: 9px 15px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    color: var(--ink);
+    transition: background-color var(--dur-1) ease, color var(--dur-1) ease;
+  }
+
+  .nav-link:hover {
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+
+  .nav-link.active {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .nav-num,
+  .nav-link::after {
+    display: none;
+  }
+
+  /* the resume pill is outlined, so "let's talk" stays the one filled button */
+  .nav-list-cta .btn {
+    height: 40px;
+    border-color: var(--rule-strong);
+    background: transparent;
+    color: var(--ink);
+  }
+}
+
+/* phones: the header keeps only the logo, theme and menu; contact is in the menu */
+@media (max-width: 640px) {
+  .nav-cta {
+    display: none;
+  }
+}
+
+/* small laptops: the logo mark alone, so the pill links and "let's talk" fit on one row */
+@media (min-width: 961px) and (max-width: 1100px) {
+  .logo-text {
+    display: none;
+  }
+}
