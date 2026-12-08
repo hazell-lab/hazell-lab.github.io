@@ -186,7 +186,7 @@ npm run test:e2e
 - The contact tests answer the form's request themselves (status 200, then status 500), so no real email is sent. Real delivery through Web3Forms can only be checked on the deployed site.
 - To use an installed browser instead of downloading Chromium, set `PW_CHANNEL=msedge` or `PW_CHANNEL=chrome`.
 
-Results on 24 November 2026: 93 unit and component tests passed; 94 end to end tests passed and 4 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
+Results on 8 December 2026: 94 unit and component tests passed; 97 end to end tests passed and 5 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
 
 ### Lighthouse
 
@@ -199,16 +199,16 @@ Local results, measured on 16 November 2026 with Lighthouse 13.6 in headless Edg
 | Streamix case study | Mobile | 100 | 100 | 100 | 100 | 0.8 s | 70 ms | 0.001 |
 | Streamix case study | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 ms | 0.001 |
 
-Live results, measured on 24 November 2026 with Lighthouse 13.6 in headless Edge against the site when it was still on Netlify (one run each, so expect some variation between runs):
+Live results, measured on 8 December 2026 with Lighthouse 13.7 in headless Edge against https://hazell-lab.github.io (one run each, so expect some variation between runs):
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| Home | Mobile | 87 | 100 | 92 | 100 | 1.7 s | 460 ms | 0 |
-| Home | Desktop | 99 | 100 | 92 | 100 | 0.6 s | 0 ms | 0.005 |
-| Streamix case study | Mobile | 100 | 100 | 92 | 100 | 1.3 s | 0 ms | 0 |
-| Streamix case study | Desktop | 98 | 100 | 92 | 100 | 0.5 s | 0 ms | 0.002 |
+| Home | Mobile | 97 | 100 | 100 | 100 | 2.1 s | 140 ms | 0 |
+| Home | Desktop | 100 | 100 | 100 | 100 | 0.5 s | 0 ms | 0.003 |
+| Streamix case study | Mobile | 100 | 100 | 100 | 100 | 1.2 s | 40 ms | 0 |
+| Streamix case study | Desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 ms | 0.004 |
 
-Best practices was 92 on every live page because Netlify added its own badge script (`/.netlify/scripts/hud`) to published sites, and the Content Security Policy blocks the inline code it tries to run, which logs console errors. The site's own code logs none. On the home page on mobile, the first response from the server took 820 ms in that run.
+Best practices is 100 on every live page. On Netlify it was 92, because Netlify added its own badge script to published sites and the Content Security Policy blocked it; GitHub Pages adds nothing to the pages.
 
 ## Build and deploy
 
