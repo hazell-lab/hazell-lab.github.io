@@ -535,7 +535,7 @@ tests/              50 unit tests with a fake audio element`,
       ],
       notes: [
         'I last ran them on 8 December 2026: 13 passed, 0 failed.',
-        'GitHub Actions runs them on Node 18 and 22 for every push and pull request.',
+        'GitHub Actions runs them on Node 18 and 22 for every push and pull request, and only publishes the site to GitHub Pages after they pass on `main`.',
         'The page itself was checked by hand in Chrome on desktop and at phone width. Lighthouse on the live site on 8 December 2026, three runs each with live data: performance 96–98 on desktop and 86–94 on mobile, and 100 for accessibility, best practices and SEO.',
       ],
     },
