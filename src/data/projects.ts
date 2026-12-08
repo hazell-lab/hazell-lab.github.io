@@ -1,7 +1,7 @@
 // every project on the site, in display order.
 // the home page cards, the filters, the project pages and the skill links all read from here.
 // every fact comes from the project's own readme, docs or source code, or from my resume.
-// test counts are the ones i ran myself on 14 november 2026.
+// test counts are the ones i ran myself, most recently on 8 december 2026.
 import type { Project } from '@/types/content';
 
 import streamixCover from '@/assets/images/projects/streamix.webp';
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     tests: { count: 34, tool: 'Vitest' },
     role: 'Solo project: design, front-end code, tests and deployment',
     type: 'Front-end portfolio project with a live API',
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Axios', 'Vitest', 'TMDB API'],
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Axios', 'Vitest', 'TMDB API', 'GitHub Actions', 'GitHub Pages'],
     links: {
       demo: 'https://hazell-lab.github.io/Streamix/',
       code: 'https://github.com/hazell-lab/Streamix',
@@ -129,7 +129,8 @@ tests/          Vitest tests for helpers, hooks and components`,
       ],
       notes: [
         'The planted bugs were: the trailer modal ignoring Escape (1 test failed), adding to My List doing nothing (2 tests failed), and tabs no longer syncing My List (1 test failed).',
-        'I last ran the full suite on 14 November 2026: 34 passed.',
+        'I last ran the full suite on 8 December 2026: 34 passed.',
+        'GitHub Actions runs lint, the type check, the tests and the build on every pull request, and on every push to `main` it runs them again before publishing the app to GitHub Pages.',
       ],
     },
     gallery: {
@@ -167,7 +168,7 @@ tests/          Vitest tests for helpers, hooks and components`,
     tests: { count: 50, tool: 'node:test' },
     role: 'Solo project: design, code, tests and script-drawn artwork',
     type: 'Static front-end portfolio project',
-    stack: ['HTML', 'CSS', 'JavaScript', 'ES modules', 'iTunes Search API', 'Media Session API', 'localStorage', 'Node.js test runner'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'ES modules', 'iTunes Search API', 'Media Session API', 'localStorage', 'Node.js test runner', 'GitHub Actions'],
     links: {
       demo: 'https://hazell-lab.github.io/wavemusic/',
       code: 'https://github.com/hazell-lab/wavemusic',
@@ -243,7 +244,8 @@ tests/              50 unit tests with a fake audio element`,
         { value: '100', label: 'local references checked by the build' },
       ],
       notes: [
-        'I last ran them on 17 November 2026: 50 passed, 0 failed.',
+        'I last ran them on 8 December 2026: 50 passed, 0 failed.',
+        'GitHub Actions runs the tests and the build on every push and pull request, and only publishes the built `dist/` folder to GitHub Pages after they pass.',
         'The rest was checked by hand in Chromium at 1440, 1280, 820 and 390 pixels wide. Firefox, Safari and real phones were not tested yet.',
       ],
     },
@@ -273,11 +275,11 @@ tests/              50 unit tests with a fake audio element`,
     category: 'web',
     featured: true,
     summary:
-      'A responsive electronics store built as a React single page app, with routed shop, product, bag, wishlist and checkout pages. Search, filters and sorting live in the URL, products can be compared side by side, and the demo checkout validates Malaysian phone numbers and postcodes. Every product page is pre-rendered with its own link preview, and 105 Vitest tests and 44 Playwright browser tests run on every push with GitHub Actions.',
+      'A responsive electronics store built as a React single page app, with routed shop, product, bag, wishlist and checkout pages. Search, filters and sorting live in the URL, products can be compared side by side, and the demo checkout validates Malaysian phone numbers and postcodes. Every product page is pre-rendered with its own link preview, and 107 Vitest tests and 45 Playwright browser tests run on every push with GitHub Actions.',
     lede:
       'A responsive e-commerce front end for a fictional electronics shop. I first built it in plain JavaScript, then rebuilt it in React and Vite with real routes, reusable components, custom hooks and an automated test suite.',
-    figure: { value: '105', label: 'Vitest tests' },
-    tests: { count: 105, tool: 'Vitest' },
+    figure: { value: '107', label: 'Vitest tests' },
+    tests: { count: 107, tool: 'Vitest' },
     role: 'Solo project: design, front-end code, tests and deployment',
     type: 'React front-end portfolio project',
     stack: ['React', 'Vite', 'React Router', 'Context API', 'Vitest', 'React Testing Library', 'Playwright', 'axe-core', 'ESLint', 'GitHub Actions', 'GitHub Pages', 'localStorage'],
@@ -324,7 +326,7 @@ tests/              50 unit tests with a fake audio element`,
       },
       {
         challenge: 'GitHub Pages serves the shop from `/haz-store/` and has no rewrites, so deep links like `/haz-store/shop` would return a 404.',
-        decision: 'The build reads a base path that the router, images, font preload and robots.txt all follow, and writes `404.html` as a copy of the app so any deep link still opens the right page.',
+        decision: 'The build reads a base path that the router, images, font preload and robots.txt all follow, and writes a real HTML file for every page (shop, bag, wishlist, checkout, orders, compare and each product), each with its own title and description, so direct links answer with status 200. Any other path gets `404.html`, a copy of the app that shows the not-found page.',
       },
       {
         challenge: 'A missing product image would make the shop look broken.',
@@ -334,15 +336,15 @@ tests/              50 unit tests with a fake audio element`,
     testing: {
       intro: [
         'The unit and component tests use **Vitest** and **React Testing Library**. They find elements by role and label, the way a user would, and cover the pure helpers as well as full flows: browsing the shop, adding to the bag, the product page, compare, the promo code, checking out and buying again.',
-        '44 **Playwright** tests run against the production build on a desktop and a phone screen: every page opens from its own link, filters and the back button, the bag drawer and its focus trap, the mobile filter sheet, the demo checkout, and an **axe-core** accessibility check of 10 pages in light and dark. The axe check found buttons whose accessible names did not match their visible text, which I fixed.',
+        '45 **Playwright** tests run against the production build on a desktop and a phone screen: every page opens from its own link, filters and the back button, the bag drawer and its focus trap, the mobile filter sheet, the demo checkout, and an **axe-core** accessibility check of 10 pages in light and dark. The axe check found buttons whose accessible names did not match their visible text, which I fixed.',
       ],
       stats: [
-        { value: '105', label: 'Vitest tests across 16 files' },
-        { value: '44', label: 'Playwright tests' },
+        { value: '107', label: 'Vitest tests across 16 files' },
+        { value: '45', label: 'Playwright tests' },
         { value: '89%', label: 'of lines covered' },
       ],
       notes: [
-        'I last ran them on 7 December 2026: all 105 Vitest tests passed, and the Playwright tests had 87 passed and 1 skipped (the mobile filter sheet test on the desktop screen).',
+        'I last ran them on 8 December 2026: all 107 Vitest tests passed, and the Playwright tests had 89 passed and 1 skipped (the mobile filter sheet test on the desktop screen).',
         'GitHub Actions runs lint, the format check, the tests with coverage, the build and the browser tests on every push and pull request, and a second workflow publishes the shop to GitHub Pages.',
       ],
     },
@@ -433,12 +435,12 @@ tests/              50 unit tests with a fake audio element`,
         { value: '2', label: 'screen sizes, desktop and phone' },
       ],
       notes: [
-        'I last ran them on 24 November 2026: 69 passed and 1 skipped (the keyboard shortcut test on the phone screen).',
+        'I last ran them on 8 December 2026: 69 passed and 1 skipped (the keyboard shortcut test on the phone screen).',
         'GitHub Actions runs them on every push and pull request.',
       ],
     },
     gallery: {
-      source: "Screenshots from the project's own design notes.",
+      source: 'Captured from the live GitHub Pages demo on 8 December 2026.',
       images: [
         { src: hazfocusBoard, alt: 'HazFocus kanban board in the light theme with To do, In progress and Completed columns', caption: 'The board in the light theme.', frame: 'wide' },
         { src: hazfocusPhoneFocus, alt: 'HazFocus focus timer on a phone in the dark theme showing 25 minutes', caption: 'The focus timer on a phone, dark theme.', frame: 'phone' },
@@ -478,7 +480,7 @@ tests/              50 unit tests with a fake audio element`,
     },
     cover: {
       src: hazcastCover,
-      alt: 'HazCast weather dashboard with a rainy sky, a horizon line tracing the sun and the current temperature',
+      alt: 'HazCast weather dashboard for New York with a clear morning sky, a horizon line tracing the sun and the current temperature',
     },
     overview: [
       'The top of the page is a sky that follows the real conditions and the time of day at that place, with a horizon line that shows where the sun is between sunrise and sunset. Under it are official alerts (US only), the readings, rain for the next two hours, a 24-hour temperature curve, a radar map, a 7-day range chart, air quality and daylight.',
@@ -499,6 +501,7 @@ tests/              50 unit tests with a fake audio element`,
       'The last data for each place is saved, and the page labels it "saved" or "live" so you always know what you are looking at.',
       'Leaflet is loaded only when the radar is opened, pinned to one version with integrity hashes.',
       'The pure logic (unit conversion, weather codes, the rain nowcast, share links, reordering) lives in its own file that both the page and the tests use.',
+      'On the first load the sky is painted first and the sections below it are drawn in the next frame, off-screen sections skip layout with `content-visibility`, and the scripts and font stylesheet never block the first paint, so the weather shows sooner on phones.',
     ],
     decisions: [
       {
@@ -531,15 +534,15 @@ tests/              50 unit tests with a fake audio element`,
         { value: '0', label: 'runtime or dev dependencies' },
       ],
       notes: [
-        'I last ran them on 24 November 2026: 13 passed, 0 failed.',
-        'The page itself was checked by hand in Chrome on desktop and at phone width. Lighthouse on desktop: 98 performance, 100 accessibility, best practices and SEO.',
+        'I last ran them on 8 December 2026: 13 passed, 0 failed.',
+        'The page itself was checked by hand in Chrome on desktop and at phone width. Lighthouse on the live site on 8 December 2026, three runs each with live data: performance 96–98 on desktop and 86–94 on mobile, and 100 for accessibility, best practices and SEO.',
       ],
     },
     gallery: {
-      source: "Screenshots from the project's own docs.",
+      source: 'Captured from the live GitHub Pages demo on 8 December 2026.',
       images: [
-        { src: hazcastDesktopDark, alt: 'HazCast in the dark theme showing Kuala Lumpur with rain showers, 29 degrees and the sun on the horizon line', caption: 'Desktop, dark theme: the sky follows the live weather.', frame: 'wide' },
-        { src: hazcastPhone, alt: 'HazCast on a phone in the light theme showing the current weather in Kuala Lumpur', caption: 'The same view on a phone.', frame: 'phone' },
+        { src: hazcastDesktopDark, alt: 'HazCast in the dark theme showing New York with a clear sky, 6 degrees, the sun on the horizon line and the official alerts row', caption: 'Desktop, dark theme: the sky follows the live weather, and US places show official alerts.', frame: 'wide' },
+        { src: hazcastPhone, alt: 'HazCast on a phone in the light theme showing the current weather in New York with Share and Save place buttons', caption: 'The same view on a phone.', frame: 'phone' },
       ],
     },
     learned: [
