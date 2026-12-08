@@ -114,7 +114,7 @@ export const education: EducationEntry[] = [
   {
     period: '2019 – 2024',
     title: 'Secondary Education — SPM',
-    place: 'SMK KEM Terendak',
+    place: 'SMK Kem Terendak',
     text: 'Completed secondary education with an interest in science, mathematics, and computer-related subjects, which led me to study software engineering. Awards:',
     list: ['Pelajar Target SPM', 'Anugerah Cemerlang (SPM Trial)'],
     badge: { label: 'SPM results', value: '7A', note: '5A, 2A−, 1B+' },
