@@ -2,6 +2,7 @@
 // the image and the title both open the project page; the image link is hidden from
 // screen readers and the tab order so the same link is not announced twice.
 import { categoryLabels, pad } from '@/lib/projects';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { ExternalLink } from '../ui/ExternalLink';
 import { Icon } from '../ui/Icon';
 import type { ProjectCardData } from './types';
@@ -16,9 +17,10 @@ export function ProjectCard({ project, variant, composition = 'a' }: Props) {
   const titleId = `project-${project.slug}-title`;
   const classes = ['project-card', variant === 'feature' ? `project-feature feature-${composition}` : 'project-row'].join(' ');
   const { image } = project;
+  const ref = useScrollReveal<HTMLElement>();
 
   return (
-    <article id={`project-${project.slug}`} className={classes} data-category={project.category} aria-labelledby={titleId}>
+    <article ref={ref} id={`project-${project.slug}`} className={classes} data-category={project.category} aria-labelledby={titleId}>
       <a className="project-media" href={project.href} tabIndex={-1} aria-hidden="true">
         <img
           src={image.src}
