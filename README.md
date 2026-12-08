@@ -108,7 +108,6 @@ portfolio/
 ├── docs/screenshots/           desktop and mobile screenshots
 ├── astro.config.mjs
 ├── .github/workflows/pages.yml  check, build and deploy to github pages
-├── netlify.toml               sends the old netlify address to the new site
 ├── playwright.config.ts
 ├── vitest.config.ts
 └── eslint.config.js
@@ -221,7 +220,7 @@ The site is hosted on **GitHub Pages** at https://hazell-lab.github.io, from thi
 - **Contact form:** messages go to [Web3Forms](https://web3forms.com), which emails them to me. The access key in `src/data/site.ts` is public by design: it can only send me an email. Without JavaScript the form posts to Web3Forms the normal way and shows their thank-you page.
 - **Security:** Astro adds a Content Security Policy with hashes for its inline scripts to every page; `connect-src` allows only this site, `api.github.com` and `api.web3forms.com`, plus the GoatCounter address when counting is on, and forms may only post to this site and Web3Forms. Pages does not let a site set its own response headers, so headers such as `X-Frame-Options` and `frame-ancestors` (which only work as headers) are not sent.
 - **404:** `dist/404.html` is served for any unknown address.
-- **The old Netlify address:** `netlify.toml` builds nothing. It only sends every request to `hazimaqil-portfolio.netlify.app` to the same path on the new site with a 301, so old links keep working.
+- **The old Netlify address:** the site used to be hosted at `hazimaqil-portfolio.netlify.app`. That address is no longer maintained; https://hazell-lab.github.io is the only home of the site.
 
 **Page view counts on Pages:** set `GOATCOUNTER_CODE` under **Settings → Secrets and variables → Actions → Variables**. The workflow passes it to the build.
 
