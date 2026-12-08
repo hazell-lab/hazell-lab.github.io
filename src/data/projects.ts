@@ -349,10 +349,10 @@ tests/              50 unit tests with a fake audio element`,
       ],
     },
     gallery: {
-      source: "Screenshots from the project's own design notes.",
+      source: 'Captured from the live GitHub Pages demo on 8 December 2026.',
       images: [
-        { src: hazstoreProduct, alt: 'HazStore product details for Nova Wireless Headphones with price, quantity and add to bag button', caption: 'Product details with quantity, delivery and returns.', frame: 'wide' },
-        { src: hazstorePhoneBag, alt: 'HazStore bag on a phone in the dark theme with three products and a checkout button', caption: 'The bag on a phone, dark theme.', frame: 'phone' },
+        { src: hazstoreProduct, alt: 'HazStore product page for Nova Wireless Headphones with breadcrumbs, a 20% off price, stock, quantity, an add to bag button and a compare link', caption: 'The product page, with its own address, stock, quantity and Compare.', frame: 'wide' },
+        { src: hazstorePhoneBag, alt: 'HazStore bag page on a phone in the dark theme with three products, their prices and quantity controls', caption: 'The bag page on a phone, dark theme.', frame: 'phone' },
       ],
     },
     learned: [
