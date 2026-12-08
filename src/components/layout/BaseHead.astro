@@ -44,7 +44,8 @@ const analytics = goatCounter(process.env.GOATCOUNTER_CODE);
 <meta property="og:site_name" content="Hazim Aqil" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+{/* a noindex page such as the 404 page has no address of its own to point to */}
+{!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
