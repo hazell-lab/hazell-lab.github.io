@@ -134,7 +134,7 @@ tests/          Vitest tests for helpers, hooks and components`,
       ],
     },
     gallery: {
-      source: 'Captured from the app running locally with a real TMDB key.',
+      source: 'Captured from the live GitHub Pages demo on 8 December 2026.',
       images: [
         { src: streamixSearch, alt: 'Streamix search results for the word dune, showing posters, ratings and years', caption: 'Search for "dune": results from movies and TV in one grid.', frame: 'wide' },
         { src: streamixMobile, alt: 'Streamix home page on a phone, with a trending banner and a row of titles', caption: 'Home on a 390px wide phone.', frame: 'phone' },
@@ -250,9 +250,9 @@ tests/              50 unit tests with a fake audio element`,
       ],
     },
     gallery: {
-      source: 'Captured from the live GitHub Pages demo while a preview was playing.',
+      source: 'Captured from the live GitHub Pages demo on 8 December 2026, while a preview was playing.',
       images: [
-        { src: waveAlbum, alt: 'WaveMusic album page for After Hours with the track list, the playing row marked and the player deck on the right', caption: 'Album page. The deck picks up a tint from the album artwork.', frame: 'wide' },
+        { src: waveAlbum, alt: 'WaveMusic album page for After Hours with Blinding Lights playing, its row marked in the track list, and the player deck on the right', caption: 'Album page. The deck picks up a tint from the album artwork.', frame: 'wide' },
         { src: waveMobile, alt: 'WaveMusic full-screen player on a phone with artwork, seek bar, transport controls, volume and the up-next queue', caption: 'On a phone, the mini player opens a full-screen player with the queue.', frame: 'phone' },
       ],
     },
