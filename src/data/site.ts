@@ -29,7 +29,7 @@ export const person: Person = {
  */
 export const contactForm = {
   endpoint: 'https://api.web3forms.com/submit',
-  accessKey: 'WEB3FORMS_ACCESS_KEY',
+  accessKey: 'c46567ac-c862-49eb-acdf-a1129349ca89',
   fromName: 'Portfolio contact form',
 };
 
