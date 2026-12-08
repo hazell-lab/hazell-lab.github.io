@@ -1,9 +1,12 @@
-# build settings, used when netlify builds the site from the git repository.
-# redirects and headers live in public/_redirects and public/_headers instead,
-# so they end up in dist/ and also work when dist/ is deployed by drag and drop.
+# the site now lives on github pages at https://hazell-lab.github.io.
+# netlify keeps the old address alive only to send every visitor, and every old link,
+# to the same path on the new site. nothing is built here.
 [build]
-  command = "npm run build"
-  publish = "dist"
+  command = "mkdir -p netlify-empty"
+  publish = "netlify-empty"
 
-[build.environment]
-  NODE_VERSION = "22"
+[[redirects]]
+  from = "/*"
+  to = "https://hazell-lab.github.io/:splat"
+  status = 301
+  force = true

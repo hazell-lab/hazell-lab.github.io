@@ -1,7 +1,8 @@
-// sends the contact form to netlify forms.
-// netlify only accepts the post on the deployed site, so locally this returns an error,
-// and the form shows it. it never reports success unless netlify answered with a 2xx status.
-import { encodeForm, type ContactValues } from '@/lib/validation';
+// sends the contact form to web3forms, which emails the message to me.
+// it never reports success unless web3forms answered ok with { success: true }.
+// a ticked spam trap is treated as sent without sending anything, so bots learn nothing.
+import type { ContactValues } from '@/lib/validation';
+import { contactForm } from '@/data/site';
 import { fetchWithTimeout, TimeoutError } from './http';
 
 export const contactFormName = 'contact';
@@ -12,24 +13,28 @@ export async function sendContactMessage(
   values: ContactValues,
   options: { honeypot?: string; signal?: AbortSignal; endpoint?: string } = {},
 ): Promise<SendResult> {
-  const body = encodeForm({
-    'form-name': contactFormName,
-    'bot-field': options.honeypot ?? '',
+  if (options.honeypot) return { ok: true };
+
+  const body = JSON.stringify({
+    access_key: contactForm.accessKey,
+    from_name: contactForm.fromName,
+    subject: `Portfolio: ${values.subject.trim()}`,
     name: values.name.trim(),
     email: values.email.trim(),
-    subject: values.subject.trim(),
     message: values.message.trim(),
   });
 
   try {
-    const response = await fetchWithTimeout(options.endpoint ?? '/', {
+    const response = await fetchWithTimeout(options.endpoint ?? contactForm.endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body,
       timeoutMs: 15_000,
       ...(options.signal && { signal: options.signal }),
     });
-    return response.ok ? { ok: true } : { ok: false, reason: 'server', status: response.status };
+    const answer: unknown = await response.json().catch(() => null);
+    const accepted = typeof answer === 'object' && answer !== null && (answer as { success?: unknown }).success === true;
+    return response.ok && accepted ? { ok: true } : { ok: false, reason: 'server', status: response.status };
   } catch (error) {
     return { ok: false, reason: error instanceof TimeoutError ? 'timeout' : 'network' };
   }

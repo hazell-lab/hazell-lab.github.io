@@ -1,7 +1,7 @@
 ---
-// contact details and the netlify form.
+// contact details and the contact form.
 // the form itself is a react island (src/components/react/contact/ContactForm.tsx).
-// messages show up in the netlify dashboard > your site > forms.
+// web3forms emails each message to me (see contactForm in src/data/site.ts).
 import Icon from '@/components/ui/Icon.astro';
 import ExternalLink from '@/components/ui/ExternalLink.astro';
 import { person, socials } from '@/data/site';
@@ -63,17 +63,4 @@ const links = socials.filter((social) => social.icon !== 'mail');
       <ContactForm client:visible email={person.email} />
     </div>
   </div>
-
-  <!--
-    netlify reads the built html to find forms, and the react form is only an island.
-    this hidden copy with the same name and fields is what netlify detects.
-  -->
-  <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="hidden" name="form-name" value="contact" />
-    <input name="bot-field" />
-    <input name="name" />
-    <input name="email" />
-    <input name="subject" />
-    <textarea name="message"></textarea>
-  </form>
 </section>

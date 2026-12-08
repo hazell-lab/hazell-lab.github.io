@@ -15,3 +15,4 @@ coverage/
 
 # local archives
 *.zip
+netlify-empty/

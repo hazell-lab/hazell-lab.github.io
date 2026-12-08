@@ -1,11 +1,12 @@
-// the contact form, sent to netlify forms in the background.
-// success is only shown after netlify answers ok. locally there is no netlify, so the
-// request fails and the form says so, with the email address as the way to reach me.
-// without javascript the same form still posts to netlify the normal way, and the browser's
+// the contact form, sent to web3forms in the background, which emails the message to me.
+// success is only shown after web3forms answers ok; if sending fails, the form says so
+// and gives the email address as the way to reach me.
+// without javascript the same form still posts to web3forms the normal way, and the browser's
 // own required and email checks stay on until react takes over, so it never posts empty.
 import { useRef } from 'react';
 import { fieldLimits, type ContactField } from '@/lib/validation';
 import { contactFormName } from '@/services/contact';
+import { contactForm } from '@/data/site';
 import { useContactForm } from '@/hooks/useContactForm';
 import { useIsClient } from '@/hooks/useIsClient';
 import { FormField } from './FormField';
@@ -38,21 +39,22 @@ export function ContactForm({ email }: { email: string }) {
       id="contact-form"
       name={contactFormName}
       method="POST"
-      action="/"
+      action={contactForm.endpoint}
       noValidate={isClient}
       onSubmit={async (event) => {
         event.preventDefault();
-        const invalid = await submit(honeypot.current?.value ?? '');
+        const invalid = await submit(honeypot.current?.checked ? 'on' : '');
         if (invalid) fields.current[invalid]?.focus();
       }}
     >
-      {/* netlify needs this hidden field to know which form it is */}
-      <input type="hidden" name="form-name" value={contactFormName} />
+      {/* used when the form posts without javascript */}
+      <input type="hidden" name="access_key" value={contactForm.accessKey} />
+      <input type="hidden" name="from_name" value={contactForm.fromName} />
 
-      {/* spam trap, real people never see or fill this */}
+      {/* spam trap, real people never see or tick this */}
       <p className="visually-hidden" aria-hidden="true">
         <label>
-          Leave this empty: <input ref={honeypot} name="bot-field" tabIndex={-1} autoComplete="off" />
+          Leave this unticked: <input ref={honeypot} type="checkbox" name="botcheck" tabIndex={-1} />
         </label>
       </p>
 

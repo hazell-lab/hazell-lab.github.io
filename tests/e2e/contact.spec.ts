@@ -1,4 +1,4 @@
-// the contact form. netlify forms only exists on the deployed site,
+// the contact form. messages go to web3forms, which the tests must not really email,
 // so these tests answer the post themselves to check both the success and the failure path.
 import { expect, test, type Page } from '@playwright/test';
 import { hydrated } from './helpers';
@@ -12,10 +12,9 @@ async function fill(page: Page) {
 
 async function answerPost(page: Page, status: number) {
   const bodies: string[] = [];
-  await page.route('**/', async (route) => {
-    if (route.request().method() !== 'POST') return route.continue();
+  await page.route('https://api.web3forms.com/submit', async (route) => {
     bodies.push(route.request().postData() ?? '');
-    return route.fulfill({ status, body: status === 200 ? 'ok' : 'error' });
+    return route.fulfill({ status, json: { success: status === 200 } });
   });
   return bodies;
 }
@@ -25,28 +24,17 @@ test.beforeEach(async ({ page }) => {
   await hydrated(page, '#contact-form');
 });
 
-test('netlify can find the form in the static html', async ({ page }) => {
-  // the form people use is a react island, so a hidden copy with the same fields is what netlify detects
-  const detection = page.locator('form[data-netlify="true"]');
-  await expect(detection).toHaveCount(1);
-  await expect(detection).toHaveAttribute('name', 'contact');
-  await expect(detection).toHaveAttribute('netlify-honeypot', 'bot-field');
-  await expect(detection).toBeHidden();
-  for (const field of ['bot-field', 'name', 'email', 'subject', 'message']) {
-    await expect(detection.locator(`[name="${field}"]`)).toHaveCount(1);
-  }
-});
-
-test('the visible form posts to netlify, with a spam trap', async ({ page }) => {
+test('the form posts to web3forms, with a spam trap', async ({ page }) => {
+  // without javascript the plain form posts straight to web3forms, so it carries the access key itself
   const form = page.locator('#contact-form');
-  await expect(form).toHaveAttribute('name', 'contact');
+  await expect(form).toHaveAttribute('action', 'https://api.web3forms.com/submit');
   await expect(form).toHaveAttribute('method', 'POST');
-  await expect(form.locator('input[name="form-name"]')).toHaveValue('contact');
+  await expect(form.locator('input[name="access_key"]')).toHaveCount(1);
   // the trap is moved off screen and hidden from screen readers and the tab order
-  const trap = form.locator('input[name="bot-field"]');
+  const trap = form.locator('input[name="botcheck"]');
   await expect(trap).toHaveAttribute('tabindex', '-1');
-  await expect(form.locator('p:has(input[name="bot-field"])')).toHaveAttribute('aria-hidden', 'true');
-  await expect(form.locator('p:has(input[name="bot-field"])')).toHaveClass(/visually-hidden/);
+  await expect(form.locator('p:has(input[name="botcheck"])')).toHaveAttribute('aria-hidden', 'true');
+  await expect(form.locator('p:has(input[name="botcheck"])')).toHaveClass(/visually-hidden/);
 });
 
 test('shows an error for each field and focuses the first one', async ({ page }) => {
@@ -80,8 +68,9 @@ test('says sent only after the server accepts the message', async ({ page }) => 
   await expect(page.locator('#form-status')).toHaveText('Thanks, Aina! Your message was sent. I will reply soon.');
   await expect(page.locator('#form-status')).toHaveClass(/success/);
   await expect(page.locator('#name')).toHaveValue('');
-  expect(bodies[0]).toContain('form-name=contact');
-  expect(bodies[0]).toContain('email=aina%40example.com');
+  const sent = JSON.parse(bodies[0] ?? '{}') as Record<string, string>;
+  expect(sent['email']).toBe('aina@example.com');
+  expect(sent['subject']).toBe('Portfolio: Internship');
 });
 
 test('shows an error, keeps the text and never claims success when sending fails', async ({ page }) => {

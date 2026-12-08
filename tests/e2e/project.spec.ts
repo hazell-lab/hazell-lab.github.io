@@ -111,9 +111,13 @@ test.describe('repository panel', () => {
   });
 });
 
-test('old .html case study addresses are listed for redirects', async ({ request }) => {
-  // netlify does the redirect, here we only check the target pages exist
+test('old .html case study addresses forward to the project pages', async ({ page, request }) => {
   for (const slug of ['streamix', 'wavemusic', 'yes-halal', 'clipnest']) {
+    const old = await request.get(`/projects/${slug}.html`);
+    expect(old.status()).toBe(200);
+    expect(await old.text()).toMatch(new RegExp(`http-equiv="refresh" content="0; url=/projects/${slug}/"`));
     expect((await request.get(`/projects/${slug}/`)).status()).toBe(200);
   }
+  await page.goto('/projects/streamix.html');
+  await expect(page).toHaveURL(/\/projects\/streamix\/$/);
 });

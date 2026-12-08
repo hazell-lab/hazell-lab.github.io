@@ -53,8 +53,3 @@ export function validateContact(values: ContactValues): Partial<Record<ContactFi
   }
   return errors;
 }
-
-/** netlify forms expects the fields url encoded */
-export function encodeForm(data: Record<string, string>): string {
-  return new URLSearchParams(data).toString();
-}

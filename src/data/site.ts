@@ -23,6 +23,16 @@ export const person: Person = {
   },
 };
 
+/**
+ * the contact form is delivered by web3forms (web3forms.com), which emails each message to me.
+ * the access key is public by design: it only lets someone send me an email, so it can live in the page.
+ */
+export const contactForm = {
+  endpoint: 'https://api.web3forms.com/submit',
+  accessKey: 'WEB3FORMS_ACCESS_KEY',
+  fromName: 'Portfolio contact form',
+};
+
 export const socials: SocialLink[] = [
   {
     label: 'GitHub',

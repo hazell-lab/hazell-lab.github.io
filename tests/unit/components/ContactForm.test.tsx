@@ -16,7 +16,7 @@ async function fillIn(user: ReturnType<typeof userEvent.setup>) {
 
 describe('ContactForm', () => {
   it('keeps the browser checks on until react runs, so it never posts empty', () => {
-    // before hydration the plain html form posts to netlify, so required fields must block it
+    // before hydration the plain html form posts to web3forms, so required fields must block it
     const html = renderToString(<ContactForm email={email} />);
     expect(html).not.toMatch(/novalidate/i);
     expect(html).toMatch(/required/);
@@ -53,7 +53,7 @@ describe('ContactForm', () => {
     expect(name).not.toHaveAccessibleDescription();
   });
 
-  it('only says thank you after netlify answers ok', async () => {
+  it('only says thank you after web3forms answers ok', async () => {
     const user = userEvent.setup();
     let answer: (response: Response) => void = () => undefined;
     vi.spyOn(globalThis, 'fetch').mockImplementation(() => new Promise((resolve) => (answer = resolve)));
@@ -65,7 +65,7 @@ describe('ContactForm', () => {
     expect(button).toBeDisabled();
     expect(screen.getByRole('status')).toHaveTextContent('Sending your message...');
 
-    answer(new Response('', { status: 200 }));
+    answer(Response.json({ success: true }));
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Thanks, Aina! Your message was sent.'));
     expect(screen.getByLabelText('Name')).toHaveValue('');
   });
@@ -84,20 +84,18 @@ describe('ContactForm', () => {
     expect(screen.getByRole('button', { name: /send message/i })).toBeEnabled();
   });
 
-  it('sends the honeypot so netlify can drop spam', async () => {
+  it('quietly drops a message when the spam trap is ticked', async () => {
     const user = userEvent.setup();
-    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('', { status: 200 }));
+    const fetchMock = vi.spyOn(globalThis, 'fetch');
     const { container } = render(<ContactForm email={email} />);
     await fillIn(user);
-    const trap = container.querySelector<HTMLInputElement>('input[name="bot-field"]');
+    const trap = container.querySelector<HTMLInputElement>('input[name="botcheck"]');
     expect(trap).not.toBeNull();
-    if (trap) trap.value = 'i am a bot';
+    if (trap) trap.checked = true;
 
     await user.click(screen.getByRole('button', { name: /send message/i }));
 
-    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
-    const body = new URLSearchParams(String(fetchMock.mock.calls[0]?.[1]?.body));
-    expect(body.get('bot-field')).toBe('i am a bot');
-    expect(body.get('form-name')).toBe('contact');
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Your message was sent.'));
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

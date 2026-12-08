@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { encodeForm, fieldLimits, isValidEmail, validateContact, validateField } from '@/lib/validation';
+import { fieldLimits, isValidEmail, validateContact, validateField } from '@/lib/validation';
 
 const good = {
   name: 'Aina',
@@ -45,11 +45,5 @@ describe('validateContact', () => {
 describe('isValidEmail', () => {
   it('accepts normal addresses', () => {
     expect(isValidEmail('first.last+tag@sub.example.my')).toBe(true);
-  });
-});
-
-describe('encodeForm', () => {
-  it('url encodes the fields the way netlify forms expects', () => {
-    expect(encodeForm({ 'form-name': 'contact', message: 'a & b = c' })).toBe('form-name=contact&message=a+%26+b+%3D+c');
   });
 });

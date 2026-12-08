@@ -1,9 +1,9 @@
 // checks on the real content, so a typo in the data fails the tests instead of the live site
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { projects } from '@/data/projects';
 import { experienceAreas, skillGroups, education } from '@/data/profile';
 import { navigation, person, socials } from '@/data/site';
+import { GET, getStaticPaths } from '@/pages/projects/[slug].html';
 
 const slugs = new Set(projects.map((project) => project.slug));
 
@@ -92,19 +92,15 @@ describe('profile', () => {
   });
 });
 
-describe('netlify redirects', () => {
-  it('sends every old .html case study address to its project page', () => {
-    const file = readFileSync(new URL('../../public/_redirects', import.meta.url), 'utf8');
-    const rules = file
-      .split('\n')
-      .map((line) => line.trim())
-      .filter((line) => line && !line.startsWith('#'))
-      .map((line) => line.split(/\s+/));
+describe('old .html addresses', () => {
+  it('has a forwarding page for every project, pointing at its project page', async () => {
+    const paths = await getStaticPaths({} as Parameters<typeof getStaticPaths>[0]);
+    expect(new Set(paths.map((path) => path.params['slug']))).toEqual(slugs);
 
-    // a placeholder must be a whole path segment, or netlify redirects to the literal text
-    for (const [from, to] of rules) expect(`${from} ${to}`).not.toMatch(/:[a-z]+\./);
-    for (const slug of slugs) {
-      expect(rules, slug).toContainEqual([`/projects/${slug}.html`, `/projects/${slug}/`, '301']);
-    }
+    const site = new URL('https://example.com');
+    const response = await GET({ params: { slug: 'streamix' }, site } as unknown as Parameters<typeof GET>[0]);
+    const html = await response.text();
+    expect(html).toContain('<meta http-equiv="refresh" content="0; url=/projects/streamix/">');
+    expect(html).toContain('<link rel="canonical" href="https://example.com/projects/streamix/">');
   });
 });

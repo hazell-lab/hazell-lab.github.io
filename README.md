@@ -2,7 +2,7 @@
 
 My personal portfolio: an editorial, responsive site with light and dark themes that presents my front-end projects, skills, education and internship availability, with a case study page for every project.
 
-**Live site:** https://hazimaqil-portfolio.netlify.app
+**Live site:** https://hazell-lab.github.io
 
 ![Portfolio home page on desktop](docs/screenshots/01-hero-desktop-light.png)
 
@@ -21,7 +21,7 @@ My personal portfolio: an editorial, responsive site with light and dark themes 
 - **Stats band and "How I work"**: the totals under the hero (projects, tests, live demos, CGPA) are worked out from the project data and count up once when they scroll into view; screen readers, no JavaScript and reduced motion get the final numbers straight away. Four rising step cards show the process behind every project: plan, build, test, ship.
 - **Skills connected to projects**: front-end skills first, tools and supporting knowledge after. Each skill shows the numbers of the projects that use it, and a `site` tag where this portfolio itself uses it. No percentage bars.
 - **Light and dark themes** (React island) that follow the system setting, can be switched by hand, are saved in localStorage and load without a flash.
-- **Contact form** (React island) on Netlify Forms with a spam honeypot, per-field errors linked to their fields, a sending state, a 15 second time limit, and a success message only when Netlify really accepted the message. Without JavaScript the same form posts to Netlify the normal way.
+- **Contact form** (React island) sent through Web3Forms, with a spam honeypot, per-field errors linked to their fields, a sending state, a 15 second time limit, and a success message only when Web3Forms really accepted the message. Without JavaScript the same form posts to Web3Forms the normal way.
 - **Accessibility**: skip link, landmarks, one `h1` per page, alt text on every image, visible focus, keyboard friendly menu and dialog, and no motion when the system asks for reduced motion. Checked with axe on every page type in both themes.
 - **Performance**: static HTML first, React only where something is interactive, responsive WebP images in several sizes, self-hosted fonts with the above-the-fold faces preloaded, and lazy loading below the fold.
 - **SEO**: a title, description and canonical link on every page, Open Graph and Twitter cards with a 1200×630 image, JSON-LD structured data, `robots.txt`, a sitemap and a 404 page.
@@ -37,7 +37,7 @@ My personal portfolio: an editorial, responsive site with light and dark themes 
 | Data | GitHub REST API (public, no key) for the repository panel |
 | Testing | Vitest and React Testing Library (unit, hooks, components), Playwright (end to end), axe-core (accessibility) |
 | Quality | `astro check`, ESLint with typescript-eslint, eslint-plugin-astro and the React hooks rules |
-| Hosting | Netlify, with Netlify Forms for the contact form |
+| Hosting | GitHub Pages, deployed by GitHub Actions; Web3Forms for the contact form |
 
 ## Architecture
 
@@ -51,7 +51,7 @@ src/data/*.ts  ──►  src/lib/*.ts (pure helpers)  ──►  src/components
                               src/components/react/*.tsx  (islands: theme, projects, gallery, repo, contact)
                                      │ uses
                                      ▼
-                              src/hooks/*.ts  ──►  src/services/*.ts  (network: github, netlify forms)
+                              src/hooks/*.ts  ──►  src/services/*.ts  (network: github, web3forms)
 ```
 
 - **`src/data/`** holds every fact on the site: `site.ts` (name, title, links, navigation), `profile.ts` (about, skills, education, courses, experience, jobs) and `projects.ts` (all nine projects). The types are in `src/types/content.ts`.
@@ -71,7 +71,7 @@ src/data/*.ts  ──►  src/lib/*.ts (pure helpers)  ──►  src/components
 - **`src/services/`** is the only code that talks to the network:
   - `http.ts`: `fetchWithTimeout`, which combines a time limit with the caller's abort signal.
   - `github.ts`: validates the API answer before use, and caches it in sessionStorage.
-  - `contact.ts`: posts to Netlify Forms.
+  - `contact.ts`: posts to Web3Forms.
 - **`src/scripts/`** keeps the small vanilla parts that need no React: menu, scroll progress and active section, reveal on scroll, the stats count-up, and the clock. `main.ts` starts each one on its own.
 - **`src/pages/projects/[slug].astro`** builds one page per project with `getStaticPaths`, so adding a project to `projects.ts` adds its page, card, filter count, sitemap entry and links automatically.
 
@@ -107,7 +107,8 @@ portfolio/
 │   └── e2e/                   playwright: pages, home, project pages, contact form, axe
 ├── docs/screenshots/           desktop and mobile screenshots
 ├── astro.config.mjs
-├── netlify.toml               build, redirects and security headers
+├── .github/workflows/pages.yml  check, build and deploy to github pages
+├── netlify.toml               sends the old netlify address to the new site
 ├── playwright.config.ts
 ├── vitest.config.ts
 └── eslint.config.js
@@ -145,12 +146,12 @@ The dev server runs at http://localhost:4321.
 
 | Name | Needed | Default | Used for |
 |---|---|---|---|
-| `SITE_URL` | no | `https://hazimaqil-portfolio.netlify.app` | canonical links, the sitemap, robots.txt, link previews and structured data |
+| `SITE_URL` | no | `https://hazell-lab.github.io` | canonical links, the sitemap, robots.txt, link previews and structured data |
 | `GOATCOUNTER_CODE` | no | not set, so nothing is counted | page view counts with [GoatCounter](https://www.goatcounter.com): the `name` in `name.goatcounter.com` |
 
-Copy `.env.example` to `.env` to change it locally. On Netlify, set it under **Site configuration → Environment variables**, for example when the site moves to its own domain. The site needs no secret keys: Netlify Forms needs none, and the GitHub panel uses the public API without a token, so no token is ever shipped to the browser.
+Copy `.env.example` to `.env` to change it locally, or set it in the deploy workflow, for example when the site moves to its own domain. The site needs no secret keys: the Web3Forms access key is public by design, and the GitHub panel uses the public API without a token, so no token is ever shipped to the browser.
 
-**Page view counts:** when `GOATCOUNTER_CODE` is set, every page loads GoatCounter's script from `gc.zgo.at`, and the Content Security Policy allows that script and the counter's own address. GoatCounter sets no cookies, so the site still has no cookie banner. Set the code only on Netlify, so local builds and tests are never counted. The code is checked by `src/lib/analytics.mjs`, and anything that is not a valid code turns counting off.
+**Page view counts:** when `GOATCOUNTER_CODE` is set, every page loads GoatCounter's script from `gc.zgo.at`, and the Content Security Policy allows that script and the counter's own address. GoatCounter sets no cookies, so the site still has no cookie banner. Set the code only as a repository variable for the deploy workflow, so local builds and tests are never counted. The code is checked by `src/lib/analytics.mjs`, and anything that is not a valid code turns counting off.
 
 ## Testing
 
@@ -181,9 +182,9 @@ npm run test:e2e
   - menu navigation, the mobile menu and the skip link
   - case study contents, the front-end section, previous/next and related links
   - the lightbox, and the repository panel with GitHub mocked, for both success and refusal
-  - the Netlify detection form, and the contact form's errors, success and failure
+  - the contact form's Web3Forms setup, errors, success and failure, and the old `.html` addresses forwarding
   - an axe scan of every page type in light and dark mode
-- The contact tests answer the form's request themselves (status 200, then status 500). Real delivery through Netlify Forms can only be checked on the deployed site.
+- The contact tests answer the form's request themselves (status 200, then status 500), so no real email is sent. Real delivery through Web3Forms can only be checked on the deployed site.
 - To use an installed browser instead of downloading Chromium, set `PW_CHANNEL=msedge` or `PW_CHANNEL=chrome`.
 
 Results on 24 November 2026: 93 unit and component tests passed; 94 end to end tests passed and 4 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
@@ -199,7 +200,7 @@ Local results, measured on 16 November 2026 with Lighthouse 13.6 in headless Edg
 | Streamix case study | Mobile | 100 | 100 | 100 | 100 | 0.8 s | 70 ms | 0.001 |
 | Streamix case study | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 ms | 0.001 |
 
-Live results, measured on 24 November 2026 with Lighthouse 13.6 in headless Edge against https://hazimaqil-portfolio.netlify.app (one run each, so expect some variation between runs):
+Live results, measured on 24 November 2026 with Lighthouse 13.6 in headless Edge against the site when it was still on Netlify (one run each, so expect some variation between runs):
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
@@ -208,29 +209,21 @@ Live results, measured on 24 November 2026 with Lighthouse 13.6 in headless Edge
 | Streamix case study | Mobile | 100 | 100 | 92 | 100 | 1.3 s | 0 ms | 0 |
 | Streamix case study | Desktop | 98 | 100 | 92 | 100 | 0.5 s | 0 ms | 0.002 |
 
-Best practices is 92 on every live page because Netlify adds its own badge script (`/.netlify/scripts/hud`) to published sites, and the Content Security Policy blocks the inline code it tries to run, which logs console errors. The site's own code logs none. On the home page on mobile, the first response from the server took 820 ms in that run.
+Best practices was 92 on every live page because Netlify added its own badge script (`/.netlify/scripts/hud`) to published sites, and the Content Security Policy blocks the inline code it tries to run, which logs console errors. The site's own code logs none. On the home page on mobile, the first response from the server took 820 ms in that run.
 
 ## Build and deploy
 
-The Netlify setup is split so it works for both kinds of deploy:
+The site is hosted on **GitHub Pages** at https://hazell-lab.github.io, from this repository (`hazell-lab/hazell-lab.github.io`).
 
-- **`netlify.toml`:** build settings (`npm run build`, publish `dist`, Node 22). Netlify only reads it when it builds from the Git repository.
-- **`public/_redirects`:** the old `/projects/<name>.html` and `/index.html` addresses go permanently to the new clean ones.
-- **`public/_headers`:** `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and `Cross-Origin-Opener-Policy` on every page, and long caching for the hashed files in `/_astro/`. Astro adds a Content Security Policy with hashes for its inline scripts to every page; `connect-src` allows only this site and `api.github.com`, plus the GoatCounter address when counting is on.
-- **Forms:** the visible form is a React island, so `Contact.astro` also renders a hidden copy with the same name and fields (`data-netlify="true"`) for Netlify to detect at deploy time. Form detection must be on under **Forms** in the Netlify dashboard. Messages appear there, and email alerts are set under **Site configuration → Notifications → Form submission notifications**.
+**From Git (how this site is deployed):** `.github/workflows/pages.yml` runs on every push to `main`. It installs the exact packages from `package-lock.json`, runs `astro check`, ESLint and the unit tests, builds the site and publishes `dist/` to Pages. A failing check stops the deploy, so the live site never gets a broken build. Under **Settings → Pages**, the source must be **GitHub Actions**.
+
+- **Old addresses:** Pages cannot send redirects, so `src/pages/projects/[slug].html.ts` builds a small page at every old `/projects/<name>.html` address that forwards to `/projects/<name>/` at once and gives search engines the new address.
+- **Contact form:** messages go to [Web3Forms](https://web3forms.com), which emails them to me. The access key in `src/data/site.ts` is public by design: it can only send me an email. Without JavaScript the form posts to Web3Forms the normal way and shows their thank-you page.
+- **Security:** Astro adds a Content Security Policy with hashes for its inline scripts to every page; `connect-src` allows only this site, `api.github.com` and `api.web3forms.com`, plus the GoatCounter address when counting is on, and forms may only post to this site and Web3Forms. Pages does not let a site set its own response headers, so headers such as `X-Frame-Options` and `frame-ancestors` (which only work as headers) are not sent.
 - **404:** `dist/404.html` is served for any unknown address.
+- **The old Netlify address:** `netlify.toml` builds nothing. It only sends every request to `hazimaqil-portfolio.netlify.app` to the same path on the new site with a 301, so old links keep working.
 
-Everything in `public/` is copied into `dist/`, so the redirects and headers apply however the site is deployed.
-
-**From Git (how this site is deployed):** the repository is connected in Netlify, so every push to `main` builds with the settings in `netlify.toml` and goes live.
-
-**Drag and drop:**
-
-```bash
-npm run build
-```
-
-Then drop the `dist` folder (not the project folder) onto **Deploys** in the Netlify dashboard.
+**Page view counts on Pages:** set `GOATCOUNTER_CODE` under **Settings → Secrets and variables → Actions → Variables**. The workflow passes it to the build.
 
 ## Projects featured
 

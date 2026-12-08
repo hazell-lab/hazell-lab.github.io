@@ -5,11 +5,12 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import { goatCounter, GOATCOUNTER_SCRIPT } from './src/lib/analytics.mjs';
 
-// the public address of the site. set SITE_URL on netlify when the .com domain is ready,
+// the public address of the site, served by github pages from the hazell-lab.github.io repository.
+// set SITE_URL to change it, for example when a custom domain is ready:
 // canonical urls, open graph urls and the sitemap all follow it.
-const site = process.env.SITE_URL ?? 'https://hazimaqil-portfolio.netlify.app';
+const site = process.env.SITE_URL ?? 'https://hazell-lab.github.io';
 
-// page view counting, only when GOATCOUNTER_CODE is set on netlify (see src/lib/analytics.mjs)
+// page view counting, only when GOATCOUNTER_CODE is set in the deploy workflow (see src/lib/analytics.mjs)
 const analytics = goatCounter(process.env.GOATCOUNTER_CODE);
 
 export default defineConfig({
@@ -37,8 +38,9 @@ export default defineConfig({
         "font-src 'self'",
         // the repository panel on project pages reads public data from the github api
         // goatcounter sends each page view to its own server when it is turned on
-        `connect-src 'self' https://api.github.com${analytics ? ` ${analytics.origin}` : ''}`,
-        "form-action 'self'",
+        // web3forms receives the contact form and emails it to me
+        `connect-src 'self' https://api.github.com https://api.web3forms.com${analytics ? ` ${analytics.origin}` : ''}`,
+        "form-action 'self' https://api.web3forms.com",
         "base-uri 'self'",
         "object-src 'none'",
       ],
