@@ -21,7 +21,7 @@ import waveAlbum from '@/assets/images/case/wave-album.webp';
 import waveMobile from '@/assets/images/case/wave-mobile.webp';
 import clipnestWindow from '@/assets/images/case/clipnest-window.webp';
 import hazstoreProduct from '@/assets/images/case/hazstore-product.webp';
-import hazstorePhoneBag from '@/assets/images/case/hazstore-phone-bag.webp';
+import hazstorePhone from '@/assets/images/case/hazstore-phone.webp';
 import hazcastDesktopDark from '@/assets/images/case/hazcast-desktop-dark.webp';
 import hazcastPhone from '@/assets/images/case/hazcast-phone.webp';
 import hazfocusBoard from '@/assets/images/case/hazfocus-board.webp';
@@ -275,11 +275,11 @@ tests/              50 unit tests with a fake audio element`,
     category: 'web',
     featured: true,
     summary:
-      'A responsive electronics store built as a React single page app, with routed shop, product, bag, wishlist and checkout pages. Search, filters and sorting live in the URL, products can be compared side by side, and the demo checkout validates Malaysian phone numbers and postcodes. Every product page is pre-rendered with its own link preview, and 107 Vitest tests and 45 Playwright browser tests run on every push with GitHub Actions.',
+      'An editorial technology shop built as a React single page app. Every product has a one-line verdict, notes on what it is like after a week, a month and a year, and an original labelled drawing made in code. Search and filters live in the URL, products compare side by side, and 125 Vitest tests and 48 Playwright browser tests cover it, run by GitHub Actions.',
     lede:
-      'A responsive e-commerce front end for a fictional electronics shop. I first built it in plain JavaScript, then rebuilt it in React and Vite with real routes, reusable components, custom hooks and an automated test suite.',
-    figure: { value: '107', label: 'Vitest tests' },
-    tests: { count: 107, tool: 'Vitest' },
+      'A responsive e-commerce front end for a fictional technology shop, built in React and Vite. Version 3, "The long test", is a full redesign around one idea: most product pages describe the first day, so this one describes the year after.',
+    figure: { value: '125', label: 'Vitest tests' },
+    tests: { count: 125, tool: 'Vitest' },
     role: 'Solo project: design, front-end code, tests and deployment',
     type: 'React front-end portfolio project',
     stack: ['React', 'Vite', 'React Router', 'Context API', 'Vitest', 'React Testing Library', 'Playwright', 'axe-core', 'ESLint', 'GitHub Actions', 'GitHub Pages', 'localStorage'],
@@ -289,18 +289,19 @@ tests/              50 unit tests with a fake audio element`,
     },
     cover: {
       src: hazstoreCover,
-      alt: 'HazStore home page with a bold black headline, a yellow Shop the collection button and featured wireless headphones',
+      alt: 'HazStore home page with the headline Technology, edited behind a labelled drawing of wireless headphones, and a price tag with a one-line verdict',
     },
     overview: [
-      'HazStore sells 20 fictional products loaded from a JSON catalog. It has a home page with a product spotlight and departments, a shop with search, filters and sorting, a page for every product, a compare page, a bag drawer and bag page, a wishlist, a demo checkout and a demo order history.',
-      'The first version was one HTML page with plain JavaScript. I rebuilt it in **React** to practise routing, components, hooks and testing on a real project, while keeping the same look and saved data.',
+      'HazStore sells 20 fictional products loaded from a JSON catalog. Each one is shown as an original drawing with its features labelled, and comes with a verdict and **long-test notes** for the first week, the first month and the long term. The products, ratings and notes are sample content, and the site says so.',
+      'The first version was one HTML page with plain JavaScript. I rebuilt it in **React** with routes, hooks and tests, and then redesigned it around the long test.',
     ],
     features: [
       { title: 'Search, filters and sorting', text: 'Several categories at once, a price range slider, and rating and availability filters that all combine, with five sort options, removable filter chips and "show more" paging. Filters live in the URL, so a filtered shop can be shared and survives the back button, and old links with fixed price ranges still work.' },
       { title: 'Header search', text: 'Live product suggestions in a keyboard-friendly combobox.' },
-      { title: 'Product pages', text: 'A page for every product (`/product/:id`) with image zoom, quantity selector, stock, related products and recently viewed.' },
+      { title: 'Product pages', text: 'A page for every product (`/product/:id`) built around its drawing: feature labels you can hide, a close-up and zoom, then the verdict, price and stock, the long-test journal, specifications and related products.' },
+      { title: 'How it compares', text: 'Each product page has a table beside the others in its category. On phones it steps through one product at a time and the row names stay pinned.' },
       { title: 'Compare', text: 'Up to three products side by side (`/compare`): price, discount, rating, stock, category and description, all taken from the catalog.' },
-      { title: 'Bag and wishlist', text: 'A slide-in bag drawer and a full bag page, quantity limits based on stock, a free shipping bar (free from RM300) and a wishlist page with "Move all to bag" (out of stock products stay saved).' },
+      { title: 'Bag and wishlist', text: 'A slide-in bag drawer and a full bag page, quantity limits based on stock, a free shipping bar (free from RM300), undo after removing a product, and a wishlist page with "Move all to bag" (out of stock products stay saved).' },
       { title: 'Demo checkout', text: 'Validation for Malaysian phone numbers and 5-digit postcodes, an openly shown demo promo code, a loading state and a confirmation that survives a refresh. No card or bank details are ever asked for.' },
       { title: 'Demo order history', text: 'Placed demo orders are listed at `/orders` with "Buy again". Only the products, prices and order number are kept, never the name, email or address.' },
       { title: 'Saved in the browser', text: 'Bag, wishlist, recently viewed, comparison, demo orders and theme are saved in localStorage and kept in sync between open tabs.' },
@@ -310,12 +311,21 @@ tests/              50 unit tests with a fake audio element`,
       'Filtering, sorting, cart totals, pricing and form validation are **pure functions** in `src/utils`, so they can be tested without rendering anything.',
       'The shop and product pages are code-split with `React.lazy`, so they only download when you visit them.',
       'After every route change, focus moves to the new page heading, and drawers keep the Tab key inside and close with Escape.',
-      'Product images are WebP, the font is self-hosted and preloaded, and a small Vite plugin builds the sitemap from the product catalog.',
+      'Product drawings are SVGs generated by a script, the two typefaces (Schibsted Grotesk and Literata) are self-hosted, and a small Vite plugin builds the sitemap from the product catalog.',
+      'The design runs on **six named colours** in one tokens file, with a separate dark theme. Text meets WCAG AA contrast in both.',
       'Another Vite plugin **pre-renders a page for every product** at build time, with its own title, description, link preview tags and schema.org Product data, so search engines and link previews see the product without running JavaScript.',
       'A strict **Content Security Policy** allows only files from the shop itself, with the one inline theme script allowed by its hash. A unit test fails if that script changes without the hash being updated.',
       '**ESLint** with the React hooks rules and **Prettier** keep the code consistent; fixing what ESLint found removed several effects that set state and caused extra renders.',
     ],
     decisions: [
+      {
+        challenge: 'The old product photos showed real brands\' logos and designs under made-up names.',
+        decision: 'I replaced them with **original drawings made in code**. A script measures each one in a browser and frames them all the same way, and each is labelled as a drawing of a fictional product.',
+      },
+      {
+        challenge: 'Invented reviews and ratings could easily pass as real ones.',
+        decision: 'Ratings are labelled as sample ratings wherever they appear, and the long test is labelled as an illustrative review written for the demo.',
+      },
       {
         challenge: 'Saved bag data can go out of date: a product may be removed or out of stock when the visitor comes back.',
         decision: 'Saved items are checked against the catalog when it loads, quantities are capped at the stock, and storage reads are wrapped in `try/catch` so a blocked storage never breaks the app.',
@@ -336,23 +346,23 @@ tests/              50 unit tests with a fake audio element`,
     testing: {
       intro: [
         'The unit and component tests use **Vitest** and **React Testing Library**. They find elements by role and label, the way a user would, and cover the pure helpers as well as full flows: browsing the shop, adding to the bag, the product page, compare, the promo code, checking out and buying again.',
-        '45 **Playwright** tests run against the production build on a desktop and a phone screen: every page opens from its own link, filters and the back button, the bag drawer and its focus trap, the mobile filter sheet, the demo checkout, and an **axe-core** accessibility check of 10 pages in light and dark. The axe check found buttons whose accessible names did not match their visible text, which I fixed.',
+        '48 **Playwright** tests run against the production build on a desktop and a phone screen: every page opens from its own link, filters and the back button, the bag drawer and its focus trap, the mobile filter sheet, the demo checkout, and an **axe-core** accessibility check of 10 pages in light and dark. The axe check found buttons whose accessible names did not match their visible text, which I fixed.',
       ],
       stats: [
-        { value: '107', label: 'Vitest tests across 16 files' },
-        { value: '45', label: 'Playwright tests' },
-        { value: '89%', label: 'of lines covered' },
+        { value: '125', label: 'Vitest tests across 18 files' },
+        { value: '48', label: 'Playwright tests' },
+        { value: '90%', label: 'of lines covered' },
       ],
       notes: [
-        'I last ran them on 8 December 2026: all 107 Vitest tests passed, and the Playwright tests had 89 passed and 1 skipped (the mobile filter sheet test on the desktop screen).',
+        'I last ran them on 10 December 2026: all 125 Vitest tests passed, and the Playwright tests had 93 passed and 3 skipped (tests that only apply to one screen size).',
         'GitHub Actions runs lint, the format check, the tests with coverage, the build and the browser tests on every push and pull request, and a second workflow publishes the shop to GitHub Pages.',
       ],
     },
     gallery: {
-      source: 'Captured from the live GitHub Pages demo on 8 December 2026.',
+      source: 'Captured from the live GitHub Pages demo on 10 December 2026.',
       images: [
-        { src: hazstoreProduct, alt: 'HazStore product page for Nova Wireless Headphones with breadcrumbs, a 20% off price, stock, quantity, an add to bag button and a compare link', caption: 'The product page, with its own address, stock, quantity and Compare.', frame: 'wide' },
-        { src: hazstorePhoneBag, alt: 'HazStore bag page on a phone in the dark theme with three products, their prices and quantity controls', caption: 'The bag page on a phone, dark theme.', frame: 'phone' },
+        { src: hazstoreProduct, alt: 'HazStore product page for Nova Wireless Headphones with a labelled drawing, a 20% off price, a highlighted one-line verdict, stock and an add to bag button', caption: 'The product page: a labelled drawing, the verdict, price and stock.', frame: 'wide' },
+        { src: hazstorePhone, alt: 'HazStore product page on a phone in the dark theme with the labelled headphones drawing, view thumbnails and a note that it is a drawing', caption: 'The same page on a phone, dark theme.', frame: 'phone' },
       ],
     },
     learned: [
@@ -361,6 +371,7 @@ tests/              50 unit tests with a fake audio element`,
       'Testing components and user flows with React Testing Library.',
       'Focus management for drawers and route changes.',
       'Browser and accessibility testing with Playwright and axe-core, and running it all in CI.',
+      'Redesigning a working app around one idea while its tests keep passing.',
     ],
   },
 
