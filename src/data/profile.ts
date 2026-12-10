@@ -142,8 +142,8 @@ export const experienceAreas: ExperienceArea[] = [
   },
   {
     title: 'Interfaces without a framework',
-    text: 'Built WaveMusic, HazStore, HazCast and HazFocus in plain HTML, CSS and JavaScript: one state object or list as the source of truth, small render functions, saved data checked before it is used, and keyboard-friendly drawers and dialogs.',
-    projects: ['wavemusic', 'hazstore', 'hazcast', 'hazfocus'],
+    text: 'Built WaveMusic, HazCast and HazFocus in plain HTML, CSS and JavaScript: one state object or list as the source of truth, small render functions, saved data checked before it is used, and keyboard-friendly drawers and dialogs.',
+    projects: ['wavemusic', 'hazcast', 'hazfocus'],
   },
   {
     title: 'Backend and databases',
@@ -193,7 +193,7 @@ export const about = {
     },
     {
       label: 'Practice',
-      text: 'Most of what I know comes from **building things**. **Streamix** taught me React, strict TypeScript, routing, custom hooks and testing with React Testing Library. **WaveMusic**, **HazStore**, **HazCast** and **HazFocus** are plain JavaScript on purpose, so I understand the DOM, state and browser APIs without a framework doing it for me. This site is built the same way: Astro for the pages, React for the interactive parts, and tests for both.',
+      text: 'Most of what I know comes from **building things**. **Streamix** taught me React, strict TypeScript, routing, custom hooks and testing with React Testing Library. I first built **HazStore** in plain JavaScript, then rebuilt it in React. **WaveMusic**, **HazCast** and **HazFocus** are plain JavaScript on purpose, so I understand the DOM, state and browser APIs without a framework doing it for me. This site is built the same way: Astro for the pages, React for the interactive parts, and tests for both.',
     },
     {
       label: 'Beyond',
@@ -207,7 +207,7 @@ export const about = {
   /** quick facts, each one backed by a project or my results */
   proof: [
     'Built a React + strict TypeScript app covered by 34 Vitest and React Testing Library tests',
-    'Built 4 web apps in plain JavaScript, with no framework or library',
+    'Built 3 web apps in plain JavaScript, with no framework or library',
     'Fetched live data from REST APIs (TMDB, Open-Meteo) with loading, error and stale-response handling',
     'Built keyboard-friendly drawers, modals and dialogs with focus that returns where it started',
     '5 web projects with live demos, 8 projects with public code on GitHub',
