@@ -161,35 +161,36 @@ tests/          Vitest tests for helpers, hooks and components`,
     category: 'web',
     featured: true,
     summary:
-      'A music listening app in plain JavaScript modules with no framework and no dependencies. It plays real 30-second Apple Music previews, with an artwork-led editorial design, a player you can see at all times, an editable queue, playlists, search with filters and lock-screen controls. 50 unit tests cover the queue, audio engine, player, library and search.',
+      'A music listening app in plain JavaScript modules with no framework and no dependencies. It plays real 30-second Apple Music previews, with an artwork-led editorial design, a player you can see at all times, a queue you can drag to reorder, playlists, search by genre and decade, and offline loading. 68 unit tests and a browser smoke test run before every deploy.',
     lede:
-      'A music listening app written in plain HTML, CSS and JavaScript modules, with no framework and no dependencies. It plays real 30-second previews of 63 songs, loaded live from Apple Music. Version 2.0 is a full rewrite: a new design, a modular codebase and real unit tests.',
-    figure: { value: '50', label: 'unit tests' },
-    tests: { count: 50, tool: 'node:test' },
+      'A music listening app written in plain HTML, CSS and JavaScript modules, with no framework and no dependencies. It plays real 30-second previews of 63 songs, loaded live from Apple Music, in a design set out like a magazine where covers sit as record sleeves.',
+    figure: { value: '68', label: 'unit tests' },
+    tests: { count: 68, tool: 'node:test' },
     role: 'Solo project: design, code, tests and script-drawn artwork',
     type: 'Static front-end portfolio project',
-    stack: ['HTML', 'CSS', 'JavaScript', 'ES modules', 'iTunes Search API', 'Media Session API', 'localStorage', 'Node.js test runner', 'GitHub Actions'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'ES modules', 'iTunes Search API', 'Media Session API', 'localStorage', 'Service Worker', 'Node.js test runner', 'GitHub Actions'],
     links: {
       demo: 'https://hazell-lab.github.io/wavemusic/',
       code: 'https://github.com/hazell-lab/wavemusic',
     },
     cover: {
       src: wavemusicCover,
-      alt: 'WaveMusic Listen page with the number one song in large serif type and the player deck on the right, playing BIRDS OF A FEATHER',
+      alt: 'WaveMusic Listen page with the number one song in large serif type, its cover as a record sleeve, and the player deck on the right playing BIRDS OF A FEATHER',
       caption: 'Listen page with the player deck, which stays in view on desktop.',
     },
     overview: [
-      'WaveMusic has a Listen page, Browse with search and genres, a Library, album, artist, collection and playlist pages, an editable queue and a player that is always in view. The design is led by artwork and set out like a magazine: large serif titles, a mono type for labels and one amber signal colour on near-black. It is meant to feel different from the big streaming apps, not copy them.',
+      'WaveMusic has a Listen page with a top 20 chart, Browse with search, genres and decades, a Library, album, artist, collection and playlist pages, an editable queue and a player that is always in view. The design is led by artwork: large serif titles, a mono type for labels and one amber signal colour on near-black. It is meant to feel different from the big streaming apps, not copy them.',
       'Version 2.0 replaced one 1,895-line script with **small ES modules**, removed the fake offline demo mode, and added a real unit test suite that runs in Node with no dependencies.',
     ],
     features: [
       { title: 'Real previews', text: 'Each song plays its official 30-second preview with real album artwork. One lookup request loads all 63 and is cached for 24 hours.' },
       { title: 'Player', text: 'Play, pause, next, previous (which restarts after 3 seconds), seek, volume, mute, shuffle and repeat off, all or one, with a status lamp for loading, playing, paused and error.' },
-      { title: 'Queue', text: 'An up-next list with play now, move up, move down, remove, play next, add to queue and clear. Turning shuffle off restores the original order.' },
+      { title: 'Queue', text: 'An up-next list you can drag to reorder or move with buttons, with play now, remove, play next, add to queue and clear. Turning shuffle off restores the original order.' },
       { title: 'Library and playlists', text: 'Like songs, follow artists, create, rename and delete playlists, reorder tracks, save a collection as your own and keep a play history.' },
-      { title: 'Search', text: 'Accent- and case-insensitive search across songs, albums, artists and collections, with type and genre filters and clear empty, loading and error states.' },
+      { title: 'Search and browse', text: 'Accent- and case-insensitive search across songs, albums, artists and collections, with type, genre and decade filters kept in the address, plus suggestions based on what you liked or played.' },
       { title: 'Media Session', text: 'Title, artist, album and artwork on the lock screen and in the system media controls, with play, pause, next, previous and seek handlers.' },
-      { title: 'Keyboard', text: '11 shortcuts, including Space or K to play, Shift + arrows for next and previous, arrows to seek, / to search and ? for the full list.' },
+      { title: 'Keyboard', text: 'Shortcuts including Space or K to play, Shift + arrows for next and previous, arrows to seek, / to search and ? for the full list.' },
+      { title: 'Works offline', text: 'After one visit the app itself opens without a connection and reuses the last catalogue. Previews and artwork still come from Apple.' },
       { title: 'Phone layout', text: 'A bottom tab bar and a mini player that opens a full-screen player sheet, with the page behind it made inert.' },
     ],
     frontEnd: [
@@ -201,11 +202,13 @@ tests/          Vitest tests for helpers, hooks and components`,
     ],
     architecture: {
       intro: [
-        '`index.html` is the shell: masthead, an empty `<main>`, the player deck, mini player, tab bar and dialogs. `main.js` wires the modules together and handles every click through one delegated listener and an `ACTIONS` map keyed by `data-action`.',
+        '`index.html` is the shell: masthead, an empty `<main>`, the player deck, mini player, tab bar and dialogs. `main.js` creates the stores, player and router, and every click goes through one delegated listener and a map of actions in `js/app/actions.js`.',
       ],
       tree: `index.html          the app shell
+sw.js               offline shell
 css/                base, layout, player and views
-js/main.js          wiring and the single click handler
+js/main.js          creates the stores, player and router
+js/app/             click actions, dialogs, search and offline setup
 js/router.js        hash router
 js/core/            store, storage, formatting, safe html
 js/data/            catalogue and the apple music loader
@@ -213,8 +216,8 @@ js/player/          audio engine, queue, media session, player
 js/library/         likes, follows, playlists, history
 js/search/          weighted, accent-insensitive search
 js/ui/, js/views/   player ui, track lists, dialogs, pages
-scripts/            dev server, build check, cover art, zip
-tests/              50 unit tests with a fake audio element`,
+scripts/            dev server, build check, lint, cover art
+tests/              68 unit tests and a browser smoke test`,
     },
     decisions: [
       {
@@ -231,29 +234,30 @@ tests/              50 unit tests with a fake audio element`,
       },
       {
         challenge: 'The goal was better engineering without moving to a framework or adding dependencies.',
-        decision: 'Native **ES modules** with no bundler. The same files run in the browser and in Node tests, and a build script copies the app and checks that all 100 local references resolve.',
+        decision: 'Native **ES modules** with no bundler. The same files run in the browser and in Node tests, and a build script copies the app and checks that all 193 local references resolve.',
       },
     ],
     testing: {
       intro: [
-        "`npm test` runs 50 unit tests with Node's built-in test runner and no dependencies. A fake `<audio>` element, an in-memory storage and a seeded shuffle stand in for the browser.",
+        "`npm test` runs 68 unit tests with Node's built-in test runner and no dependencies. A fake `<audio>` element, an in-memory storage and a seeded shuffle stand in for the browser.",
+        'A **browser smoke test** drives headless Chrome through 13 checks, from playing the chart and dragging a queue row to reloading offline. Apple is replaced by fixtures, so it needs no network, and I wrote it without adding any packages.',
       ],
       stats: [
-        { value: '50', label: 'unit tests for queue, audio, player, library and search' },
+        { value: '68', label: 'unit tests' },
+        { value: '13', label: 'browser smoke tests' },
         { value: '0', label: 'runtime or dev dependencies' },
-        { value: '100', label: 'local references checked by the build' },
       ],
       notes: [
-        'I last ran them on 8 December 2026: 50 passed, 0 failed.',
-        'GitHub Actions runs the tests and the build on every push and pull request, and only publishes the built `dist/` folder to GitHub Pages after they pass.',
-        'The rest was checked by hand in Chromium at 1440, 1280, 820 and 390 pixels wide. Firefox, Safari and real phones were not tested yet.',
+        'I last ran them on 11 December 2026: all 68 unit tests and all 13 browser tests passed.',
+        'GitHub Actions runs the lint, the tests, the build and the browser test, and only publishes to GitHub Pages after they all pass.',
+        'Physical media keys and phone lock screens have not been tested.',
       ],
     },
     gallery: {
-      source: 'Captured from the live GitHub Pages demo on 8 December 2026, while a preview was playing.',
+      source: 'Captured from the live GitHub Pages demo on 11 December 2026, while a preview was playing.',
       images: [
-        { src: waveAlbum, alt: 'WaveMusic album page for After Hours with Blinding Lights playing, its row marked in the track list, and the player deck on the right', caption: 'Album page. The deck picks up a tint from the album artwork.', frame: 'wide' },
-        { src: waveMobile, alt: 'WaveMusic full-screen player on a phone with artwork, seek bar, transport controls, volume and the up-next queue', caption: 'On a phone, the mini player opens a full-screen player with the queue.', frame: 'phone' },
+        { src: waveAlbum, alt: 'WaveMusic album page for After Hours with a red tint from the cover, Blinding Lights playing and marked as number 5 on the chart, and the player deck on the right', caption: 'Album page. The header and deck pick up their colour from the record.', frame: 'wide' },
+        { src: waveMobile, alt: 'WaveMusic full-screen player on a phone with the album artwork, seek bar, transport controls and volume', caption: 'On a phone, the mini player opens a full-screen player.', frame: 'phone' },
       ],
     },
     learned: [
@@ -275,11 +279,11 @@ tests/              50 unit tests with a fake audio element`,
     category: 'web',
     featured: true,
     summary:
-      'An editorial technology shop built as a React single page app. Every product has a one-line verdict, notes on what it is like after a week, a month and a year, and an original labelled drawing made in code. Search and filters live in the URL, products compare side by side, and 125 Vitest tests and 48 Playwright browser tests cover it, run by GitHub Actions.',
+      'A technology shop built as a React single page app, with 20 real products from nine brands at Malaysian prices you can check at the source. Picking a colour or configuration changes the photo and the price, search and filters live in the URL, products compare side by side, and 137 Vitest tests and 49 Playwright browser tests run on every push with GitHub Actions.',
     lede:
-      'A responsive e-commerce front end for a fictional technology shop, built in React and Vite. Version 3, "The long test", is a full redesign around one idea: most product pages describe the first day, so this one describes the year after.',
-    figure: { value: '125', label: 'Vitest tests' },
-    tests: { count: 125, tool: 'Vitest' },
+      'A responsive e-commerce front end for a demo technology shop, built in React and Vite. The latest redesign swaps made-up products for a real catalog and presents it like a showroom: large photographs, plain type and every price linked to where it came from.',
+    figure: { value: '137', label: 'Vitest tests' },
+    tests: { count: 137, tool: 'Vitest' },
     role: 'Solo project: design, front-end code, tests and deployment',
     type: 'React front-end portfolio project',
     stack: ['React', 'Vite', 'React Router', 'Context API', 'Vitest', 'React Testing Library', 'Playwright', 'axe-core', 'ESLint', 'GitHub Actions', 'GitHub Pages', 'localStorage'],
@@ -289,19 +293,20 @@ tests/              50 unit tests with a fake audio element`,
     },
     cover: {
       src: hazstoreCover,
-      alt: 'HazStore home page with the headline Technology, edited behind a labelled drawing of wireless headphones, and a price tag with a one-line verdict',
+      alt: 'HazStore home page with a large photo of the AirPods Max 2, its price in ringgit, add to bag buttons and a list of other featured products',
     },
     overview: [
-      'HazStore sells 20 fictional products loaded from a JSON catalog. Each one is shown as an original drawing with its features labelled, and comes with a verdict and **long-test notes** for the first week, the first month and the long term. The products, ratings and notes are sample content, and the site says so.',
-      'The first version was one HTML page with plain JavaScript. I rebuilt it in **React** with routes, hooks and tests, and then redesigned it around the long test.',
+      'HazStore shows 20 real products from nine brands, photographed by their makers and loaded from a JSON catalog. Prices are the **list prices on each brand\'s Malaysian store**, linked from the product page with the date they were checked. Where a brand shows no Malaysian price, the shop says it is a demo price. Stock is made up and checkout is a demo.',
+      'The first version was one HTML page with plain JavaScript. I rebuilt it in **React** with routes, hooks and tests, and have redesigned it since while keeping it tested.',
     ],
     features: [
-      { title: 'Search, filters and sorting', text: 'Several categories at once, a price range slider, and rating and availability filters that all combine, with five sort options, removable filter chips and "show more" paging. Filters live in the URL, so a filtered shop can be shared and survives the back button, and old links with fixed price ranges still work.' },
+      { title: 'Search, filters and sorting', text: 'Several categories and brands at once, a price range slider and an availability filter that all combine, with five sort options including newest, removable filter chips and "show more" paging. Filters live in the URL, so a filtered shop can be shared and survives the back button.' },
       { title: 'Header search', text: 'Live product suggestions in a keyboard-friendly combobox.' },
-      { title: 'Product pages', text: 'A page for every product (`/product/:id`) built around its drawing: feature labels you can hide, a close-up and zoom, then the verdict, price and stock, the long-test journal, specifications and related products.' },
+      { title: 'Product pages', text: 'A page for every product (`/product/:id`) with photos and zoom, highlights, the maker\'s specifications, the price source and related products.' },
+      { title: 'Colours and configurations', text: 'Choosing a colour changes the photo and is kept in the link, choosing a configuration changes the price, and each choice is its own line in the bag.' },
       { title: 'How it compares', text: 'Each product page has a table beside the others in its category. On phones it steps through one product at a time and the row names stay pinned.' },
-      { title: 'Compare', text: 'Up to three products side by side (`/compare`): price, discount, rating, stock, category and description, all taken from the catalog.' },
-      { title: 'Bag and wishlist', text: 'A slide-in bag drawer and a full bag page, quantity limits based on stock, a free shipping bar (free from RM300), undo after removing a product, and a wishlist page with "Move all to bag" (out of stock products stay saved).' },
+      { title: 'Compare', text: 'Up to three products side by side (`/compare`): price, brand, category, colours, stock and specifications, all taken from the catalog.' },
+      { title: 'Bag and wishlist', text: 'A slide-in bag drawer and a full bag page, quantity limits based on stock, a free shipping bar (free from RM1,000), undo after removing a product, and a wishlist page with "Move all to bag" (out of stock products stay saved).' },
       { title: 'Demo checkout', text: 'Validation for Malaysian phone numbers and 5-digit postcodes, an openly shown demo promo code, a loading state and a confirmation that survives a refresh. No card or bank details are ever asked for.' },
       { title: 'Demo order history', text: 'Placed demo orders are listed at `/orders` with "Buy again". Only the products, prices and order number are kept, never the name, email or address.' },
       { title: 'Saved in the browser', text: 'Bag, wishlist, recently viewed, comparison, demo orders and theme are saved in localStorage and kept in sync between open tabs.' },
@@ -311,20 +316,20 @@ tests/              50 unit tests with a fake audio element`,
       'Filtering, sorting, cart totals, pricing and form validation are **pure functions** in `src/utils`, so they can be tested without rendering anything.',
       'The shop and product pages are code-split with `React.lazy`, so they only download when you visit them.',
       'After every route change, focus moves to the new page heading, and drawers keep the Tab key inside and close with Escape.',
-      'Product drawings are SVGs generated by a script, the two typefaces (Schibsted Grotesk and Literata) are self-hosted, and a small Vite plugin builds the sitemap from the product catalog.',
-      'The design runs on **six named colours** in one tokens file, with a separate dark theme. Text meets WCAG AA contrast in both.',
+      'Product photos are WebP, the two typefaces (Schibsted Grotesk and Literata) are self-hosted, and a small Vite plugin builds the sitemap from the product catalog.',
+      'The design is a white gallery page with graphite type and **one accent colour**, used only to show what is selected and where focus is. It has a separate dark theme, and text meets WCAG AA contrast in both.',
       'Another Vite plugin **pre-renders a page for every product** at build time, with its own title, description, link preview tags and schema.org Product data, so search engines and link previews see the product without running JavaScript.',
       'A strict **Content Security Policy** allows only files from the shop itself, with the one inline theme script allowed by its hash. A unit test fails if that script changes without the hash being updated.',
       '**ESLint** with the React hooks rules and **Prettier** keep the code consistent; fixing what ESLint found removed several effects that set state and caused extra renders.',
     ],
     decisions: [
       {
-        challenge: 'The old product photos showed real brands\' logos and designs under made-up names.',
-        decision: 'I replaced them with **original drawings made in code**. A script measures each one in a browser and frames them all the same way, and each is labelled as a drawing of a fictional product.',
+        challenge: 'A shop full of made-up products and ratings cannot be checked, and can look like it is passing them off as real.',
+        decision: 'The catalog is now **real products with a linked source** and check date for each price. No ratings, discounts or reviews are invented.',
       },
       {
-        challenge: 'Invented reviews and ratings could easily pass as real ones.',
-        decision: 'Ratings are labelled as sample ratings wherever they appear, and the long test is labelled as an illustrative review written for the demo.',
+        challenge: 'Not every brand publishes a Malaysian price.',
+        decision: 'Those products are **marked as demo prices** on the site, so a guessed figure never looks like a checked one.',
       },
       {
         challenge: 'Saved bag data can go out of date: a product may be removed or out of stock when the visitor comes back.',
@@ -346,23 +351,23 @@ tests/              50 unit tests with a fake audio element`,
     testing: {
       intro: [
         'The unit and component tests use **Vitest** and **React Testing Library**. They find elements by role and label, the way a user would, and cover the pure helpers as well as full flows: browsing the shop, adding to the bag, the product page, compare, the promo code, checking out and buying again.',
-        '48 **Playwright** tests run against the production build on a desktop and a phone screen: every page opens from its own link, filters and the back button, the bag drawer and its focus trap, the mobile filter sheet, the demo checkout, and an **axe-core** accessibility check of 10 pages in light and dark. The axe check found buttons whose accessible names did not match their visible text, which I fixed.',
+        '49 **Playwright** tests run against the production build on a desktop and a phone screen: every page opens from its own link, filters and the back button, the bag drawer and its focus trap, the mobile filter sheet, the demo checkout, and an **axe-core** accessibility check of 10 pages in light and dark. The axe check found buttons whose accessible names did not match their visible text, which I fixed.',
       ],
       stats: [
-        { value: '125', label: 'Vitest tests across 18 files' },
-        { value: '48', label: 'Playwright tests' },
-        { value: '90%', label: 'of lines covered' },
+        { value: '137', label: 'Vitest tests across 18 files' },
+        { value: '49', label: 'Playwright tests' },
+        { value: '91%', label: 'of lines covered' },
       ],
       notes: [
-        'I last ran them on 10 December 2026: all 125 Vitest tests passed, and the Playwright tests had 93 passed and 3 skipped (tests that only apply to one screen size).',
+        'I last ran them on 11 December 2026: all 137 Vitest tests passed, and the Playwright tests had 95 passed and 3 skipped (tests that only apply to one screen size).',
         'GitHub Actions runs lint, the format check, the tests with coverage, the build and the browser tests on every push and pull request, and a second workflow publishes the shop to GitHub Pages.',
       ],
     },
     gallery: {
-      source: 'Captured from the live GitHub Pages demo on 10 December 2026.',
+      source: 'Captured from the live GitHub Pages demo on 11 December 2026.',
       images: [
-        { src: hazstoreProduct, alt: 'HazStore product page for Nova Wireless Headphones with a labelled drawing, a 20% off price, a highlighted one-line verdict, stock and an add to bag button', caption: 'The product page: a labelled drawing, the verdict, price and stock.', frame: 'wide' },
-        { src: hazstorePhone, alt: 'HazStore product page on a phone in the dark theme with the labelled headphones drawing, view thumbnails and a note that it is a drawing', caption: 'The same page on a phone, dark theme.', frame: 'phone' },
+        { src: hazstoreProduct, alt: 'HazStore product page for AirPods Pro 3 with a large photo, the price in ringgit with a link to Apple Malaysia, a colour picker, stock and an add to bag button', caption: 'The product page: the price links to where it was checked.', frame: 'wide' },
+        { src: hazstorePhone, alt: 'HazStore product page for AirPods Pro 3 on a phone in the dark theme with the photo, a credit to Apple, the price and its source', caption: 'The same page on a phone, dark theme.', frame: 'phone' },
       ],
     },
     learned: [
@@ -371,7 +376,7 @@ tests/              50 unit tests with a fake audio element`,
       'Testing components and user flows with React Testing Library.',
       'Focus management for drawers and route changes.',
       'Browser and accessibility testing with Playwright and axe-core, and running it all in CI.',
-      'Redesigning a working app around one idea while its tests keep passing.',
+      'Redesigning a working app, and changing its data, while keeping its tests useful.',
     ],
   },
 
