@@ -20,15 +20,30 @@
   transform: none;
 }
 
-/* hero intro: each line of the name rises out of its mask */
-.js .hero-word,
-.js .hero-portrait {
-  transform: translateY(105%);
-  transition: transform 1.2s var(--ease-out);
+/* hero intro: the letters of the name rise out of their mask one after another,
+   then the portrait follows. the delay comes from each letter's place in its word
+   (nth-child, because the site's content security policy blocks inline style attributes) */
+.js .hero-char {
+  transform: translateY(112%);
+  transition: transform 1.15s var(--ease-out);
 }
 
-.js .hero-line-2 .hero-word { transition-delay: 0.12s; }
-.js .hero-portrait { transition-delay: 0.24s; }
+.js .hero-char:nth-child(2) { transition-delay: 0.07s; }
+.js .hero-char:nth-child(3) { transition-delay: 0.14s; }
+.js .hero-char:nth-child(4) { transition-delay: 0.21s; }
+.js .hero-char:nth-child(5) { transition-delay: 0.28s; }
+.js .hero-char:nth-child(n + 6) { transition-delay: 0.35s; }
+
+/* the second word starts a beat after the first */
+.js .hero-line-2 .hero-char { transition-delay: 0.3s; }
+.js .hero-line-2 .hero-char:nth-child(2) { transition-delay: 0.37s; }
+.js .hero-line-2 .hero-char:nth-child(3) { transition-delay: 0.44s; }
+.js .hero-line-2 .hero-char:nth-child(n + 4) { transition-delay: 0.51s; }
+
+.js .hero-portrait {
+  transform: translateY(105%);
+  transition: transform 1.2s var(--ease-out) 0.2s;
+}
 
 /* the intro text and the buttons are not hidden: they are the main content and should paint at once */
 .js .hero-meta {
@@ -38,9 +53,7 @@
 }
 
 
-.loaded .hero-word,
-.loaded .hero-portrait,
-.js.loaded .hero-word,
+.js.loaded .hero-char,
 .js.loaded .hero-portrait {
   transform: none;
 }
@@ -78,7 +91,7 @@
   }
 
   .js .reveal,
-  .js .hero-word,
+  .js .hero-char,
   .js .hero-portrait,
   .js .hero-meta,
   .js .hero-grid {

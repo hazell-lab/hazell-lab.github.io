@@ -87,6 +87,12 @@
 
 .hero-word {
   display: inline-block;
+  white-space: nowrap; /* letters are separate boxes, so stop them wrapping */
+}
+
+/* one letter, so it can rise on its own */
+.hero-char {
+  display: inline-block;
 }
 
 /* the outer part does the intro */
@@ -114,12 +120,51 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  transform: scale(1.06);
-  transition: transform 1.4s var(--ease-out);
+  transform: scale(1.14);
+  /* the photo drifts against the pointer, set by pointer.ts as --px and --py (-1 to 1) */
+  translate: calc(var(--px, 0) * -7%) calc(var(--py, 0) * -5%);
+  transition: transform 1.4s var(--ease-out), translate 0.7s var(--ease-out);
 }
 
 .hero-portrait:hover img {
-  transform: scale(1);
+  transform: scale(1.08);
+}
+
+/* scrolling away: the two halves of the name drift apart and the portrait turns a little.
+   only where the browser can tie an animation to the scroll position */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-line:first-child {
+      animation: name-drift-left linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+
+    .hero-line-2 {
+      animation: name-drift-right linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+
+    .hero-portrait {
+      rotate: 0deg;
+      animation: portrait-turn linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70vh;
+    }
+  }
+}
+
+@keyframes name-drift-left {
+  to { translate: -3vw 0; }
+}
+
+@keyframes name-drift-right {
+  to { translate: 3vw 0; }
+}
+
+@keyframes portrait-turn {
+  to { rotate: -7deg; }
 }
 
 .hero-grid {

@@ -21,7 +21,13 @@ export function ProjectCard({ project, variant, composition = 'a' }: Props) {
 
   return (
     <article ref={ref} id={`project-${project.slug}`} className={classes} data-category={project.category} aria-labelledby={titleId}>
-      <a className="project-media" href={project.href} tabIndex={-1} aria-hidden="true">
+      <a
+        className="project-media"
+        href={project.href}
+        tabIndex={-1}
+        aria-hidden="true"
+        {...(variant === 'feature' && { 'data-tilt': '', 'data-cursor': 'View case study' })}
+      >
         <img
           src={image.src}
           srcSet={image.srcSet}

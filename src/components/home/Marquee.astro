@@ -1,0 +1,33 @@
+---
+// a slow strip of the tools i work with, between the hero and the numbers.
+// it only repeats what the skills section says, so it is hidden from screen readers.
+const tools = [
+  'React',
+  'TypeScript',
+  'JavaScript',
+  'Astro',
+  'HTML and CSS',
+  'Accessibility',
+  'Responsive design',
+  'Vitest',
+  'Playwright',
+  'Node.js',
+  'Laravel',
+  'C# and .NET',
+  'Flutter',
+];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {
+      [0, 1].map(() => (
+        <ul class="marquee-group">
+          {tools.map((tool) => (
+            <li>{tool}</li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>

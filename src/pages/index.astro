@@ -2,6 +2,7 @@
 // the home page: every section reads its content from src/data
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero.astro';
+import Marquee from '@/components/home/Marquee.astro';
 import Stats from '@/components/home/Stats.astro';
 import About from '@/components/home/About.astro';
 import Skills from '@/components/home/Skills.astro';
@@ -54,6 +55,7 @@ const jsonLd = {
   current="home"
 >
   <Hero />
+  <Marquee />
   <Stats />
   <About />
   <Skills />
