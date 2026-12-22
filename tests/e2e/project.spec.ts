@@ -61,6 +61,8 @@ test('the lightbox opens, steps, closes with escape and returns focus', async ({
       }),
     )
     .toBeLessThanOrEqual(2);
+  // and all of it fits, so there is nothing to scroll
+  await expect.poll(() => dialog.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0);
   const image = dialog.locator('.lightbox-figure img');
   await expect(image).toHaveAttribute('alt', /dune/);
   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

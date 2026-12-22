@@ -721,9 +721,18 @@
 }
 
 .lightbox-inner {
+  --pad: clamp(12px, 2vw, 24px);
+  --caption-extra: 0px;
   display: grid;
   gap: var(--space-3);
-  padding: clamp(12px, 2vw, 24px);
+  padding: var(--pad);
+}
+
+/* captions wrap onto up to three lines on a phone */
+@media (max-width: 599px) {
+  .lightbox-inner {
+    --caption-extra: 36px;
+  }
 }
 
 .lightbox-bar,
@@ -765,7 +774,8 @@
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: calc(100dvh - 210px);
+  /* the room left by the margins, the two button rows and the caption, so nothing scrolls */
+  max-height: calc(100dvh - 176px - 2 * var(--pad) - var(--caption-extra));
   margin: 0 auto;
   border-radius: 4px;
 }
