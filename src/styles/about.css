@@ -153,3 +153,38 @@
   font-size: var(--fs-xl);
   line-height: 1.1;
 }
+
+/* the portrait leans toward the pointer and catches a little light (pointer.ts sets --rx --ry --mx --my) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-image[data-tilt] {
+    position: relative;
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .about-image[data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 60%);
+    opacity: 0;
+    transition: opacity var(--dur-2) ease;
+  }
+
+  .about-image[data-tilt]:hover::after {
+    opacity: 1;
+  }
+}
+
+/* the key facts get a little warmer when you point at one */
+@media (hover: hover) {
+  .info-card dd {
+    transition: color var(--dur-1) ease, translate var(--dur-2) var(--ease-out);
+  }
+
+  .info-card:hover dd {
+    color: var(--accent);
+    translate: 6px 0;
+  }
+}

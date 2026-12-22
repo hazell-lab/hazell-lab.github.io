@@ -103,3 +103,46 @@
     filter: none;
   }
 }
+
+/* section titles rise into place as their head arrives */
+.section-title {
+  transition: opacity 1s var(--ease-out) 0.15s, transform 1.1s var(--ease-out) 0.15s;
+}
+
+.js .section-head.reveal:not(.visible) .section-title {
+  opacity: 0;
+  transform: translateY(0.3em);
+}
+
+/* big statements fill in word by word while you scroll (src/scripts/textfill.ts) */
+.fill-ready [data-fill] .fill-word {
+  opacity: 0.2;
+  transition: opacity 0.35s ease;
+}
+
+.fill-ready [data-fill] .fill-word.lit {
+  opacity: 1;
+}
+
+/* a thin line across the top of the page fills as you read down it */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 70;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      pointer-events: none;
+      animation: page-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes page-progress {
+  to { transform: scaleX(1); }
+}

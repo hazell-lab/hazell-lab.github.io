@@ -1,7 +1,14 @@
 ---
 // a slow strip of the tools i work with, between the hero and the numbers.
 // it only repeats what the skills section says, so it is hidden from screen readers.
-const tools = [
+interface Props {
+  /** the words to repeat; the default is the tools i work with */
+  items?: string[];
+  /** a bigger strip that runs the other way, for the contact section */
+  large?: boolean;
+}
+
+const defaults = [
   'React',
   'TypeScript',
   'JavaScript',
@@ -16,15 +23,16 @@ const tools = [
   'C# and .NET',
   'Flutter',
 ];
+const { items = defaults, large = false } = Astro.props;
 ---
 
-<div class="marquee" aria-hidden="true">
+<div class:list={['marquee', { 'marquee-large': large }]} aria-hidden="true">
   <div class="marquee-track">
     {
       [0, 1].map(() => (
         <ul class="marquee-group">
-          {tools.map((tool) => (
-            <li>{tool}</li>
+          {items.map((item) => (
+            <li>{item}</li>
           ))}
         </ul>
       ))

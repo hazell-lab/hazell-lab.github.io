@@ -141,3 +141,41 @@
   font-size: var(--fs-sm);
   color: var(--ink-2);
 }
+
+/* pointing at a timeline entry draws an accent line under it and turns its date to the accent */
+.timeline-item,
+.work-item {
+  position: relative;
+}
+
+.timeline-item::after,
+.work-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease-out);
+  pointer-events: none;
+}
+
+.timeline-date,
+.work-date {
+  transition: color var(--dur-1) ease;
+}
+
+@media (hover: hover) {
+  .timeline-item:hover::after,
+  .work-item:hover::after {
+    transform: scaleX(1);
+  }
+
+  .timeline-item:hover .timeline-date,
+  .work-item:hover .work-date {
+    color: var(--accent);
+  }
+}

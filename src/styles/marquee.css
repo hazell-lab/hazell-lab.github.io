@@ -68,3 +68,20 @@
     display: none;
   }
 }
+
+/* the big strip in the contact section runs the other way and has no rules of its own */
+.marquee-large {
+  margin-bottom: clamp(48px, 6vw, 96px);
+  padding-block: clamp(10px, 1.5vw, 18px);
+  border-block: 1px solid var(--rule);
+}
+
+.marquee-large .marquee-track {
+  animation-direction: reverse;
+  animation-duration: 45s;
+}
+
+.marquee-large .marquee-group li {
+  font-size: clamp(2.6rem, 1.4rem + 5vw, 6rem);
+  letter-spacing: -0.03em;
+}

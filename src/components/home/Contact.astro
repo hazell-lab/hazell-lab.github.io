@@ -3,6 +3,7 @@
 // the form itself is a react island (src/components/react/contact/ContactForm.tsx).
 // web3forms emails each message to me (see contactForm in src/data/site.ts).
 import Icon from '@/components/ui/Icon.astro';
+import Marquee from '@/components/home/Marquee.astro';
 import ExternalLink from '@/components/ui/ExternalLink.astro';
 import { person, socials } from '@/data/site';
 import { ContactForm } from '@/components/react/contact/ContactForm';
@@ -17,7 +18,9 @@ const links = socials.filter((social) => social.icon !== 'mail');
       <p class="section-eyebrow">Contact</p>
     </header>
 
-    <h2 class="contact-title reveal" id="contact-title">Let's get <em>in touch.</em></h2>
+    <h2 class="contact-title reveal" id="contact-title" data-fill>Let's get <em>in touch.</em></h2>
+
+    <Marquee large items={['Open to an internship', `${person.availability.label.replace('–', 'to')}`, person.location, 'Say hello']} />
 
     <div class="contact-grid">
       <div class="contact-side">

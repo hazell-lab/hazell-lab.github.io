@@ -15,12 +15,12 @@ import { person } from '@/data/site';
     </SectionHead>
 
     <div class="about-grid">
-      <p class="about-lede reveal" aria-hidden="true">
+      <p class="about-lede reveal" aria-hidden="true" data-fill>
         A student developer who enjoys <em>building for the web.</em>
       </p>
 
       <figure class="about-figure reveal">
-        <div class="about-image">
+        <div class="about-image" data-tilt>
           <Image
             src={profilePhoto}
             alt={`Portrait of ${person.name}`}

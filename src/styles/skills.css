@@ -180,3 +180,22 @@
 .skills-coursework + .skills-coursework {
   margin-top: var(--space-3);
 }
+
+/* each skill row wakes up under the pointer: a soft wash behind it and the items turn to the accent */
+@media (hover: hover) {
+  .skill-row {
+    transition: background-color var(--dur-2) ease;
+  }
+
+  .skill-row:hover {
+    background: var(--accent-soft);
+  }
+
+  .skill-list li {
+    transition: color var(--dur-1) ease;
+  }
+
+  .skill-list li:hover {
+    color: var(--accent);
+  }
+}
