@@ -26,13 +26,6 @@ export interface Person {
   email: string;
   /** one sentence used for meta descriptions */
   summary: string;
-  availability: {
-    label: string;
-    /** iso dates, used for structured data and the countdown text */
-    from: string;
-    to: string;
-    weeks: number;
-  };
   resume: {
     href: string;
     fileName: string;

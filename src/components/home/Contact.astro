@@ -20,14 +20,13 @@ const links = socials.filter((social) => social.icon !== 'mail');
 
     <h2 class="contact-title reveal" id="contact-title" data-fill>Let's get <em>in touch.</em></h2>
 
-    <Marquee large items={['Open to an internship', `${person.availability.label.replace('–', 'to')}`, person.location, 'Say hello']} />
+    <Marquee large items={['Internship confirmed', 'Front-end developer', person.location, 'Say hello']} />
 
     <div class="contact-grid">
       <div class="contact-side">
         <p class="section-subtitle reveal">
-          I am available for an {person.availability.weeks}-week internship from{' '}
-          <strong>{person.availability.label.replace('–', 'to')}</strong>. If you have an opportunity, a question,
-          or feedback on my projects, feel free to contact me.
+          I have an <strong>internship placement confirmed</strong>. If you have a project, a question, or feedback
+          on my work, feel free to contact me.
         </p>
 
         <a class="contact-email reveal" href={`mailto:${person.email}`}>

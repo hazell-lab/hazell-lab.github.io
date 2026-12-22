@@ -11,12 +11,6 @@ export const person: Person = {
   email: 'mdhazim.aqil@gmail.com',
   summary:
     'Software Engineering student at German-Malaysian Institute and front-end developer who builds responsive, accessible web apps with React and TypeScript.',
-  availability: {
-    label: '11 January – 14 May 2027',
-    from: '2027-01-11',
-    to: '2027-05-14',
-    weeks: 18,
-  },
   resume: {
     href: '/assets/resume/resume.pdf',
     fileName: 'Hazim-Aqil-Resume.pdf',

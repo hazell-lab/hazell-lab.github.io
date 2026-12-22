@@ -1,13 +1,13 @@
 # Hazim Aqil — Front-End Developer Portfolio
 
-My personal portfolio: an editorial, responsive site with light and dark themes that presents my front-end projects, skills, education and internship availability, with a case study page for every project.
+My personal portfolio: an editorial, responsive site with light and dark themes that presents my front-end projects, skills, education and experience, with a case study page for every project.
 
 **Live site:** https://hazell-lab.github.io
 
 ![Portfolio home page on desktop](docs/screenshots/01-hero-desktop-light.png)
 
 > Software Engineering student at German-Malaysian Institute (GMI) and front-end developer. I build responsive, accessible web interfaces with React, TypeScript and JavaScript.
-> **Available for internship: 11 January – 14 May 2027.**
+> **Internship placement confirmed.**
 
 ---
 

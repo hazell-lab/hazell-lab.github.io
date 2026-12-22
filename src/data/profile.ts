@@ -201,7 +201,7 @@ export const about = {
     },
     {
       label: 'Next',
-      text: 'I am still early, and I know it. I am looking for an **18-week front-end internship (11 January – 14 May 2027)** with a team where I can ship real work, get my code reviewed and learn how professional front ends are built and maintained.',
+      text: 'I am still early, and I know it. I have an **internship placement confirmed**, and I want to use it to ship real work, get my code reviewed and learn how professional software is built and maintained. Front-end is still where I want to keep getting better.',
     },
   ],
   /** quick facts, each one backed by a project or my results */
@@ -217,7 +217,7 @@ export const about = {
     { label: 'Location', value: 'Melaka, Malaysia' },
     { label: 'Education', value: 'Diploma in Software Engineering' },
     { label: 'Focus', value: 'Front-End Development' },
-    { label: 'Internship availability', value: '11 January – 14 May 2027' },
+    { label: 'Internship', value: 'Placement confirmed' },
   ],
 };
 

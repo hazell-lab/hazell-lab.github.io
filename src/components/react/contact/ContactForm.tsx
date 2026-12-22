@@ -94,7 +94,7 @@ export function ContactForm({ email }: { email: string }) {
         value={state.values.subject}
         error={state.errors.subject}
         maxLength={fieldLimits.subject}
-        placeholder="Internship opportunity"
+        placeholder="Project or question"
         inputRef={bind('subject')}
         onChange={change}
       />
