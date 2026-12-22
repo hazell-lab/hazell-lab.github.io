@@ -175,11 +175,11 @@ tests/          Vitest tests for helpers, hooks and components`,
     },
     cover: {
       src: wavemusicCover,
-      alt: 'WaveMusic Listen page with the number one song in large serif type, its cover as a record sleeve, and the player deck on the right playing BIRDS OF A FEATHER',
+      alt: 'WaveMusic Listen page with the number one song in large, bold type, its cover as a record sleeve, and the player deck on the right playing BIRDS OF A FEATHER',
       caption: 'Listen page with the player deck, which stays in view on desktop.',
     },
     overview: [
-      'WaveMusic has a Listen page with a top 20 chart, Browse with search, genres and decades, a Library, album, artist, collection and playlist pages, an editable queue and a player that is always in view. The design is led by artwork: large serif titles, a mono type for labels and one amber signal colour on near-black. It is meant to feel different from the big streaming apps, not copy them.',
+      'WaveMusic has a Listen page with a top 20 chart, Browse with search, genres and decades, a Library, album, artist, collection and playlist pages, an editable queue and a player that is always in view. The design is led by artwork: large titles, one warm sans-serif throughout and one sea-glass signal colour on near-black. It is meant to feel different from the big streaming apps, not copy them.',
       'Version 2.0 replaced one 1,895-line script with **small ES modules**, removed the fake offline demo mode, and added a real unit test suite that runs in Node with no dependencies.',
     ],
     features: [
@@ -254,10 +254,10 @@ tests/              68 unit tests and a browser smoke test`,
       ],
     },
     gallery: {
-      source: 'Captured from the live GitHub Pages demo on 11 December 2026, while a preview was playing.',
+      source: 'Captured from the live GitHub Pages demo on 22 December 2026, while a preview was playing.',
       images: [
         { src: waveAlbum, alt: 'WaveMusic album page for After Hours with a red tint from the cover, Blinding Lights playing and marked as number 5 on the chart, and the player deck on the right', caption: 'Album page. The header and deck pick up their colour from the record.', frame: 'wide' },
-        { src: waveMobile, alt: 'WaveMusic full-screen player on a phone with the album artwork, seek bar, transport controls and volume', caption: 'On a phone, the mini player opens a full-screen player.', frame: 'phone' },
+        { src: waveMobile, alt: 'WaveMusic full-screen player on a phone with the album artwork, waveform seek bar, transport controls and volume', caption: 'On a phone, the mini player opens a full-screen player.', frame: 'phone' },
       ],
     },
     learned: [
