@@ -6,6 +6,7 @@ import { initScroll } from './scroll';
 import { initIntro, initReveal } from './reveal';
 import { initClock } from './clock';
 import { initCounters } from './counters';
+import { initPointer } from './pointer';
 
 const parts: [string, () => void][] = [
   ['menu', initMenu],
@@ -14,6 +15,7 @@ const parts: [string, () => void][] = [
   ['reveal', initReveal],
   ['clock', initClock],
   ['counters', initCounters],
+  ['pointer', initPointer],
 ];
 
 for (const [name, init] of parts) {
