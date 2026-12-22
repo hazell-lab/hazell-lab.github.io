@@ -26,6 +26,7 @@ import hazstorePhone from '@/assets/images/case/hazstore-phone.webp';
 import hazcastDesktopDark from '@/assets/images/case/hazcast-desktop-dark.webp';
 import hazcastPhone from '@/assets/images/case/hazcast-phone.webp';
 import hazfocusBoard from '@/assets/images/case/hazfocus-board.webp';
+import hazfocusPlan from '@/assets/images/case/hazfocus-plan.webp';
 import hazfocusPhoneFocus from '@/assets/images/case/hazfocus-phone-focus.webp';
 import kiteWindow from '@/assets/images/case/kite-window.webp';
 import islandbarWindow from '@/assets/images/case/islandbar-window.webp';
@@ -431,7 +432,7 @@ tests/              100 unit tests and 35 browser tests`,
     },
     cover: {
       src: hazfocusCover,
-      alt: 'HazFocus dashboard with a day-by-day agenda, progress for each area and a chart of tasks completed over the last 7 days',
+      alt: 'HazFocus dashboard with a green clock panel showing three tasks planned along the hours of the morning, above an agenda grouped by day and progress for each area',
     },
     overview: [
       'You can create tasks with a category, priority and due date, move them across a kanban board, and track progress on a dashboard built from your own data. A Pomodoro timer helps you work through them, and the whole app can be installed on a phone or computer.',
@@ -486,10 +487,11 @@ tests/              100 unit tests and 35 browser tests`,
       ],
     },
     gallery: {
-      source: 'Captured from the live GitHub Pages demo on 8 December 2026.',
+      source: 'Captured from the live GitHub Pages demo on 23 December 2026.',
       images: [
+        { src: hazfocusPlan, alt: 'HazFocus Today page with three tasks planned from 7:41, each with its start time, the time needed and a focus button, and a line saying the plan is done around 11:16', caption: 'The day plan, filled in with what is due first.', frame: 'wide' },
         { src: hazfocusBoard, alt: 'HazFocus kanban board in the light theme with To do, In progress and Completed columns', caption: 'The board in the light theme.', frame: 'wide' },
-        { src: hazfocusPhoneFocus, alt: 'HazFocus focus timer on a phone in the dark theme showing 25 minutes', caption: 'The focus timer on a phone, dark theme.', frame: 'phone' },
+        { src: hazfocusPhoneFocus, alt: 'HazFocus focus timer on a phone in the dark theme, a round dial with 25 minutes marked in yellow', caption: 'The focus timer on a phone, dark theme.', frame: 'phone' },
       ],
     },
     learned: [
