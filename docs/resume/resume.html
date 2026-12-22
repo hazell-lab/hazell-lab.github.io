@@ -36,15 +36,15 @@
 </header>
 
 <h2>Professional Summary</h2>
-<p>Front-end developer and Diploma in Software Engineering student at GMI (CGPA 3.70/4.00). I build responsive, accessible web apps with React, TypeScript and modern JavaScript, and back them with automated tests: five of my web apps are live on GitHub Pages, covered by more than 370 Vitest, Playwright and unit tests. I also led a four-person team and built the Node.js API for our final year mobile app. Keen to keep shipping clean, user-focused interfaces.</p>
+<p>Front-end developer and Diploma in Software Engineering student at GMI (CGPA 3.70/4.00). I build responsive, accessible web apps with React, TypeScript and modern JavaScript. Five are live on GitHub Pages, covered by more than 600 automated tests, and one runs on a server and database I built. I also led a four-person team and wrote the Node.js API for our final year mobile app. Keen to keep shipping clean, user-focused interfaces.</p>
 
 <h2>Technical Skills</h2>
 <div class="skills">
-  <p><strong>Languages:</strong> JavaScript (ES6+), TypeScript, HTML5, CSS3, Dart</p>
+  <p><strong>Languages:</strong> JavaScript (ES6+), TypeScript, HTML5, CSS3, SQL, Dart</p>
   <p><strong>Front End:</strong> React, React Router, Context API, custom hooks, Tailwind CSS, Vite, REST APIs (Axios, Fetch), service workers</p>
   <p><strong>Quality:</strong> Vitest, React Testing Library, Playwright, axe-core, ESLint; accessibility (ARIA, keyboard navigation, focus management)</p>
   <p><strong>Tools:</strong> Git, GitHub, GitHub Actions (CI and deploys), GitHub Pages, Netlify, VS Code, Figma, Postman</p>
-  <p><strong>Also used:</strong> Node.js, Laravel (PHP), C# (.NET, WPF), Flutter, Cloud Firestore, Firebase Authentication, MySQL, SQLite, Gemini and Groq APIs</p>
+  <p><strong>Also used:</strong> Node.js, Cloudflare Workers and D1, passkeys (WebAuthn), Laravel (PHP), C# (.NET, WPF), Flutter, Cloud Firestore, Firebase Authentication, MySQL, SQLite, Gemini and Groq APIs</p>
   <p><strong>Spoken Languages:</strong> Malay (Native), English (Intermediate), German (Basic)</p>
 </div>
 
@@ -61,12 +61,13 @@
 </div>
 
 <div class="item">
-  <div class="row"><span><strong>HazStore – E-commerce Front End</strong><span class="sep">|</span><span class="tech">React, Vite, React Router, Vitest, Playwright, GitHub Actions</span></span>
+  <div class="row"><span><strong>HazStore – E-commerce Web App</strong><span class="sep">|</span><span class="tech">React, TypeScript, Vite, Cloudflare Workers, D1 (SQL), Vitest, Playwright</span></span>
   <span class="right"><a href="https://hazell-lab.github.io/haz-store/">Live Demo</a><span class="sep">|</span><a href="https://github.com/hazell-lab/haz-store">GitHub</a></span></div>
   <ul>
-    <li>Rebuilt a plain JavaScript store in React: shop, product, compare, bag, wishlist, demo checkout and order history pages.</li>
-    <li>Combined filters, sorting and search in the URL, and validated Malaysian phone numbers and postcodes at checkout.</li>
-    <li>Wrote 151 Vitest tests (90% line coverage) and 64 Playwright tests with axe-core checks, all run in CI.</li>
+    <li>Rebuilt a plain JavaScript store in React and strict TypeScript, with shareable filters, product comparison and a demo checkout.</li>
+    <li>Built its server on Cloudflare Workers with a D1 database: stock that can't oversell, retries that never duplicate an order.</li>
+    <li>Added passkey sign-in that stores no name, email or password, and made the shop installable and usable offline.</li>
+    <li>Wrote 206 Vitest tests (90% line coverage) and 82 Playwright tests with axe-core checks, all run in CI.</li>
   </ul>
 </div>
 
@@ -85,7 +86,7 @@
   <span class="right"><a href="https://hazell-lab.github.io/wavemusic/">Live Demo</a><span class="sep">|</span><a href="https://github.com/hazell-lab/wavemusic">GitHub</a></span></div>
   <ul>
     <li>Built a dependency-free player for real song previews, with a queue, playlists, search and lock-screen controls.</li>
-    <li>Rewrote a 1,895-line script into small ES modules, with offline support, 79 Node unit tests and 27 browser tests.</li>
+    <li>Rewrote a 1,895-line script into small ES modules, with offline support, 92 Node unit tests and 33 browser tests.</li>
   </ul>
 </div>
 
@@ -94,7 +95,7 @@
   <span class="right"><a href="https://hazell-lab.github.io/Haz-Cast/">Live Demo</a><span class="sep">|</span><a href="https://github.com/hazell-lab/Haz-Cast">GitHub</a></span></div>
   <ul>
     <li>Built a live forecast dashboard with a two-hour rain outlook, radar map, US weather alerts and SVG temperature charts.</li>
-    <li>Made it installable and usable offline, with saved places and shareable links; core logic covered by 13 unit tests.</li>
+    <li>Made it installable and usable offline, with saved places and shareable links; 39 unit tests and 29 browser tests.</li>
   </ul>
 </div>
 
@@ -102,7 +103,7 @@
   <div class="row"><span><strong>HazFocus – Task and Focus Workspace</strong><span class="sep">|</span><span class="tech">JavaScript, Service Worker, Playwright</span></span>
   <span class="right"><a href="https://hazell-lab.github.io/haz-focus/">Live Demo</a><span class="sep">|</span><a href="https://github.com/hazell-lab/haz-focus">GitHub</a></span></div>
   <ul>
-    <li>Built an offline-ready kanban board with touch drag and drop, a Pomodoro timer and backup; 35 Playwright tests.</li>
+    <li>Built an offline-ready day planner with a kanban board, focus timer, weekly review and optional sync; 111 Playwright tests.</li>
   </ul>
 </div>
 
