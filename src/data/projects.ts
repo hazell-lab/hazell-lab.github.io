@@ -198,7 +198,7 @@ tests/          Vitest tests for helpers, hooks and components`,
     ],
     frontEnd: [
       'Three small observable stores hold the player, library and catalogue state. Views and the player UI subscribe to them, and the queue, library and search logic are **pure functions** that never touch the DOM.',
-      'One `<audio>` element plays everything, so two songs can never overlap. Each load gets a token, so a slow `play()` promise from an earlier track cannot start or show the wrong song.',
+      'The player and the game each have one `<audio>` element, and starting one pauses the other, so two songs never overlap. Each load gets a token, so a slow `play()` promise from an earlier track cannot start or show the wrong song.',
       'The progress bar runs on `requestAnimationFrame` only while audio is playing and the tab is visible, and writes straight to the DOM, so playback never re-renders the page.',
       'Views are HTML strings built with an `html` tagged template that escapes every value, so a playlist named `<b>x</b>` shows as plain text.',
       'The session (queue, track, position, volume, shuffle, repeat) is saved and comes back **paused** after a reload, because browsers block autoplay without a click.',
