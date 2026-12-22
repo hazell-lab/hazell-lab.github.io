@@ -51,6 +51,16 @@ test('the lightbox opens, steps, closes with escape and returns focus', async ({
   const count = dialog.locator('.lightbox-count');
   await expect(dialog).toBeVisible();
   await expect(count).toHaveText('Screenshot 1 of 3');
+  // it sits in the middle of the screen, once the opening animation is over
+  await expect
+    .poll(() =>
+      dialog.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const { clientWidth, clientHeight } = document.documentElement;
+        return Math.max(Math.abs(box.left - (clientWidth - box.right)), Math.abs(box.top - (clientHeight - box.bottom)));
+      }),
+    )
+    .toBeLessThanOrEqual(2);
   const image = dialog.locator('.lightbox-figure img');
   await expect(image).toHaveAttribute('alt', /dune/);
   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
