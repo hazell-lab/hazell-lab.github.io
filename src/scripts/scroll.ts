@@ -59,6 +59,7 @@ export function initScroll(): void {
 
   const header = byId('site-header');
   const backToTop = byId<HTMLButtonElement>('back-to-top');
+  const footerRow = document.querySelector('.footer-bottom');
   const updateSpy = createScrollSpy();
   let lastY = window.scrollY;
   let ticking = false;
@@ -76,7 +77,10 @@ export function initScroll(): void {
     lastY = y;
 
     if (backToTop) {
-      backToTop.classList.toggle('visible', y > 600);
+      // the footer has its own back to top link, so the floating one steps aside
+      // once that row is on screen instead of sitting on top of it
+      const footerShown = footerRow !== null && footerRow.getBoundingClientRect().top < window.innerHeight;
+      backToTop.classList.toggle('visible', y > 600 && !footerShown);
       backToTop.style.setProperty('--progress', max > 0 ? (y / max).toFixed(4) : '0');
     }
 
@@ -95,7 +99,10 @@ export function initScroll(): void {
     },
     { passive: true },
   );
-  window.addEventListener('resize', updateSpy);
+  window.addEventListener('resize', () => {
+    updateSpy();
+    update();
+  });
 
   // keyboard focus inside the header always shows it
   header?.addEventListener('focusin', () => header.classList.remove('tucked'));

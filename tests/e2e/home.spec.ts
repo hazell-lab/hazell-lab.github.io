@@ -126,6 +126,22 @@ test.describe('stats and how i work', () => {
   });
 });
 
+test.describe('back to top', () => {
+  test('the floating button shows while reading and steps aside over the footer link', async ({ page }) => {
+    await page.goto('/');
+    const floating = page.locator('#back-to-top');
+    await expect(floating).toBeHidden();
+
+    await page.evaluate(() => window.scrollTo({ top: 1600, behavior: 'instant' }));
+    await expect(floating).toBeVisible();
+
+    // at the bottom the footer shows its own link, so the button must not cover it
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    await expect(page.locator('.back-to-top-link')).toBeInViewport();
+    await expect(floating).toBeHidden();
+  });
+});
+
 test.describe('mobile menu', () => {
   test.skip(({ isMobile }) => !isMobile, 'only on small screens');
 
