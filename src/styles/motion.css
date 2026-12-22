@@ -20,22 +20,15 @@
   transform: none;
 }
 
-/* hero intro: the letters of the name rise out of their mask one after another,
-   then the portrait follows. --i is each letter's place in the line */
-.js .hero-char {
-  transform: translateY(112%);
-  transition: transform 1.15s var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 70ms);
-}
-
-.js .hero-line-2 .hero-char {
-  transition-delay: calc(var(--i, 0) * 70ms + 120ms);
-}
-
+/* hero intro: each line of the name rises out of its mask */
+.js .hero-word,
 .js .hero-portrait {
   transform: translateY(105%);
-  transition: transform 1.2s var(--ease-out) 0.2s;
+  transition: transform 1.2s var(--ease-out);
 }
+
+.js .hero-line-2 .hero-word { transition-delay: 0.12s; }
+.js .hero-portrait { transition-delay: 0.24s; }
 
 /* the intro text and the buttons are not hidden: they are the main content and should paint at once */
 .js .hero-meta {
@@ -45,7 +38,9 @@
 }
 
 
-.js.loaded .hero-char,
+.loaded .hero-word,
+.loaded .hero-portrait,
+.js.loaded .hero-word,
 .js.loaded .hero-portrait {
   transform: none;
 }
@@ -83,7 +78,7 @@
   }
 
   .js .reveal,
-  .js .hero-char,
+  .js .hero-word,
   .js .hero-portrait,
   .js .hero-meta,
   .js .hero-grid {

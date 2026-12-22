@@ -7,14 +7,9 @@ import ExternalLink from '@/components/ui/ExternalLink.astro';
 import portrait from '@/assets/images/people/portrait-hero.webp';
 import { person, socials } from '@/data/site';
 import { projectPath } from '@/lib/projects';
-
-// each letter is its own element so the name can rise in letter by letter.
-// the heading keeps one plain accessible name, and the letters are hidden from screen readers.
-const letters = (word: string) => [...word];
-const fullName = `${person.firstName} ${person.lastName}`;
 ---
 
-<section class="hero" id="home" aria-labelledby="hero-name" data-pointer-area>
+<section class="hero" id="home" aria-labelledby="hero-name">
   <div class="container">
     <!-- top line of small facts, like the masthead of a magazine -->
     <ul class="hero-meta">
@@ -31,19 +26,13 @@ const fullName = `${person.firstName} ${person.lastName}`;
     </ul>
 
     <!-- the name is the main visual of the page -->
-    <h1 class="hero-name" id="hero-name" aria-label={fullName}>
-      <span class="hero-line" aria-hidden="true">
-        <span class="hero-word">
-          {letters(person.firstName).map((letter, i) => <span class="hero-char" style={`--i:${i}`}>{letter}</span>)}
-        </span>
-      </span>
-      <span class="hero-line hero-line-2" aria-hidden="true">
-        <span class="hero-portrait">
+    <h1 class="hero-name" id="hero-name">
+      <span class="hero-line"><span class="hero-word">{person.firstName}</span></span>
+      <span class="hero-line hero-line-2">
+        <span class="hero-portrait" aria-hidden="true">
           <Image src={portrait} alt="" widths={[180, 360]} sizes="(max-width: 700px) 30vw, 180px" priority />
         </span>
-        <span class="hero-word">
-          <em>{letters(person.lastName).map((letter, i) => <span class="hero-char" style={`--i:${i + 2}`}>{letter}</span>)}</em>
-        </span>
+        <span class="hero-word"><em>{person.lastName}</em></span>
       </span>
     </h1>
 
