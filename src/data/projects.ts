@@ -21,6 +21,7 @@ import waveAlbum from '@/assets/images/case/wave-album.webp';
 import waveMobile from '@/assets/images/case/wave-mobile.webp';
 import clipnestWindow from '@/assets/images/case/clipnest-window.webp';
 import hazstoreProduct from '@/assets/images/case/hazstore-product.webp';
+import hazstoreOrders from '@/assets/images/case/hazstore-orders.webp';
 import hazstorePhone from '@/assets/images/case/hazstore-phone.webp';
 import hazcastDesktopDark from '@/assets/images/case/hazcast-desktop-dark.webp';
 import hazcastPhone from '@/assets/images/case/hazcast-phone.webp';
@@ -275,18 +276,18 @@ tests/              79 unit tests and 27 browser tests`,
   {
     slug: 'hazstore',
     name: 'HazStore',
-    kind: 'E-commerce Front End',
+    kind: 'E-commerce Web App',
     category: 'web',
     featured: true,
     summary:
-      'A technology shop built as a React single page app, with 20 real products from nine brands at Malaysian prices you can check at the source. Picking a colour or configuration changes the photo and the price, search and filters live in the URL, products compare side by side, and 151 Vitest tests and 64 Playwright browser tests run on every push with GitHub Actions.',
+      'A technology shop in React and strict TypeScript, with 20 real products from nine brands at Malaysian prices you can check at the source. A small Cloudflare server keeps live stock, places demo orders and holds passkey accounts with no name, email or password. It can be installed and works offline, and 206 Vitest tests and 82 Playwright tests run on every push.',
     lede:
-      'A responsive e-commerce front end for a demo technology shop, built in React and Vite. It sells real products, with every price linked to where it came from. The latest redesign gives each product colour its own coloured room, with the product standing in front of its name.',
-    figure: { value: '151', label: 'Vitest tests' },
-    tests: { count: 151, tool: 'Vitest' },
-    role: 'Solo project: design, front-end code, tests and deployment',
-    type: 'React front-end portfolio project',
-    stack: ['React', 'Vite', 'React Router', 'Context API', 'Vitest', 'React Testing Library', 'Playwright', 'axe-core', 'ESLint', 'GitHub Actions', 'GitHub Pages', 'localStorage'],
+      'A demo technology shop that began as one HTML page and grew into a tested React app with its own server. Every price links to where it came from, and each product colour has its own coloured room.',
+    figure: { value: '206', label: 'Vitest tests' },
+    tests: { count: 206, tool: 'Vitest' },
+    role: 'Solo project: design, front end, server, tests and deployment',
+    type: 'React portfolio project with its own server',
+    stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Cloudflare Workers', 'D1 (SQLite)', 'WebAuthn passkeys', 'Service Worker', 'Vitest', 'React Testing Library', 'Playwright', 'axe-core', 'GitHub Actions', 'GitHub Pages'],
     links: {
       demo: 'https://hazell-lab.github.io/haz-store/',
       code: 'https://github.com/hazell-lab/haz-store',
@@ -297,7 +298,7 @@ tests/              79 unit tests and 27 browser tests`,
     },
     overview: [
       'HazStore shows 20 real products from nine brands, photographed by their makers and loaded from a JSON catalog. Prices are the **list prices on each brand\'s Malaysian store**, linked from the product page with the date they were checked. Where a brand shows no Malaysian price, the shop says it is a demo price. Stock is made up and checkout is a demo.',
-      'The first version was one HTML page with plain JavaScript. I rebuilt it in **React** with routes, hooks and tests, and have redesigned it since while keeping it tested.',
+      'The first version was one HTML page with plain JavaScript. I rebuilt it in **React**, moved it to **strict TypeScript**, then added a **Cloudflare Worker with a D1 database** for stock, orders and accounts. Built without the server, the shop still works on its own and keeps orders in the browser.',
     ],
     features: [
       { title: 'Search, filters and sorting', text: 'Several categories and brands at once, a price range slider and an availability filter that all combine, with five sort options including newest, removable filter chips and "show more" paging. Filters live in the URL, so a filtered shop can be shared and survives the back button.' },
@@ -309,17 +310,21 @@ tests/              79 unit tests and 27 browser tests`,
       { title: 'Bag and wishlist', text: 'A slide-in bag drawer and a full bag page, quantity limits based on stock, a free shipping bar (free from RM1,000), undo after removing a product, and a wishlist page with "Move all to bag" (out of stock products stay saved).' },
       { title: 'Demo checkout', text: 'Validation for Malaysian phone numbers and 5-digit postcodes, an openly shown demo promo code, a loading state and a confirmation that survives a refresh. No card or bank details are ever asked for.' },
       { title: 'Demo order history', text: 'Placed demo orders are listed at `/orders` with "Buy again". Only the products, prices and order number are kept, never the name, email or address.' },
+      { title: 'Live stock', text: 'Stock comes from the server and goes down with every order, so the last item can only be sold once.' },
+      { title: 'Passkey accounts', text: 'An optional account keeps your orders. You sign in with a fingerprint, face or device PIN, and the server stores no name, email or password.' },
+      { title: 'Installable and offline', text: 'The shop can be added to the home screen, and still opens without a connection.' },
       { title: 'Saved in the browser', text: 'Bag, wishlist, recently viewed, comparison, demo orders and theme are saved in localStorage and kept in sync between open tabs.' },
     ],
     frontEnd: [
-      'Context providers hold the catalog, the bag and wishlist, toasts and UI state, and **custom hooks** (`useCart`, `useWishlist`, `useProductFilters`, `useLocalStorage`, `useDialog`) keep the components small.',
+      'Everything is written in **strict TypeScript**: the app, the server, the tests and the build config.',
+      'Context providers hold the catalog, the bag and wishlist, the account, toasts and UI state, and **custom hooks** (`useCart`, `useWishlist`, `useProductFilters`, `useLocalStorage`, `useDialog`) keep the components small.',
       'Filtering, sorting, cart totals, pricing and form validation are **pure functions** in `src/utils`, so they can be tested without rendering anything.',
       'The shop and product pages are code-split with `React.lazy`, so they only download when you visit them.',
       'After every route change, focus moves to the new page heading, and drawers keep the Tab key inside and close with Escape.',
       'Product photos are WebP, the two typefaces (Schibsted Grotesk and Literata) are self-hosted, and a small Vite plugin builds the sitemap from the product catalog.',
       'The design is built from **coloured rooms**: every product colour has its own wall colour, kept in the catalog and used on the home, shop and product pages. The product name turns white or graphite to suit the photo, and unit tests check the contrast on every wall. There is a separate dark theme, and text meets WCAG AA contrast in both.',
       'Another Vite plugin **pre-renders a page for every product** at build time, with its own title, description, link preview tags and schema.org Product data, so search engines and link previews see the product without running JavaScript.',
-      'A strict **Content Security Policy** allows only files from the shop itself, with the one inline theme script allowed by its hash. A unit test fails if that script changes without the hash being updated.',
+      'A strict **Content Security Policy** allows only files from the shop itself and calls to its own server, with the one inline theme script allowed by its hash. A unit test fails if that script changes without the hash being updated.',
       '**ESLint** with the React hooks rules and **Prettier** keep the code consistent; fixing what ESLint found removed several effects that set state and caused extra renders.',
     ],
     decisions: [
@@ -347,26 +352,43 @@ tests/              79 unit tests and 27 browser tests`,
         challenge: 'A missing product image would make the shop look broken.',
         decision: 'A placeholder image is shown instead, so the page never shows a broken image.',
       },
+      {
+        challenge: 'Two people can buy the last item at the same moment.',
+        decision: 'The **database itself refuses stock below zero**, so one order succeeds and the other customer is told the item sold out.',
+      },
+      {
+        challenge: 'If the connection drops during checkout, the customer cannot tell whether the order went through.',
+        decision: 'Each order carries its own ID. **Trying again returns the first order** instead of placing a second one, also when the customer signed in between the two tries.',
+      },
+      {
+        challenge: 'The website and the server each have a copy of the prices, so they could disagree after an update.',
+        decision: 'GitHub Actions deploys **the server first**, and the website only follows if that succeeds.',
+      },
+      {
+        challenge: 'Switching between light and dark started more than 500 colour fades at once and stuttered.',
+        decision: 'The page now fades as one picture with the **View Transitions API**. The longest freeze on the shop page fell from 139 ms to 30 ms, measured in Chrome on my computer. With reduced motion the theme changes at once.',
+      },
     ],
     testing: {
       intro: [
-        'The unit and component tests use **Vitest** and **React Testing Library**. They find elements by role and label, the way a user would, and cover the pure helpers as well as full flows: browsing the shop, adding to the bag, the product page, compare, the promo code, checking out and buying again.',
-        '64 **Playwright** tests run against the production build on a desktop and a phone screen: every page opens from its own link, filters and the back button, the bag drawer and its focus trap, the mobile filter sheet, the demo checkout, and an **axe-core** accessibility check of 10 pages in light and dark. The axe check found buttons whose accessible names did not match their visible text, which I fixed.',
+        'The unit and component tests use **Vitest** and **React Testing Library**. They find elements by role and label, the way a user would, and cover the pure helpers as well as full flows: browsing the shop, adding to the bag, the product page, compare, the promo code, checking out and buying again. The server is tested against a real local copy of its database.',
+        '82 **Playwright** tests run against the production build, 73 of them on both a desktop and a phone screen and 9 with the server and its database running: every page opens from its own link, filters and the back button, the bag drawer and its focus trap, the mobile filter sheet, the demo checkout, passkey accounts, and an **axe-core** accessibility check of 10 pages in light and dark. The axe check found buttons whose accessible names did not match their visible text, which I fixed.',
       ],
       stats: [
-        { value: '151', label: 'Vitest tests across 21 files' },
-        { value: '64', label: 'Playwright tests' },
+        { value: '206', label: 'Vitest tests across 28 files' },
+        { value: '82', label: 'Playwright tests' },
         { value: '90%', label: 'of lines covered' },
       ],
       notes: [
-        'I last ran them on 22 December 2026: all 151 Vitest tests passed, and the Playwright tests had 123 passed and 5 skipped (tests that only apply to one screen size).',
-        'GitHub Actions runs lint, the format check, the tests with coverage, the build and the browser tests on every push and pull request, and a second workflow publishes the shop to GitHub Pages.',
+        'I last ran them on 23 December 2026: all 206 Vitest tests passed, and the Playwright tests had 149 passed and 6 skipped (tests that only apply to one screen size). The passkey tests use Chrome\'s virtual authenticator.',
+        'GitHub Actions runs lint, the type check, the format check, the tests with coverage, the build and the browser tests on every push to `main` and every pull request. A second workflow deploys the server to Cloudflare and publishes the shop to GitHub Pages.',
       ],
     },
     gallery: {
-      source: 'Captured from the live GitHub Pages demo on 22 December 2026.',
+      source: 'Captured from the live GitHub Pages demo on 23 December 2026.',
       images: [
         { src: hazstoreProduct, alt: 'HazStore product page for AirPods Pro 3 with a large photo on an orange background, the price in ringgit with a link to Apple Malaysia, a colour picker, stock and an add to bag button', caption: 'The product page: the price links to where it was checked.', frame: 'wide' },
+        { src: hazstoreOrders, alt: 'HazStore demo orders page while signed in, with buttons to sign out or delete the account, and one order for AirPods Pro 3 with its number, date, total and a buy again button', caption: 'Signed in with a passkey: orders are kept in the account.', frame: 'wide' },
         { src: hazstorePhone, alt: 'HazStore product page for AirPods Pro 3 on a phone in the dark theme with the photo on an orange background, a credit to Apple, the price and its source', caption: 'The same page on a phone, dark theme.', frame: 'phone' },
       ],
     },
@@ -377,6 +399,9 @@ tests/              79 unit tests and 27 browser tests`,
       'Focus management for drawers and route changes.',
       'Browser and accessibility testing with Playwright and axe-core, and running it all in CI.',
       'Redesigning a working app, and changing its data, while keeping its tests useful.',
+      'Moving a working React app to strict TypeScript.',
+      'Designing a small API and database that stay correct when requests repeat or arrive together.',
+      'How passkeys work, and why the server never needs a password.',
     ],
   },
 

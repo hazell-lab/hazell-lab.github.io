@@ -1,9 +1,9 @@
 // skills, education and experience. every skill group links to the projects that use it.
 import type { Course, EducationEntry, ExperienceArea, Job, ProcessStep, SkillGroup } from '@/types/content';
 
-// web projects, used below so the lists stay short
-const vanillaWeb = ['wavemusic', 'hazstore', 'hazcast', 'hazfocus'];
-const allWeb = ['streamix', ...vanillaWeb];
+// web projects with hand-written css, used below so the lists stay short
+const plainCssWeb = ['wavemusic', 'hazstore', 'hazcast', 'hazfocus'];
+const allWeb = ['streamix', ...plainCssWeb];
 
 /**
  * skills grouped the way i work. core groups are front end, my main focus.
@@ -16,10 +16,10 @@ export const skillGroups: SkillGroup[] = [
     tier: 'core',
     note: 'The languages every interface I build starts from.',
     items: [
-      { name: 'HTML5', projects: vanillaWeb, here: true },
-      { name: 'CSS3', projects: vanillaWeb, here: true },
-      { name: 'JavaScript', projects: vanillaWeb },
-      { name: 'TypeScript', projects: ['streamix'], here: true },
+      { name: 'HTML5', projects: plainCssWeb, here: true },
+      { name: 'CSS3', projects: plainCssWeb, here: true },
+      { name: 'JavaScript', projects: ['wavemusic', 'hazcast', 'hazfocus'] },
+      { name: 'TypeScript', projects: ['streamix', 'hazstore'], here: true },
       { name: 'React', projects: ['streamix', 'hazstore'], here: true },
     ],
   },
@@ -32,8 +32,8 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Tailwind CSS', projects: ['streamix'] },
       { name: 'Bootstrap' },
       { name: 'Responsive Design', projects: allWeb, here: true },
-      { name: 'CSS Grid', projects: vanillaWeb, here: true },
-      { name: 'Flexbox', projects: vanillaWeb, here: true },
+      { name: 'CSS Grid', projects: plainCssWeb, here: true },
+      { name: 'Flexbox', projects: plainCssWeb, here: true },
       { name: 'UI/UX Implementation', projects: allWeb, here: true },
       { name: 'Figma' },
     ],
@@ -46,13 +46,13 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: 'Component Architecture', projects: ['streamix', 'hazstore'], here: true },
       { name: 'React Hooks', projects: ['streamix', 'hazstore'], here: true },
-      { name: 'State Management', projects: ['streamix', 'wavemusic', 'hazfocus'], here: true },
+      { name: 'State Management', projects: ['streamix', 'wavemusic', 'hazstore', 'hazfocus'], here: true },
       { name: 'React Router', projects: ['streamix', 'hazstore'] },
-      { name: 'REST API Integration', projects: ['streamix', 'hazcast'], here: true },
-      { name: 'Asynchronous JavaScript', projects: ['streamix', 'hazcast', 'wavemusic'], here: true },
+      { name: 'REST API Integration', projects: ['streamix', 'hazstore', 'hazcast'], here: true },
+      { name: 'Asynchronous JavaScript', projects: ['streamix', 'hazcast', 'wavemusic', 'hazstore'], here: true },
       { name: 'Form Handling', projects: ['hazstore', 'hazfocus'], here: true },
-      { name: 'Error Handling', projects: ['streamix', 'hazcast'], here: true },
-      { name: 'Data Fetching', projects: ['streamix', 'hazcast', 'wavemusic'], here: true },
+      { name: 'Error Handling', projects: ['streamix', 'hazstore', 'hazcast'], here: true },
+      { name: 'Data Fetching', projects: ['streamix', 'hazcast', 'wavemusic', 'hazstore'], here: true },
       { name: 'Browser APIs', projects: ['wavemusic', 'hazcast', 'hazfocus', 'hazstore'], here: true },
     ],
   },
@@ -64,7 +64,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: 'Vitest', projects: ['streamix', 'hazstore'], here: true },
       { name: 'React Testing Library', projects: ['streamix', 'hazstore'], here: true },
-      { name: 'Unit Testing', projects: ['streamix', 'clipnest', 'kite'], here: true },
+      { name: 'Unit Testing', projects: ['streamix', 'hazstore', 'clipnest', 'kite'], here: true },
       { name: 'Component Testing', projects: ['streamix', 'hazstore'], here: true },
       { name: 'Playwright', projects: ['hazfocus', 'hazstore'], here: true },
       { name: 'ESLint', projects: ['streamix', 'hazstore'], here: true },
@@ -87,8 +87,9 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: 'Node.js', projects: ['yes-halal'] },
       { name: 'Firebase', projects: ['yes-halal'] },
-      { name: 'SQL', projects: ['clipnest'] },
-      { name: 'SQLite', projects: ['clipnest'] },
+      { name: 'SQL', projects: ['hazstore', 'clipnest'] },
+      { name: 'SQLite', projects: ['hazstore', 'clipnest'] },
+      { name: 'Cloudflare Workers', projects: ['hazstore'] },
       { name: 'C#', projects: ['clipnest', 'kite', 'islandbar'] },
       { name: '.NET', projects: ['clipnest', 'kite', 'islandbar'] },
       { name: 'Flutter', projects: ['yes-halal'] },
@@ -132,8 +133,8 @@ export const courses: Course[] = [
 export const experienceAreas: ExperienceArea[] = [
   {
     title: 'React + TypeScript',
-    text: 'Migrated Streamix to strict TypeScript, with React Router, Context API, custom hooks, code splitting with React.lazy, and debounced search synced to the URL.',
-    projects: ['streamix'],
+    text: 'Migrated Streamix and HazStore to strict TypeScript, with React Router, Context API, custom hooks, code splitting with React.lazy, and search and filters synced to the URL.',
+    projects: ['streamix', 'hazstore'],
   },
   {
     title: 'Working with REST APIs',
@@ -147,8 +148,8 @@ export const experienceAreas: ExperienceArea[] = [
   },
   {
     title: 'Backend and databases',
-    text: 'Wrote the Node.js API and Firestore data layer for Yes, Halal, added Firebase Authentication, and tested endpoints with Postman.',
-    projects: ['yes-halal'],
+    text: 'Wrote the Node.js API and Firestore data layer for Yes, Halal, added Firebase Authentication, and tested endpoints with Postman. For HazStore, wrote a Cloudflare Worker with a D1 database for stock, orders and passkey accounts.',
+    projects: ['yes-halal', 'hazstore'],
   },
   {
     title: 'Native Windows apps',
@@ -157,8 +158,8 @@ export const experienceAreas: ExperienceArea[] = [
   },
   {
     title: 'Automated testing',
-    text: 'Wrote 34 Vitest + React Testing Library tests for Streamix, plus 125 unit tests for ClipNest and 103 for Kite, keeping core logic in separate, testable libraries.',
-    projects: ['streamix', 'clipnest', 'kite'],
+    text: 'Wrote 34 Vitest + React Testing Library tests for Streamix and 206 for HazStore with 82 Playwright browser tests, plus 125 unit tests for ClipNest and 103 for Kite, keeping core logic in separate, testable libraries.',
+    projects: ['streamix', 'hazstore', 'clipnest', 'kite'],
   },
   {
     title: 'Leading a team',
@@ -193,7 +194,7 @@ export const about = {
     },
     {
       label: 'Practice',
-      text: 'Most of what I know comes from **building things**. **Streamix** taught me React, strict TypeScript, routing, custom hooks and testing with React Testing Library. I first built **HazStore** in plain JavaScript, then rebuilt it in React. **WaveMusic**, **HazCast** and **HazFocus** are plain JavaScript on purpose, so I understand the DOM, state and browser APIs without a framework doing it for me. This site is built the same way: Astro for the pages, React for the interactive parts, and tests for both.',
+      text: 'Most of what I know comes from **building things**. **Streamix** taught me React, strict TypeScript, routing, custom hooks and testing with React Testing Library. I first built **HazStore** in plain JavaScript, rebuilt it in React and TypeScript, then gave it a small server of its own. **WaveMusic**, **HazCast** and **HazFocus** are plain JavaScript on purpose, so I understand the DOM, state and browser APIs without a framework doing it for me. This site is built the same way: Astro for the pages, React for the interactive parts, and tests for both.',
     },
     {
       label: 'Beyond',
@@ -206,7 +207,7 @@ export const about = {
   ],
   /** quick facts, each one backed by a project or my results */
   proof: [
-    'Built a React + strict TypeScript app covered by 34 Vitest and React Testing Library tests',
+    'Built 2 React + strict TypeScript apps covered by 240 Vitest and React Testing Library tests',
     'Built 3 web apps in plain JavaScript, with no framework or library',
     'Fetched live data from REST APIs (TMDB, Open-Meteo) with loading, error and stale-response handling',
     'Built keyboard-friendly drawers, modals and dialogs with focus that returns where it started',
