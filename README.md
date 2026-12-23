@@ -183,10 +183,11 @@ npm run test:e2e
   - the lightbox, and the repository panel with GitHub mocked, for both success and refusal
   - the contact form's Web3Forms setup, errors, success and failure, and the old `.html` addresses forwarding
   - an axe scan of every page type in light and dark mode
+  - tap areas of at least 44px for every control on a phone, except links inside a sentence
 - The contact tests answer the form's request themselves (status 200, then status 500), so no real email is sent. Real delivery through Web3Forms can only be checked on the deployed site.
 - To use an installed browser instead of downloading Chromium, set `PW_CHANNEL=msedge` or `PW_CHANNEL=chrome`.
 
-Results on 23 December 2026: 94 unit and component tests passed; 109 end to end tests passed and 5 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
+Results on 23 December 2026: 94 unit and component tests passed; 114 end to end tests passed and 10 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
 
 ### Lighthouse
 

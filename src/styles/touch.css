@@ -1,0 +1,79 @@
+/* =========================
+   18. touch
+   every control is at least 44px on small and touch screens. only the area you can tap grows,
+   the text and icons keep their size. links inside a sentence stay as they are.
+========================= */
+
+@media (max-width: 960px), (pointer: coarse) {
+  .btn-sm,
+  .link-arrow,
+  .social-link,
+  .back-to-top-link {
+    min-height: 44px;
+  }
+
+  /* keep the underline as close to the text as before */
+  .link-arrow:not(.btn),
+  .link-arrow:not(.btn):hover {
+    background-position-y: calc(100% - 10px);
+  }
+
+  .logo,
+  .project-contents a,
+  .case-toc a,
+  .repo-name a,
+  .skill-used a,
+  .experience-link,
+  .not-found-list a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .project-contents ol,
+  .experience-links,
+  .not-found-list {
+    row-gap: 0;
+  }
+
+  .project-contents a::after {
+    bottom: 10px;
+  }
+
+  .experience-link {
+    gap: 0.5em;
+  }
+
+  /* the negative margins give back the added height, so nothing around these moves */
+  .case-back {
+    min-height: 44px;
+    margin-block: -12px;
+  }
+
+  .contact-email {
+    min-height: 44px;
+    margin-bottom: -8px;
+  }
+
+  .project-title-link {
+    position: relative;
+    z-index: 1; /* above the line under it, which would cover part of the area */
+    display: inline-block;
+    min-width: 44px;
+    padding-block: 7px;
+    margin-block: -7px;
+  }
+
+  /* short words like "All" get their extra width from an invisible area */
+  .filter-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0 -7px;
+  }
+
+  .case-shot-expand {
+    width: 44px;
+    height: 44px;
+  }
+}
