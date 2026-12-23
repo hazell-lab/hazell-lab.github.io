@@ -40,7 +40,16 @@ export function ProjectGallery({ images, projectName }: Props) {
             />
             {image.caption && <figcaption>{image.caption}</figcaption>}
             {isClient && (
-              <button className="case-shot-expand" type="button" aria-haspopup="dialog" onClick={() => setOpenIndex(index)}>
+              <button
+                className="case-shot-expand"
+                type="button"
+                aria-haspopup="dialog"
+                onClick={(event) => {
+                  // safari does not focus a button when it is clicked, and focus comes back here on close
+                  event.currentTarget.focus({ preventScroll: true });
+                  setOpenIndex(index);
+                }}
+              >
                 <Icon name="expand" />
                 <span className="visually-hidden">
                   View screenshot {index + 1} of {count} of {projectName} larger
