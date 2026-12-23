@@ -98,6 +98,32 @@ test.describe('navigation', () => {
   });
 });
 
+test.describe('sections further down', () => {
+  test('projects come before skills', async ({ page }) => {
+    await page.goto('/');
+    const ids = await page.locator('main section[id]').evaluateAll((list) => list.map((section) => section.id));
+    expect(ids.indexOf('projects')).toBeLessThan(ids.indexOf('skills'));
+  });
+
+  test('are all drawn once the page is idle', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.section:not(.drawn)')).toHaveCount(0);
+  });
+
+  test('a link to a section opens at that section', async ({ page }) => {
+    await page.goto('/#education');
+    const top = () => page.locator('#education').evaluate((section) => Math.round(section.getBoundingClientRect().top));
+    await expect.poll(async () => Math.abs(await top())).toBeLessThan(120);
+  });
+
+  test('a jump straight after opening lands on the right section', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.locator('.hero a[href="#contact"]').first().click();
+    const top = () => page.locator('#contact').evaluate((section) => Math.round(section.getBoundingClientRect().top));
+    await expect.poll(async () => Math.abs(await top())).toBeLessThan(120);
+  });
+});
+
 test.describe('stats and how i work', () => {
   test('the stats band counts up to the real totals', async ({ page }) => {
     await page.goto('/');

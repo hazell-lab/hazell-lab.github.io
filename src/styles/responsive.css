@@ -254,7 +254,8 @@
     align-self: start;
   }
 
-  .feature-c .project-media { order: 0; margin-top: var(--space-4); }
+  /* full width even before the lazy image arrives, so nothing below it jumps */
+  .feature-c .project-media { order: 0; justify-self: stretch; margin-top: var(--space-4); }
   .feature-c .project-figure { margin-top: var(--space-4); }
   .feature-c .project-description { margin-top: var(--space-4); }
 
@@ -398,6 +399,28 @@
 
   .skill-list {
     font-size: 1.05rem;
+  }
+
+  /* skills stay short on phones: the names and the projects behind them, without the footnotes */
+  .section-skills .section-subtitle,
+  .skill-note,
+  .skill-refs > [aria-hidden="true"],
+  .skill-used a > [aria-hidden="true"] {
+    display: none;
+  }
+
+  .skill-row {
+    padding: 18px 0 8px;
+  }
+
+  .skill-used {
+    gap: 0 18px;
+  }
+
+  .skill-used a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .project-filters {
