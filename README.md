@@ -81,7 +81,7 @@ src/data/*.ts  ──►  src/lib/*.ts (pure helpers)  ──►  src/components
 portfolio/
 ├── public/                    files served as they are
 │   ├── assets/                icons, profile.jpg, resume.pdf
-│   ├── og/og-default.png      1200×630 link preview image
+│   ├── og/                    1200×630 link preview pictures, one per page (`npm run previews`)
 │   └── favicon.ico
 ├── src/
 │   ├── assets/images/         images optimised at build time (projects, case, people)
@@ -191,7 +191,7 @@ Results on 23 December 2026: 94 unit and component tests passed; 114 end to end 
 
 ### Lighthouse
 
-Local results, measured on 16 November 2026 with Lighthouse 13.6 in headless Edge against `npm run preview`:
+Older local results, from before the December changes, measured on 16 November 2026 with Lighthouse 13.6 in headless Edge against `npm run preview`:
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
@@ -200,14 +200,16 @@ Local results, measured on 16 November 2026 with Lighthouse 13.6 in headless Edg
 | Streamix case study | Mobile | 100 | 100 | 100 | 100 | 0.8 s | 70 ms | 0.001 |
 | Streamix case study | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 ms | 0.001 |
 
-Live results, measured on 8 December 2026 with Lighthouse 13.7 in headless Edge against https://hazell-lab.github.io (one run each, so expect some variation between runs):
+Live results, measured on 23 December 2026 with Lighthouse 13.9 in headless Chrome against https://hazell-lab.github.io (the middle of three runs each):
 
 | Page | Device | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| Home | Mobile | 97 | 100 | 100 | 100 | 2.1 s | 140 ms | 0 |
-| Home | Desktop | 100 | 100 | 100 | 100 | 0.5 s | 0 ms | 0.003 |
-| Streamix case study | Mobile | 100 | 100 | 100 | 100 | 1.2 s | 40 ms | 0 |
-| Streamix case study | Desktop | 100 | 100 | 100 | 100 | 0.6 s | 0 ms | 0.004 |
+| Home | Mobile | 94 | 100 | 100 | 100 | 1.3 s | 280 ms | 0.007 |
+| Home | Desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 ms | 0.004 |
+| Streamix case study | Mobile | 100 | 100 | 100 | 100 | 0.9 s | 20 ms | 0.001 |
+| Streamix case study | Desktop | 100 | 100 | 100 | 100 | 0.4 s | 20 ms | 0.002 |
+
+The home page on mobile was measured six times and ranged from 69 to 100, because other programs were using the computer. The lowest score came from the run where the computer was slowest. The other scores in the table moved by 6 points or less.
 
 Best practices is 100 on every live page. On Netlify it was 92, because Netlify added its own badge script to published sites and the Content Security Policy blocked it; GitHub Pages adds nothing to the pages.
 
@@ -215,7 +217,7 @@ Best practices is 100 on every live page. On Netlify it was 92, because Netlify 
 
 The site is hosted on **GitHub Pages** at https://hazell-lab.github.io, from this repository (`hazell-lab/hazell-lab.github.io`).
 
-**From Git (how this site is deployed):** `.github/workflows/pages.yml` runs on every pull request and every push to `main`. It installs the exact packages from `package-lock.json`, runs `astro check`, ESLint and the unit tests and builds the site, with the browser tests running next to it in Chromium. On `main` it then publishes `dist/` to Pages. A failing check stops the deploy, so the live site keeps its last working version. When a browser test fails, its report is kept for a week on the workflow run. Under **Settings → Pages**, the source must be **GitHub Actions**.
+**From Git (how this site is deployed):** `.github/workflows/pages.yml` runs on every pull request and every push to `main`. It installs the exact packages from `package-lock.json`, runs `astro check`, ESLint and the unit tests and builds the site, with the browser tests running next to it in Chromium. On `main` it then publishes `dist/` to Pages. A failing check stops the deploy, so the live site keeps its last working version. Changes reach `main` only through a pull request, and GitHub blocks merging until the `build` and `browser-tests` checks pass. When a browser test fails, its report is kept for a week on the workflow run. Under **Settings → Pages**, the source must be **GitHub Actions**.
 
 - **Old addresses:** Pages cannot send redirects, so `src/pages/projects/[slug].html.ts` builds a small page at every old `/projects/<name>.html` address that forwards to `/projects/<name>/` at once and gives search engines the new address.
 - **Contact form:** messages go to [Web3Forms](https://web3forms.com), which emails them to me. The access key in `src/data/site.ts` is public by design: it can only send me an email. Without JavaScript the form posts to Web3Forms the normal way and shows their thank-you page.

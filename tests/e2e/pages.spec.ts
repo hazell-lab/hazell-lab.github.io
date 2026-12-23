@@ -63,9 +63,16 @@ test('every link to another site opens safely in a new tab', async ({ page }) =>
   }
 });
 
-test('the social preview image exists', async ({ page, request }) => {
-  await page.goto('/');
-  const image = await page.locator('meta[property="og:image"]').getAttribute('content');
-  const response = await request.get(new URL(image ?? '').pathname);
-  expect(response.status()).toBe(200);
+test('every page has its own link preview picture', async ({ page, request }) => {
+  const seen = new Set<string>();
+  for (const path of pages) {
+    await page.goto(path);
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+    const response = await request.get(new URL(image ?? '').pathname);
+    expect(response.status(), path).toBe(200);
+    // whatsapp skips pictures that are too big
+    expect((await response.body()).length, path).toBeLessThan(300_000);
+    seen.add(image ?? '');
+  }
+  expect(seen.size).toBe(pages.length);
 });
