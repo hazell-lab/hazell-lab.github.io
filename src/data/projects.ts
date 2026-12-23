@@ -18,6 +18,7 @@ import streamixSearch from '@/assets/images/case/streamix-search.webp';
 import streamixMovies from '@/assets/images/case/streamix-movies.webp';
 import streamixMobile from '@/assets/images/case/streamix-mobile.webp';
 import waveAlbum from '@/assets/images/case/wave-album.webp';
+import waveGame from '@/assets/images/case/wave-game.webp';
 import waveMobile from '@/assets/images/case/wave-mobile.webp';
 import clipnestWindow from '@/assets/images/case/clipnest-window.webp';
 import hazstoreProduct from '@/assets/images/case/hazstore-product.webp';
@@ -189,6 +190,7 @@ tests/          Vitest tests for helpers, hooks and components`,
       { title: 'Player', text: 'Play, pause, next, previous (which restarts after 3 seconds), seek, volume, mute, shuffle and repeat off, all or one, with a status lamp for loading, playing, paused and error.' },
       { title: 'Queue', text: 'An up-next list you can drag to reorder or move with buttons, with play now, remove, play next, add to queue and clear. Turning shuffle off restores the original order.' },
       { title: 'Library and playlists', text: 'Like songs, follow artists, create, rename and delete playlists, reorder tracks, save a collection as your own and keep a play history.' },
+      { title: 'Sharing and backups', text: 'A playlist can be sent as a link that carries its own song list, so nothing is uploaded. The whole library can be saved to a file and loaded in another browser.' },
       { title: 'Search and browse', text: 'Accent- and case-insensitive search across songs, albums, artists and collections, with type, genre and decade filters kept in the address, plus suggestions based on what you liked or played.' },
       { title: 'All of Apple Music', text: 'The same search also runs on Apple Music. Songs found there can be played, queued, liked and saved like the built-in ones, and their albums and artists have pages too.' },
       { title: 'Needle Drop', text: 'A guessing game: hear two seconds of a song and pick it from four. It has its own sound, so the queue is left alone.' },
@@ -258,9 +260,10 @@ tests/              109 unit tests and 37 browser tests`,
       ],
     },
     gallery: {
-      source: 'Captured from the live GitHub Pages demo on 22 December 2026, while a preview was playing.',
+      source: 'Captured from the live GitHub Pages demo on 23 December 2026.',
       images: [
         { src: waveAlbum, alt: 'WaveMusic album page for After Hours with a red tint from the cover, Blinding Lights playing and marked as number 5 on the chart, and the player deck on the right', caption: 'Album page. The header and deck pick up their colour from the record.', frame: 'wide' },
+        { src: waveGame, alt: 'Needle Drop, seven songs into a game, with the right answer Anti-Hero marked, its cover on the record label, and a bar for the points each song earned', caption: 'Needle Drop, the guessing game. Each bar is as tall as the points that song earned.', frame: 'wide' },
         { src: waveMobile, alt: 'WaveMusic full-screen player on a phone with the album artwork, waveform seek bar, transport controls and volume', caption: 'On a phone, the mini player opens a full-screen player.', frame: 'phone' },
       ],
     },
