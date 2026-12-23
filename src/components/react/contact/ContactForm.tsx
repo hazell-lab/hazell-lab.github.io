@@ -3,8 +3,8 @@
 // and gives the email address as the way to reach me.
 // without javascript the same form still posts to web3forms the normal way, and the browser's
 // own required and email checks stay on until react takes over, so it never posts empty.
-import { useRef } from 'react';
-import { fieldLimits, type ContactField } from '@/lib/validation';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { contactFields, fieldLimits, type ContactField } from '@/lib/validation';
 import { contactFormName } from '@/services/contact';
 import { contactForm } from '@/data/site';
 import { useContactForm } from '@/hooks/useContactForm';
@@ -14,8 +14,23 @@ import { Icon } from '../ui/Icon';
 
 type FieldElement = HTMLInputElement & HTMLTextAreaElement;
 
+/** what is already in the fields of the plain html form, before react takes it over */
+function readTyped(): [ContactField, string][] {
+  if (typeof document === 'undefined') return [];
+  return contactFields.flatMap((field): [ContactField, string][] => {
+    const element = document.getElementById(field);
+    const typed = element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement ? element.value : '';
+    return typed ? [[field, typed]] : [];
+  });
+}
+
 export function ContactForm({ email }: { email: string }) {
   const { state, change, submit } = useContactForm();
+  // react empties the fields as it takes over, so anything typed before that is put back
+  const [typedEarly] = useState(readTyped);
+  useLayoutEffect(() => {
+    for (const [field, value] of typedEarly) change(field, value);
+  }, [typedEarly, change]);
   const isClient = useIsClient();
   const honeypot = useRef<HTMLInputElement>(null);
   const fields = useRef<Partial<Record<ContactField, FieldElement | null>>>({});

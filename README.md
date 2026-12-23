@@ -187,7 +187,7 @@ npm run test:e2e
 - The contact tests answer the form's request themselves (status 200, then status 500), so no real email is sent. Real delivery through Web3Forms can only be checked on the deployed site.
 - To use an installed browser instead of downloading Chromium, set `PW_CHANNEL=msedge` or `PW_CHANNEL=chrome`.
 
-Results on 23 December 2026: 94 unit and component tests passed; 114 end to end tests passed and 10 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
+Results on 23 December 2026: 96 unit and component tests passed; 116 end to end tests passed and 10 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
 
 ### Lighthouse
 

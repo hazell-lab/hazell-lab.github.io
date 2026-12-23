@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ProjectGallery } from '@/components/react/projects/ProjectGallery';
 import type { GalleryImage } from '@/components/react/projects/types';
@@ -50,6 +50,16 @@ describe('ProjectGallery', () => {
 
     await user.click(within(dialog).getByRole('button', { name: 'Close screenshot' }));
     expect(screen.getByRole('dialog', { hidden: true })).not.toHaveAttribute('open');
+    expect(opener).toHaveFocus();
+  });
+
+  it('returns focus to the picture in safari, which does not focus a clicked button', async () => {
+    const user = userEvent.setup();
+    render(<ProjectGallery images={images} projectName="Demo" />);
+    const opener = screen.getByRole('button', { name: 'View screenshot 2 of 3 of Demo larger' });
+    // a bare click event leaves focus where it was, the same as safari
+    fireEvent.click(opener);
+    await user.click(screen.getByRole('button', { name: 'Close screenshot' }));
     expect(opener).toHaveFocus();
   });
 

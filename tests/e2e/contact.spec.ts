@@ -37,6 +37,26 @@ test('the form posts to web3forms, with a spam trap', async ({ page }) => {
   await expect(form.locator('p:has(input[name="botcheck"])')).toHaveClass(/visually-hidden/);
 });
 
+test('keeps and sends what was typed before the code loaded', async ({ page }) => {
+  const bodies = await answerPost(page, 200);
+  let release: () => void = () => undefined;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/_astro/*.js', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.reload({ waitUntil: 'commit' });
+  await fill(page);
+  release();
+  await hydrated(page, '#contact-form');
+  await expect(page.locator('#contact-form')).toHaveAttribute('novalidate', '');
+
+  await expect(page.locator('#name')).toHaveValue('Aina');
+  await page.locator('#form-submit').click();
+  await expect(page.locator('#form-status')).toHaveText('Thanks, Aina! Your message was sent. I will reply soon.');
+  expect(bodies).toHaveLength(1);
+});
+
 test('shows an error for each field and focuses the first one', async ({ page }) => {
   await page.locator('#form-submit').click();
   await expect(page.locator('#name')).toBeFocused();

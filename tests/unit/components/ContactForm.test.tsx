@@ -26,6 +26,18 @@ describe('ContactForm', () => {
     expect(container.querySelector('form')).toHaveAttribute('novalidate');
   });
 
+  it('keeps what was typed before react took over', () => {
+    const container = document.body.appendChild(document.createElement('div'));
+    container.innerHTML = renderToString(<ContactForm email={email} />);
+    screen.getByLabelText<HTMLInputElement>('Name').value = 'Aina';
+    screen.getByLabelText<HTMLTextAreaElement>('Message').value = 'Hello';
+
+    render(<ContactForm email={email} />, { container, hydrate: true });
+    expect(screen.getByLabelText('Name')).toHaveValue('Aina');
+    expect(screen.getByLabelText('Message')).toHaveValue('Hello');
+    expect(screen.getByLabelText('Email')).toHaveValue('');
+  });
+
   it('shows every error on submit, links it to its field and focuses the first one', async () => {
     const user = userEvent.setup();
     const fetchMock = vi.spyOn(globalThis, 'fetch');
