@@ -97,6 +97,8 @@ export interface Project {
   links: {
     demo?: string;
     code?: string;
+    /** a longer case study on the project's own site */
+    caseStudy?: string;
   };
   /** shown when there is no demo or code link, like "Windows 11 app" */
   platformNote?: string;

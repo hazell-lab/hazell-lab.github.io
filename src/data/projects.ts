@@ -421,7 +421,7 @@ tests/              109 unit tests and 37 browser tests`,
     category: 'web',
     featured: true,
     summary:
-      'A calm task and focus workspace. The dashboard plans your day with an agenda grouped by date, progress for each area and a 7-day chart of completed tasks and focus time. Includes a day plan that shows whether everything fits, a kanban board with mouse and touch drag and drop, a Pomodoro timer, a weekly review, and optional sync between devices. Installable and works offline, with 111 Playwright tests run on desktop, phone and iPhone screens.',
+      'A calm task and focus workspace. The dashboard plans your day with an agenda grouped by date, progress for each area and a 7-day chart of completed tasks and focus time. Includes a day plan that shows whether everything fits, a kanban board with mouse and touch drag and drop, a Pomodoro timer, a weekly review, and optional sync between devices. Installable and works offline, with 111 Playwright tests run in Chrome, Firefox and Safari’s engine.',
     lede:
       'A task and focus workspace built with plain HTML, CSS and JavaScript. It plans your day, helps you work through it with a focus timer, keeps everything in the browser unless you turn on sync, and opens offline once installed.',
     figure: { value: '111', label: 'end-to-end tests' },
@@ -432,6 +432,7 @@ tests/              109 unit tests and 37 browser tests`,
     links: {
       demo: 'https://hazell-lab.github.io/haz-focus/',
       code: 'https://github.com/hazell-lab/haz-focus',
+      caseStudy: 'https://hazell-lab.github.io/haz-focus/case-study.html',
     },
     cover: {
       src: hazfocusCover,
@@ -472,20 +473,26 @@ tests/              109 unit tests and 37 browser tests`,
         decision: 'The sample tasks include a few finished earlier in the week, with sample focus time that goes away together with them, so it never mixes into your real history.',
       },
       {
+        challenge: 'On the live site the empty page was drawn first and then pushed down by its own content, with a layout shift score of up to 0.66 on a desktop screen.',
+        decision: 'The content now appears in one go. Lighthouse performance on the live dashboard went from 77 to 100 on desktop and from 90 to 95 on mobile, each the middle one of three runs.',
+      },
+      {
         challenge: 'Accessibility checks found buttons whose spoken name did not match their visible text, which breaks voice control.',
         decision: 'Their names now come from the visible text, and the tests run axe on every main view in both themes so it cannot slip back.',
       },
     ],
+    limits:
+      '**Honest limits:** nobody has been watched using it yet, so whether planning by the hour helps people is still an idea, not a result. If two devices edit the same task offline, the newest change wins and the older one is lost.',
     testing: {
       intro: [
-        '`npm test` runs 111 end-to-end tests with Playwright, each on a desktop and a phone screen in Chrome and on an iPhone screen in WebKit, the engine Safari uses. They cover tasks and the board, the dashboard, the day plan, the weekly review, sync and its database rules, the focus timer (with a fake clock, so no waiting), backup and restore including broken and hostile files, offline use, and an axe accessibility check of the main views in light and dark.',
+        '`npm test` runs 111 end-to-end tests with Playwright, each on a desktop and a phone screen in Chrome, on an iPhone screen in WebKit, the engine Safari uses, and on a desktop screen in Firefox. They cover tasks and the board, the dashboard, the day plan, the weekly review, sync and its database rules, the focus timer (with a fake clock, so no waiting), backup and restore including broken and hostile files, offline use, and an axe accessibility check of the main views in light and dark.',
       ],
       stats: [
         { value: '111', label: 'end-to-end tests' },
-        { value: '3', label: 'screens: desktop, phone and iPhone' },
+        { value: '3', label: 'browser engines: Chrome, Safari and Firefox' },
       ],
       notes: [
-        'The last run on GitHub was on 23 December 2026: 319 passed and 14 skipped, over the three screens.',
+        'The last run on GitHub was on 23 December 2026: 428 passed and 16 skipped, over the four browser and screen setups.',
         'GitHub Actions runs them on every push to `main` and every pull request.',
       ],
     },

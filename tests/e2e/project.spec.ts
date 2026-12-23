@@ -19,6 +19,14 @@ test('a team project says what was my part', async ({ page }) => {
   await expect(page.locator('.case-kicker')).toContainText('Team of 4');
 });
 
+test('a project with its own case study links to it', async ({ page }) => {
+  await page.goto('/projects/hazfocus/');
+  const link = page.locator('.case-links').getByRole('link', { name: /full case study/i });
+  await expect(link).toHaveAttribute('href', 'https://hazell-lab.github.io/haz-focus/case-study.html');
+  await page.goto('/projects/streamix/');
+  await expect(page.locator('.case-links').getByRole('link', { name: /full case study/i })).toHaveCount(0);
+});
+
 test('previous and next go around the list', async ({ page }) => {
   await page.goto('/projects/streamix/');
   await expect(page.locator('a[rel="prev"]')).toContainText('IslandBar');

@@ -77,6 +77,13 @@ const testsLabel =
           </ExternalLink>
         )
       }
+      {
+        project.links.caseStudy && (
+          <ExternalLink class="link-arrow" href={project.links.caseStudy}>
+            Full case study <Icon name="arrow" />
+          </ExternalLink>
+        )
+      }
       {project.platformNote && <p class="case-platform">{project.platformNote}</p>}
     </div>
   </div>
