@@ -49,7 +49,7 @@ test('the lightbox opens, steps, closes with escape and returns focus', async ({
   await page.goto('/projects/streamix/');
   await hydrated(page, '.case-gallery');
   const openers = page.locator('.case-shot-expand');
-  await expect(openers).toHaveCount(4);
+  await expect(openers).toHaveCount(5);
 
   const first = openers.first();
   await first.scrollIntoViewIfNeeded();
@@ -58,7 +58,7 @@ test('the lightbox opens, steps, closes with escape and returns focus', async ({
   const dialog = page.locator('dialog.lightbox');
   const count = dialog.locator('.lightbox-count');
   await expect(dialog).toBeVisible();
-  await expect(count).toHaveText('Screenshot 1 of 4');
+  await expect(count).toHaveText('Screenshot 1 of 5');
   // it sits in the middle of the screen, once the opening animation is over
   await expect
     .poll(() =>
@@ -72,15 +72,15 @@ test('the lightbox opens, steps, closes with escape and returns focus', async ({
   // and all of it fits, so there is nothing to scroll
   await expect.poll(() => dialog.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0);
   const image = dialog.locator('.lightbox-figure img');
-  await expect(image).toHaveAttribute('alt', /episode list/);
+  await expect(image).toHaveAttribute('alt', /player/);
   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 
   await page.keyboard.press('ArrowRight');
-  await expect(count).toHaveText('Screenshot 2 of 4');
+  await expect(count).toHaveText('Screenshot 2 of 5');
   const previous = dialog.getByRole('button', { name: 'Previous screenshot' });
   await previous.click();
   await previous.click();
-  await expect(count).toHaveText('Screenshot 4 of 4');
+  await expect(count).toHaveText('Screenshot 5 of 5');
 
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();

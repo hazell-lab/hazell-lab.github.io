@@ -14,6 +14,7 @@ import hazfocusCover from '@/assets/images/projects/hazfocus.webp';
 import kiteCover from '@/assets/images/projects/kite.webp';
 import islandbarCover from '@/assets/images/projects/islandbar.webp';
 
+import streamixPlayer from '@/assets/images/case/streamix-player.webp';
 import streamixEpisodes from '@/assets/images/case/streamix-episodes.webp';
 import streamixSearch from '@/assets/images/case/streamix-search.webp';
 import streamixMovies from '@/assets/images/case/streamix-movies.webp';
@@ -145,6 +146,7 @@ tests/          Vitest tests for helpers, hooks, components and pages`,
     gallery: {
       source: 'Captured from the live GitHub Pages demo on 23 December 2026.',
       images: [
+        { src: streamixPlayer, alt: 'Streamix player showing the Dune: Part Two trailer, with a progress bar and buttons to pause, skip ten seconds, change the volume and go full screen', caption: 'The full-window player, playing a trailer with its own controls.', frame: 'wide' },
         { src: streamixEpisodes, alt: 'Streamix episode list for season 2 of Breaking Bad, with a picture, date and length for each episode', caption: 'Episodes by season: the chosen season is kept in the URL.', frame: 'wide' },
         { src: streamixSearch, alt: 'Streamix search results for the word dune, showing posters, ratings and years', caption: 'Search for "dune": results from movies and TV in one grid.', frame: 'wide' },
         { src: streamixMobile, alt: 'Streamix home page on a phone, with a trending banner, Play and More Info buttons and a row of titles', caption: 'Home on a 390px wide phone.', frame: 'phone' },
