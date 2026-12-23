@@ -107,7 +107,7 @@ portfolio/
 │   └── e2e/                   playwright: pages, home, project pages, contact form, axe
 ├── docs/screenshots/           desktop and mobile screenshots
 ├── astro.config.mjs
-├── .github/workflows/pages.yml  check, build and deploy to github pages
+├── .github/workflows/pages.yml  check pull requests, deploy to github pages
 ├── playwright.config.ts
 ├── vitest.config.ts
 └── eslint.config.js
@@ -186,7 +186,7 @@ npm run test:e2e
 - The contact tests answer the form's request themselves (status 200, then status 500), so no real email is sent. Real delivery through Web3Forms can only be checked on the deployed site.
 - To use an installed browser instead of downloading Chromium, set `PW_CHANNEL=msedge` or `PW_CHANNEL=chrome`.
 
-Results on 8 December 2026: 94 unit and component tests passed; 97 end to end tests passed and 5 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
+Results on 23 December 2026: 94 unit and component tests passed; 101 end to end tests passed and 5 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
 
 ### Lighthouse
 
@@ -214,7 +214,7 @@ Best practices is 100 on every live page. On Netlify it was 92, because Netlify 
 
 The site is hosted on **GitHub Pages** at https://hazell-lab.github.io, from this repository (`hazell-lab/hazell-lab.github.io`).
 
-**From Git (how this site is deployed):** `.github/workflows/pages.yml` runs on every push to `main`. It installs the exact packages from `package-lock.json`, runs `astro check`, ESLint and the unit tests, builds the site and publishes `dist/` to Pages. A failing check stops the deploy, so the live site never gets a broken build. Under **Settings → Pages**, the source must be **GitHub Actions**.
+**From Git (how this site is deployed):** `.github/workflows/pages.yml` runs on every pull request and every push to `main`. It installs the exact packages from `package-lock.json`, runs `astro check`, ESLint and the unit tests and builds the site, with the browser tests running next to it in Chromium. On `main` it then publishes `dist/` to Pages. A failing check stops the deploy, so the live site keeps its last working version. When a browser test fails, its report is kept for a week on the workflow run. Under **Settings → Pages**, the source must be **GitHub Actions**.
 
 - **Old addresses:** Pages cannot send redirects, so `src/pages/projects/[slug].html.ts` builds a small page at every old `/projects/<name>.html` address that forwards to `/projects/<name>/` at once and gives search engines the new address.
 - **Contact form:** messages go to [Web3Forms](https://web3forms.com), which emails them to me. The access key in `src/data/site.ts` is public by design: it can only send me an email. Without JavaScript the form posts to Web3Forms the normal way and shows their thank-you page.
