@@ -94,23 +94,25 @@ export interface Totals {
   projects: number;
   liveDemos: number;
   openSource: number;
-  vitest: number;
-  dotnet: number;
-  checks: number;
+  tests: number;
+  webTests: number;
+  desktopTests: number;
 }
 
 /** the numbers in the hero, worked out from the data so they never drift */
 export function totals(list: readonly Project[]): Totals {
-  const sumTests = (tool: string) =>
-    list.reduce((sum, project) => sum + (project.tests?.tool === tool ? project.tests.count : 0), 0);
+  // unit and browser tests both count, whatever tool runs them
+  const sumTests = (items: readonly Project[]) =>
+    items.reduce((sum, { tests }) => sum + (tests?.count ?? 0) + (tests?.browser ?? 0), 0);
+  const inCategory = (category: Project['category']) => list.filter((project) => project.category === category);
 
   return {
     projects: list.length,
     liveDemos: list.filter((project) => project.links.demo).length,
     openSource: list.filter((project) => project.links.code).length,
-    vitest: sumTests('Vitest'),
-    dotnet: sumTests('xUnit'),
-    checks: sumTests('custom checks'),
+    tests: sumTests(list),
+    webTests: sumTests(inCategory('web')),
+    desktopTests: sumTests(inCategory('desktop')),
   };
 }
 

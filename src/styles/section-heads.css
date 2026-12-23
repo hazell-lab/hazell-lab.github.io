@@ -5,7 +5,16 @@
 .section {
   position: relative;
   padding: var(--section-pad) 0;
-  scroll-margin-top: var(--nav-height);
+  scroll-margin-top: -16px; /* the page's scroll padding already leaves room for the header, plus 16px */
+}
+
+/* sections further down skip their layout until the page has loaded, so the first screen
+   shows sooner on phones. src/scripts/sections.ts then draws them one by one */
+@media screen {
+  .js .section:not(.drawn) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1600px;
+  }
 }
 
 /* the strong rule at the top of each section draws itself in */

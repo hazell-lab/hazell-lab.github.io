@@ -37,7 +37,7 @@ function make(slug: string, category: Project['category'], stack: string[], extr
 }
 
 const list: Project[] = [
-  make('a', 'web', ['React', 'TypeScript'], { links: { demo: 'https://a', code: 'https://a' }, tests: { count: 10, tool: 'Vitest' } }),
+  make('a', 'web', ['React', 'TypeScript'], { links: { demo: 'https://a', code: 'https://a' }, tests: { count: 10, tool: 'Vitest', browser: 4 } }),
   make('b', 'web', ['HTML', 'CSS'], { links: { demo: 'https://b' } }),
   make('c', 'desktop', ['C#', 'WPF'], { links: { code: 'https://c' }, tests: { count: 5, tool: 'xUnit' } }),
   make('d', 'mobile', ['Flutter']),
@@ -106,8 +106,8 @@ describe('relatedProjects', () => {
 });
 
 describe('totals', () => {
-  it('adds up demos, repositories and tests per tool', () => {
-    expect(totals(list)).toEqual({ projects: 6, liveDemos: 2, openSource: 2, vitest: 10, dotnet: 5, checks: 3 });
+  it('adds up demos, repositories and every kind of test', () => {
+    expect(totals(list)).toEqual({ projects: 6, liveDemos: 2, openSource: 2, tests: 22, webTests: 17, desktopTests: 5 });
   });
 });
 

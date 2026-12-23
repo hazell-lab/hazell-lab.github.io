@@ -87,7 +87,7 @@ describe('profile', () => {
   });
 
   it('has a nav item for every home section and safe social links', () => {
-    expect(navigation.map((item) => item.id)).toEqual(['home', 'about', 'skills', 'projects', 'education', 'experience', 'contact']);
+    expect(navigation.map((item) => item.id)).toEqual(['home', 'about', 'projects', 'skills', 'education', 'experience', 'contact']);
     for (const social of socials) expect(social.href).toMatch(/^(https:\/\/|mailto:)/);
   });
 });

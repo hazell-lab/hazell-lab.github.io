@@ -8,8 +8,10 @@ import { initClock } from './clock';
 import { initCounters } from './counters';
 import { initPointer } from './pointer';
 import { initTextFill } from './textfill';
+import { initSections } from './sections';
 
 const parts: [string, () => void][] = [
+  ['sections', initSections],
   ['menu', initMenu],
   ['scroll', initScroll],
   ['intro', initIntro],

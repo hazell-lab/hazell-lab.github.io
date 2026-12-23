@@ -85,6 +85,8 @@ export interface Project {
   tests?: {
     count: number;
     tool: 'Vitest' | 'xUnit' | 'node:test' | 'Playwright' | 'custom checks';
+    /** browser tests on top of count, when the project has both kinds */
+    browser?: number;
   };
   role: string;
   type: string;

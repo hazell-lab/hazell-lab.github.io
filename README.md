@@ -18,8 +18,8 @@ My personal portfolio: an editorial, responsive site with light and dark themes 
 - **A page for every project**: nine case studies built from one data file, with overview, team role, features, a "How the front end works" section (checked against each project's source code), architecture, challenges and decisions, testing, screenshots and what I learned. A section only appears when there is real content for it.
 - **Live repository panel** (React island): project pages with a public repository show its last push, main language and a commit history link, read from the GitHub REST API. It starts as a plain link, shows a loading note, handles rate limits and errors, caches answers for 30 minutes and cancels the request if you leave.
 - **Screenshot gallery** (React island) on the native `<dialog>`: arrow buttons and keys, Esc or the backdrop to close, page scroll locked while open, focus back to the button that opened it.
-- **Stats band and "How I work"**: the totals under the hero (projects, tests, live demos, CGPA) are worked out from the project data and count up once when they scroll into view; screen readers, no JavaScript and reduced motion get the final numbers straight away. Four rising step cards show the process behind every project: plan, build, test, ship.
-- **Skills connected to projects**: front-end skills first, tools and supporting knowledge after. Each skill shows the numbers of the projects that use it, and a `site` tag where this portfolio itself uses it. No percentage bars.
+- **Stats band and "How I work"**: the totals under the hero (projects, tests, live demos, CGPA) are worked out from the project data (tests include unit and browser tests of every project) and count up once when they scroll into view; screen readers, no JavaScript and reduced motion get the final numbers straight away. Four rising step cards show the process behind every project: plan, build, test, ship.
+- **Skills connected to projects**: front-end skills first, tools and supporting knowledge after. Each skill shows the numbers of the projects that use it, and a `site` tag where this portfolio itself uses it. No percentage bars. On phones the list is shortened to the skills and links to the projects.
 - **Light and dark themes** (React island) that follow the system setting, can be switched by hand, are saved in localStorage and load without a flash.
 - **Contact form** (React island) sent through Web3Forms, with a spam honeypot, per-field errors linked to their fields, a sending state, a 15 second time limit, and a success message only when Web3Forms really accepted the message. Without JavaScript the same form posts to Web3Forms the normal way.
 - **Accessibility**: skip link, landmarks, one `h1` per page, alt text on every image, visible focus, keyboard friendly menu and dialog, and no motion when the system asks for reduced motion. Checked with axe on every page type in both themes.
@@ -72,7 +72,7 @@ src/data/*.ts  ──►  src/lib/*.ts (pure helpers)  ──►  src/components
   - `http.ts`: `fetchWithTimeout`, which combines a time limit with the caller's abort signal.
   - `github.ts`: validates the API answer before use, and caches it in sessionStorage.
   - `contact.ts`: posts to Web3Forms.
-- **`src/scripts/`** keeps the small vanilla parts that need no React: menu, scroll progress and active section, reveal on scroll, the stats count-up, and the clock. `main.ts` starts each one on its own.
+- **`src/scripts/`** keeps the small vanilla parts that need no React: menu, scroll progress and active section, reveal on scroll, the stats count-up, the clock, and drawing the sections further down once the page is idle (`sections.ts`). `main.ts` starts each one on its own.
 - **`src/pages/projects/[slug].astro`** builds one page per project with `getStaticPaths`, so adding a project to `projects.ts` adds its page, card, filter count, sitemap entry and links automatically.
 
 ## Folder structure
@@ -186,7 +186,7 @@ npm run test:e2e
 - The contact tests answer the form's request themselves (status 200, then status 500), so no real email is sent. Real delivery through Web3Forms can only be checked on the deployed site.
 - To use an installed browser instead of downloading Chromium, set `PW_CHANNEL=msedge` or `PW_CHANNEL=chrome`.
 
-Results on 23 December 2026: 94 unit and component tests passed; 101 end to end tests passed and 5 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
+Results on 23 December 2026: 94 unit and component tests passed; 109 end to end tests passed and 5 were skipped (tests that only apply to the other screen size); `astro check` reported 0 errors; ESLint reported 0 problems.
 
 ### Lighthouse
 

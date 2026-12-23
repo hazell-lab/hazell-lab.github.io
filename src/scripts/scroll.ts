@@ -2,9 +2,12 @@
 // the header state, the back to top button and the active menu link.
 import { byId, headerOffset, scrollBehavior } from './env';
 import { closeMenu } from './menu';
+import { drawAllSections } from './sections';
 
 /** scroll to an element below the header, and move keyboard focus there too */
 function scrollToTarget(target: HTMLElement, hash: string): void {
+  // the sections in between need their real height, or the jump lands in the wrong place
+  drawAllSections();
   const top = hash === '#home' || hash === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - headerOffset();
   window.scrollTo({ top, behavior: scrollBehavior() });
 

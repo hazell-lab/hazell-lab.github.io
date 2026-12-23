@@ -11,7 +11,7 @@ const cgpa = education[0]?.badge.value ?? '';
 
 const stats = [
   { value: String(sum.projects), label: 'Projects built', note: 'Web, Windows and mobile' },
-  { value: String(sum.vitest + sum.dotnet), label: 'Automated tests', note: `${sum.vitest} Vitest + ${sum.dotnet} .NET` },
+  { value: String(sum.tests), label: 'Automated tests', note: `${sum.webTests} web + ${sum.desktopTests} Windows` },
   { value: String(sum.liveDemos), label: 'Live demos', note: 'All on GitHub Pages' },
   { value: cgpa, label: 'Diploma CGPA', note: 'Software Engineering, GMI' },
 ];
