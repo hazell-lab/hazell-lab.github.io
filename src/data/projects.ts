@@ -166,7 +166,7 @@ tests/          Vitest tests for helpers, hooks and components`,
     summary:
       'A music listening app in plain JavaScript modules with no framework and no dependencies. It plays real 30-second Apple Music previews, with an artwork-led editorial design, a player you can see at all times, a queue you can drag to reorder, playlists, search across all of Apple Music, and offline loading. 109 unit tests and 37 browser tests run before every deploy.',
     lede:
-      'A music listening app written in plain HTML, CSS and JavaScript modules, with no framework and no dependencies. It plays real 30-second previews of 63 songs, loaded live from Apple Music, in a design set out like a magazine where covers sit as record sleeves.',
+      'A music listening app written in plain HTML, CSS and JavaScript modules, with no framework and no dependencies. It plays real 30-second previews from Apple Music, with 63 songs built in and the rest a search away, in a design set out like a magazine where covers sit as record sleeves.',
     figure: { value: '109', label: 'unit tests' },
     tests: { count: 109, tool: 'node:test' },
     role: 'Solo project: design, code, tests and script-drawn artwork',
