@@ -158,7 +158,7 @@ export const experienceAreas: ExperienceArea[] = [
   },
   {
     title: 'Automated testing',
-    text: 'Wrote 34 Vitest + React Testing Library tests for Streamix and 206 for HazStore with 82 Playwright browser tests, plus 125 unit tests for ClipNest and 103 for Kite, keeping core logic in separate, testable libraries.',
+    text: 'Wrote 52 Vitest + React Testing Library tests for Streamix and 206 for HazStore with 82 Playwright browser tests, plus 125 unit tests for ClipNest and 103 for Kite, keeping core logic in separate, testable libraries.',
     projects: ['streamix', 'hazstore', 'clipnest', 'kite'],
   },
   {
@@ -207,7 +207,7 @@ export const about = {
   ],
   /** quick facts, each one backed by a project or my results */
   proof: [
-    'Built 2 React + strict TypeScript apps covered by 240 Vitest and React Testing Library tests',
+    'Built 2 React + strict TypeScript apps covered by 258 Vitest and React Testing Library tests',
     'Built 3 web apps in plain JavaScript, with no framework or library',
     'Fetched live data from REST APIs (TMDB, Open-Meteo) with loading, error and stale-response handling',
     'Built keyboard-friendly drawers, modals and dialogs with focus that returns where it started',

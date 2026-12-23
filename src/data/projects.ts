@@ -1,7 +1,7 @@
 // every project on the site, in display order.
 // the home page cards, the filters, the project pages and the skill links all read from here.
 // every fact comes from the project's own readme, docs or source code, or from my resume.
-// test counts are the ones i ran myself, most recently on 8 december 2026.
+// test counts come from each project's latest passing run, on github or on my own computer.
 import type { Project } from '@/types/content';
 
 import streamixCover from '@/assets/images/projects/streamix.webp';
@@ -14,6 +14,7 @@ import hazfocusCover from '@/assets/images/projects/hazfocus.webp';
 import kiteCover from '@/assets/images/projects/kite.webp';
 import islandbarCover from '@/assets/images/projects/islandbar.webp';
 
+import streamixEpisodes from '@/assets/images/case/streamix-episodes.webp';
 import streamixSearch from '@/assets/images/case/streamix-search.webp';
 import streamixMovies from '@/assets/images/case/streamix-movies.webp';
 import streamixMobile from '@/assets/images/case/streamix-mobile.webp';
@@ -24,7 +25,7 @@ import clipnestWindow from '@/assets/images/case/clipnest-window.webp';
 import hazstoreProduct from '@/assets/images/case/hazstore-product.webp';
 import hazstoreOrders from '@/assets/images/case/hazstore-orders.webp';
 import hazstorePhone from '@/assets/images/case/hazstore-phone.webp';
-import hazcastDesktopDark from '@/assets/images/case/hazcast-desktop-dark.webp';
+import hazcastMalay from '@/assets/images/case/hazcast-malay-dark.webp';
 import hazcastPhone from '@/assets/images/case/hazcast-phone.webp';
 import hazfocusBoard from '@/assets/images/case/hazfocus-board.webp';
 import hazfocusPlan from '@/assets/images/case/hazfocus-plan.webp';
@@ -43,11 +44,11 @@ export const projects: Project[] = [
     category: 'web',
     featured: true,
     summary:
-      'A streaming-style UI on live TMDB data: debounced search with shareable URLs, genre filters and sorting stored in the URL, detail pages with cast and a focus-trapped trailer modal, and a My List synced across tabs. Written in strict TypeScript, code-split with React.lazy, and covered by 34 Vitest + React Testing Library tests.',
+      'A streaming-style UI on live TMDB data: a full-window player with its own controls, up to five viewer profiles, episode lists by season, and search, filters and sorting kept in the URL so any view can be shared. Written in strict TypeScript, code-split with React.lazy, and covered by 52 Vitest + React Testing Library tests.',
     lede:
       'A streaming-style interface built on real movie and TV data from the TMDB API. It started in JavaScript and I migrated it to strict TypeScript, then added a test suite that checks the app the way a user would use it.',
-    figure: { value: '34', label: 'automated tests' },
-    tests: { count: 34, tool: 'Vitest' },
+    figure: { value: '52', label: 'automated tests' },
+    tests: { count: 52, tool: 'Vitest' },
     role: 'Solo project: design, front-end code, tests and deployment',
     type: 'Front-end portfolio project with a live API',
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Axios', 'Vitest', 'TMDB API', 'GitHub Actions', 'GitHub Pages'],
@@ -58,26 +59,31 @@ export const projects: Project[] = [
     cover: {
       src: streamixCover,
       alt: 'Streamix home page with a trending title banner and rows of movies',
-      caption: 'Home page: a random trending title as the banner, then rows of real TMDB data.',
+      caption: 'Home page: trending titles as a slideshow, then rows of real TMDB data.',
     },
     overview: [
-      'Streamix lets you browse trending titles, watch trailers, search, filter movies and TV shows by genre, and keep a personal list that survives page refreshes. It does not host or stream any video: trailers are embedded from YouTube, and all titles, images and cast come from **The Movie Database (TMDB)**.',
+      'Streamix lets you browse trending titles, play trailers in a full-window player, look through a show season by season, search, filter by genre, and keep a personal list for each viewer. It does not host or stream any video: the player and the trailers use YouTube, and all titles, images and cast come from **The Movie Database (TMDB)**.',
     ],
     motivation: [
       'It is a front-end portfolio project, so the focus is on front-end work: a live API, loading, empty and error states on every screen, state kept in the URL, and code that a type checker and a test suite can protect.',
     ],
     features: [
+      { title: 'Player', text: 'A full-window player with its own play, skip, progress, volume and full-screen controls, plus keyboard shortcuts. It plays trailers through YouTube\'s player API, not full films.' },
+      { title: 'Profiles', text: 'A "Who\'s watching?" screen with up to five profiles, each with its own picture, My List, Continue Watching and Recently Viewed.' },
+      { title: 'Continue Watching', text: 'Remembers where you stopped in each trailer, picks up from there, and clears a title once you finish it.' },
+      { title: 'Episode lists', text: 'Pick a season on any TV show and see its episodes with pictures, dates and lengths. The season is kept in the URL, for example `/tv/1396?season=2`.' },
+      { title: 'Pick for me', text: 'Choose a mood and how much time you have, and get three well-rated movies.' },
       { title: 'Search', text: 'Debounced multi-search across movies and TV, loading skeletons, an empty state, error handling, "Load more", and shareable `?q=` URLs.' },
       { title: 'Movies and TV pages', text: 'Genre filtering and sorting stored in the URL, for example `/movies?genre=28&sort=vote_average.desc`, so a filtered view can be shared.' },
-      { title: 'Detail pages', text: 'Backdrop, rating, runtime or seasons, genres, cast, trailer, and similar and recommended titles.' },
-      { title: 'My List', text: 'Saved in localStorage and kept in sync across open browser tabs.' },
+      { title: 'Detail pages', text: 'Backdrop, rating, runtime or seasons, genres, cast, trailer, and similar and recommended titles. Every cast member links to an actor page with a biography and best-known titles.' },
+      { title: 'My List', text: 'Saved in localStorage for each profile and kept in sync across open browser tabs.' },
       { title: 'Trailer modal', text: 'Closes with the X button, a click outside or Esc, keeps keyboard focus inside while open, and returns focus to the button that opened it.' },
       { title: 'Accessibility', text: 'ARIA labels, visible focus states, Esc closes menus and dialogs, and animations switch off when the system asks for reduced motion.' },
       { title: 'Fast first load', text: 'Every page except Home is code-split with `React.lazy`, so it only downloads when you visit it.' },
     ],
     frontEnd: [
-      'Filters, sort order and the search query live in the URL (`?q=`, `?genre=`, `?sort=`), so the back button, refresh and shared links all keep the view.',
-      'Shared state sits in small Context providers (My List, Recently Viewed, Toast, Trailer) instead of being passed through every component.',
+      'Filters, sort order and the search query live in the URL (`?q=`, `?genre=`, `?sort=`), and so does the chosen season, so the back button, refresh and shared links all keep the view.',
+      'Shared state sits in small Context providers (profiles, My List, Recently Viewed, watch progress, toasts and the trailer) instead of being passed through every component.',
       'One generic `useFetch<T>` hook handles loading, error and data for every request, and ignores responses that arrive after the component has moved on.',
       'Every page except Home is loaded with `React.lazy`, and all API calls go through one typed service file.',
     ],
@@ -86,14 +92,14 @@ export const projects: Project[] = [
         'The app is split into components, pages, hooks, context providers and one service layer. Every TMDB request lives in `src/services/tmdb.ts`, which is also the only file that reads the API key. Components never call the API directly.',
       ],
       tree: `src/
-  components/   Navbar, Hero, MovieRow, MovieCard, TrailerModal, SearchBar, ...
-  context/      My List, Recently Viewed, Toast and Trailer providers
-  hooks/        useFetch, useDebounce, useLocalStorage, useDiscover, ...
-  pages/        Home, Movies, TVShows, Details, Search, MyList, NotFound
+  components/   Navbar, Hero, MovieRow, MovieCard, EpisodeList, TrailerModal, ...
+  context/      Profiles, My List, Recently Viewed, watch progress, ...
+  hooks/        useFetch, useDebounce, useLocalStorage, useYouTubePlayer, ...
+  pages/        Home, Movies, TVShows, Details, Watch, Profiles, Pick, ...
   services/     tmdb.ts, every request to the API
   types/        shared TMDB types: MediaItem, MediaDetails, ListItem, ...
   utils/        image urls, formatting, small pure functions
-tests/          Vitest tests for helpers, hooks and components`,
+tests/          Vitest tests for helpers, hooks, components and pages`,
       table: [
         { label: 'React 18 + Vite', value: 'UI and dev tooling' },
         { label: 'TypeScript, strict mode', value: 'Type checking; the build runs `tsc --noEmit` before `vite build`' },
@@ -126,21 +132,22 @@ tests/          Vitest tests for helpers, hooks and components`,
         'The tests find elements by role and accessible name, the way a user or screen reader would, rather than by CSS class. The TMDB service is mocked, so tests are fast, need no API key and give the same answer every day.',
       ],
       stats: [
-        { value: '34', label: 'tests across 8 files: helpers, hooks and components' },
+        { value: '52', label: 'tests across 12 files: helpers, hooks, components and pages' },
         { value: '3', label: 'bugs planted on purpose to check the suite' },
         { value: '3 / 3', label: 'planted bugs caught by failing tests' },
       ],
       notes: [
-        'The planted bugs were: the trailer modal ignoring Escape (1 test failed), adding to My List doing nothing (2 tests failed), and tabs no longer syncing My List (1 test failed).',
-        'I last ran the full suite on 8 December 2026: 34 passed.',
+        'The planted bugs, tried on an earlier version with 34 tests, were: the trailer modal ignoring Escape (1 test failed), adding to My List doing nothing (2 tests failed), and tabs no longer syncing My List (1 test failed).',
+        'The last run on GitHub was on 23 December 2026: all 52 tests passed.',
         'GitHub Actions runs lint, the type check, the tests and the build on every pull request, and on every push to `main` it runs them again before publishing the app to GitHub Pages.',
       ],
     },
     gallery: {
-      source: 'Captured from the live GitHub Pages demo on 8 December 2026.',
+      source: 'Captured from the live GitHub Pages demo on 23 December 2026.',
       images: [
+        { src: streamixEpisodes, alt: 'Streamix episode list for season 2 of Breaking Bad, with a picture, date and length for each episode', caption: 'Episodes by season: the chosen season is kept in the URL.', frame: 'wide' },
         { src: streamixSearch, alt: 'Streamix search results for the word dune, showing posters, ratings and years', caption: 'Search for "dune": results from movies and TV in one grid.', frame: 'wide' },
-        { src: streamixMobile, alt: 'Streamix home page on a phone, with a trending banner and a row of titles', caption: 'Home on a 390px wide phone.', frame: 'phone' },
+        { src: streamixMobile, alt: 'Streamix home page on a phone, with a trending banner, Play and More Info buttons and a row of titles', caption: 'Home on a 390px wide phone.', frame: 'phone' },
         { src: streamixMovies, alt: 'Streamix movies page filtered to science fiction and sorted by rating', caption: 'Movies sorted by rating, with the filter and sort kept in the URL.', frame: 'wide' },
       ],
     },
@@ -151,7 +158,7 @@ tests/          Vitest tests for helpers, hooks and components`,
       'Testing components and hooks through user behaviour, with mocked network calls and fake timers.',
       'Designing loading, empty and error states for every async view.',
     ],
-    next: ['Keyboard navigation inside the carousels', 'Infinite scroll instead of "Load more"', 'Actor pages'],
+    next: ['Keyboard navigation inside the carousels', 'Infinite scroll instead of "Load more"', 'Offline support'],
   },
 
   /* =========================
@@ -168,7 +175,7 @@ tests/          Vitest tests for helpers, hooks and components`,
     lede:
       'A music listening app written in plain HTML, CSS and JavaScript modules, with no framework and no dependencies. It plays real 30-second previews from Apple Music, with 63 songs built in and the rest a search away, in a design set out like a magazine where covers sit as record sleeves.',
     figure: { value: '109', label: 'unit tests' },
-    tests: { count: 109, tool: 'node:test' },
+    tests: { count: 109, tool: 'node:test', browser: 37 },
     role: 'Solo project: design, code, tests and script-drawn artwork',
     type: 'Static front-end portfolio project',
     stack: ['HTML', 'CSS', 'JavaScript', 'ES modules', 'iTunes Search API', 'Media Session API', 'localStorage', 'Service Worker', 'Node.js test runner', 'GitHub Actions'],
@@ -290,7 +297,7 @@ tests/              109 unit tests and 37 browser tests`,
     lede:
       'A demo technology shop that began as one HTML page and grew into a tested React app with its own server. Every price links to where it came from, and each product colour has its own coloured room.',
     figure: { value: '206', label: 'Vitest tests' },
-    tests: { count: 206, tool: 'Vitest' },
+    tests: { count: 206, tool: 'Vitest', browser: 82 },
     role: 'Solo project: design, front end, server, tests and deployment',
     type: 'React portfolio project with its own server',
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'Cloudflare Workers', 'D1 (SQLite)', 'WebAuthn passkeys', 'Service Worker', 'Vitest', 'React Testing Library', 'Playwright', 'axe-core', 'GitHub Actions', 'GitHub Pages'],
@@ -528,17 +535,18 @@ tests/              109 unit tests and 37 browser tests`,
     lede:
       'A weather dashboard built with HTML, CSS and vanilla JavaScript on the Open-Meteo API. Search any city and see its weather as an atmosphere rather than a grid of cards.',
     figure: { value: '39', label: 'unit tests' },
-    tests: { count: 39, tool: 'node:test' },
+    tests: { count: 39, tool: 'node:test', browser: 29 },
     role: 'Solo project: design, front-end code and tests',
     type: 'Front-end project with a live API',
     stack: ['HTML', 'CSS', 'JavaScript', 'Open-Meteo API', 'RainViewer', 'Leaflet', 'NWS API', 'MET Malaysia', 'Service Worker', 'SVG', 'node:test', 'Playwright', 'axe-core', 'GitHub Actions'],
     links: {
       demo: 'https://hazell-lab.github.io/Haz-Cast/',
       code: 'https://github.com/hazell-lab/Haz-Cast',
+      caseStudy: 'https://hazell-lab.github.io/Haz-Cast/case-study.html',
     },
     cover: {
       src: hazcastCover,
-      alt: 'HazCast weather dashboard for New York with a clear morning sky, a horizon line tracing the sun and the current temperature',
+      alt: 'HazCast weather dashboard for Kuala Lumpur on a rainy morning, with the current temperature, a heavy rain note and a horizon line tracing the sun',
     },
     overview: [
       'The top of the page is a sky that follows the real conditions and the time of day at that place, with a horizon line that shows where the sun is between sunrise and sunset. Under it are official alerts (US and Malaysia), the readings, rain for the next two hours, a 24-hour temperature curve, a radar map, a 7-day range chart, air quality and daylight.',
@@ -602,10 +610,10 @@ tests/              109 unit tests and 37 browser tests`,
       ],
     },
     gallery: {
-      source: 'Captured from the live GitHub Pages demo on 8 December 2026.',
+      source: 'Captured from the live GitHub Pages demo on 23 December 2026.',
       images: [
-        { src: hazcastDesktopDark, alt: 'HazCast in the dark theme showing New York with a clear sky, 6 degrees, the sun on the horizon line and the official alerts row', caption: 'Desktop, dark theme: the sky follows the live weather, and US places show official alerts.', frame: 'wide' },
-        { src: hazcastPhone, alt: 'HazCast on a phone in the light theme showing the current weather in New York with Share and Save place buttons', caption: 'The same view on a phone.', frame: 'phone' },
+        { src: hazcastMalay, alt: 'HazCast in the dark theme and in Bahasa Melayu, showing the MET Malaysia warnings row, the readings and rain for the next two hours in Kuala Lumpur', caption: 'Dark theme in Bahasa Melayu: official MET Malaysia warnings, the readings and rain for the next two hours.', frame: 'wide' },
+        { src: hazcastPhone, alt: 'HazCast on a phone showing rain showers in Kuala Lumpur, 25 degrees, with Share and Save place buttons', caption: 'Kuala Lumpur on a phone, with the rain note from the forecast.', frame: 'phone' },
       ],
     },
     learned: [
