@@ -66,7 +66,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'React Testing Library', projects: ['streamix', 'hazstore'], here: true },
       { name: 'Unit Testing', projects: ['streamix', 'wavemusic', 'hazstore', 'hazcast', 'clipnest', 'kite'], here: true },
       { name: 'Component Testing', projects: ['streamix', 'hazstore'], here: true },
-      { name: 'Playwright', projects: ['hazfocus', 'hazstore', 'hazcast'], here: true },
+      { name: 'Playwright', projects: ['streamix', 'hazfocus', 'hazstore', 'hazcast'], here: true },
       { name: 'ESLint', projects: ['streamix', 'hazstore'], here: true },
       { name: 'Accessibility', projects: allWeb, here: true },
       { name: 'Performance Optimization', projects: ['streamix', 'hazstore', 'hazcast'], here: true },
@@ -159,7 +159,7 @@ export const experienceAreas: ExperienceArea[] = [
   },
   {
     title: 'Automated testing',
-    text: 'Wrote 55 Vitest + React Testing Library tests for Streamix and 206 for HazStore with 82 Playwright browser tests, plus 125 unit tests for ClipNest and 103 for Kite, keeping core logic in separate, testable libraries.',
+    text: 'Wrote 55 Vitest + React Testing Library tests for Streamix and 206 for HazStore, with 23 and 82 Playwright browser tests, plus 125 unit tests for ClipNest and 103 for Kite, keeping core logic in separate, testable libraries.',
     projects: ['streamix', 'hazstore', 'clipnest', 'kite'],
   },
   {

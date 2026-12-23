@@ -45,14 +45,14 @@ export const projects: Project[] = [
     category: 'web',
     featured: true,
     summary:
-      'A streaming-style UI on live TMDB data: a full-window player with its own controls, up to five viewer profiles, episode lists by season, and search, filters and sorting kept in the URL so any view can be shared. Written in strict TypeScript, code-split with React.lazy, and covered by 55 Vitest + React Testing Library tests.',
+      'A streaming-style UI on live TMDB data: a full-window player with its own controls, up to five viewer profiles, episode lists by season, and search, filters and sorting kept in the URL so any view can be shared. Written in strict TypeScript, code-split with React.lazy, and covered by 55 Vitest + React Testing Library tests and 23 Playwright browser tests.',
     lede:
       'A streaming-style interface built on real movie and TV data from the TMDB API. It started in JavaScript and I migrated it to strict TypeScript, then added a test suite that checks the app the way a user would use it.',
-    figure: { value: '55', label: 'automated tests' },
-    tests: { count: 55, tool: 'Vitest' },
+    figure: { value: '55', label: 'Vitest tests' },
+    tests: { count: 55, tool: 'Vitest', browser: 23 },
     role: 'Solo project: design, front-end code, tests and deployment',
     type: 'Front-end portfolio project with a live API',
-    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Axios', 'Vitest', 'TMDB API', 'GitHub Actions', 'GitHub Pages'],
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'Axios', 'Vitest', 'Playwright', 'axe-core', 'TMDB API', 'GitHub Actions', 'GitHub Pages'],
     links: {
       demo: 'https://hazell-lab.github.io/Streamix/',
       code: 'https://github.com/hazell-lab/Streamix',
@@ -100,7 +100,8 @@ export const projects: Project[] = [
   services/     tmdb.ts, every request to the API
   types/        shared TMDB types: MediaItem, MediaDetails, ListItem, ...
   utils/        image urls, formatting, small pure functions
-tests/          Vitest tests for helpers, hooks, components and pages`,
+tests/          Vitest tests for helpers, hooks, components and pages
+e2e/            Playwright tests in a real browser`,
       table: [
         { label: 'React 18 + Vite', value: 'UI and dev tooling' },
         { label: 'TypeScript, strict mode', value: 'Type checking; the build runs `tsc --noEmit` before `vite build`' },
@@ -108,6 +109,7 @@ tests/          Vitest tests for helpers, hooks, components and pages`,
         { label: 'React Router 7', value: 'Routes, query strings, 404 page, lazy routes' },
         { label: 'Axios', value: 'HTTP client inside the service layer' },
         { label: 'Vitest + React Testing Library', value: 'Unit, hook and component tests' },
+        { label: 'Playwright + axe-core', value: 'Browser and accessibility tests' },
       ],
     },
     decisions: [
@@ -131,16 +133,18 @@ tests/          Vitest tests for helpers, hooks, components and pages`,
     testing: {
       intro: [
         'The tests find elements by role and accessible name, the way a user or screen reader would, rather than by CSS class. The TMDB service is mocked, so tests are fast, need no API key and give the same answer every day.',
+        '23 **Playwright** tests open the built app in a real browser, 17 of them on both a laptop and a phone screen. They check that every page opens, never scrolls sideways and passes an **axe-core** accessibility check, that short to very long banner titles stay clear of the menu on six screen sizes, and that the player, profiles, filters and search work.',
       ],
       stats: [
-        { value: '55', label: 'tests across 13 files: helpers, hooks, components, pages and the build' },
-        { value: '3', label: 'bugs planted on purpose to check the suite' },
-        { value: '3 / 3', label: 'planted bugs caught by failing tests' },
+        { value: '55', label: 'Vitest tests across 13 files: helpers, hooks, components, pages and the build' },
+        { value: '23', label: 'Playwright browser tests' },
+        { value: '3 / 3', label: 'planted bugs caught by failing Vitest tests' },
       ],
       notes: [
         'The planted bugs, tried on an earlier version with 34 tests, were: the trailer modal ignoring Escape (1 test failed), adding to My List doing nothing (2 tests failed), and tabs no longer syncing My List (1 test failed).',
-        'The last run on GitHub was on 23 December 2026: all 55 tests passed.',
-        'GitHub Actions runs lint, the type check, the tests and the build on every pull request, and on every push to `main` it runs them again before publishing the app to GitHub Pages.',
+        'The browser tests were checked by putting back an old bug, where long banner titles slid behind the menu: 5 of the 6 banner tests failed. They also found a new one, a three-line title almost touching the menu, which is now fixed.',
+        'The last run on GitHub was on 23 December 2026: all 55 Vitest tests and all 23 browser tests passed.',
+        'GitHub Actions runs lint, the type check, both sets of tests and the build on every pull request, and on every push to `main` it runs them again before publishing the app to GitHub Pages.',
       ],
     },
     gallery: {
@@ -158,6 +162,7 @@ tests/          Vitest tests for helpers, hooks, components and pages`,
       'Writing custom hooks and handling race conditions with cleanup flags.',
       'Sharing state with the Context API without passing props through every layer.',
       'Testing components and hooks through user behaviour, with mocked network calls and fake timers.',
+      'Testing layout in a real browser, because a simulated one never draws the page.',
       'Designing loading, empty and error states for every async view.',
     ],
     next: ['Keyboard navigation inside the carousels', 'Infinite scroll instead of "Load more"', 'Offline support'],
