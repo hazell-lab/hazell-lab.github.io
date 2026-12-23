@@ -163,11 +163,11 @@ tests/          Vitest tests for helpers, hooks and components`,
     category: 'web',
     featured: true,
     summary:
-      'A music listening app in plain JavaScript modules with no framework and no dependencies. It plays real 30-second Apple Music previews, with an artwork-led editorial design, a player you can see at all times, a queue you can drag to reorder, playlists, search across all of Apple Music, and offline loading. 100 unit tests and 35 browser tests run before every deploy.',
+      'A music listening app in plain JavaScript modules with no framework and no dependencies. It plays real 30-second Apple Music previews, with an artwork-led editorial design, a player you can see at all times, a queue you can drag to reorder, playlists, search across all of Apple Music, and offline loading. 109 unit tests and 37 browser tests run before every deploy.',
     lede:
       'A music listening app written in plain HTML, CSS and JavaScript modules, with no framework and no dependencies. It plays real 30-second previews of 63 songs, loaded live from Apple Music, in a design set out like a magazine where covers sit as record sleeves.',
-    figure: { value: '100', label: 'unit tests' },
-    tests: { count: 100, tool: 'node:test' },
+    figure: { value: '109', label: 'unit tests' },
+    tests: { count: 109, tool: 'node:test' },
     role: 'Solo project: design, code, tests and script-drawn artwork',
     type: 'Static front-end portfolio project',
     stack: ['HTML', 'CSS', 'JavaScript', 'ES modules', 'iTunes Search API', 'Media Session API', 'localStorage', 'Service Worker', 'Node.js test runner', 'GitHub Actions'],
@@ -221,7 +221,7 @@ js/library/         likes, follows, playlists, history
 js/search/          weighted, accent-insensitive search
 js/ui/, js/views/   player ui, track lists, dialogs, pages
 scripts/            dev server, build check, lint, cover art
-tests/              100 unit tests and 35 browser tests`,
+tests/              109 unit tests and 37 browser tests`,
     },
     decisions: [
       {
@@ -243,16 +243,16 @@ tests/              100 unit tests and 35 browser tests`,
     ],
     testing: {
       intro: [
-        "`npm test` runs 100 unit tests with Node's built-in test runner and no dependencies. A fake `<audio>` element, an in-memory storage and a seeded shuffle stand in for the browser.",
-        'A **browser smoke test** drives headless Chrome through 35 checks, from playing the chart and dragging a queue row to reloading offline. Apple is replaced by fixtures, so it needs no network, and I wrote it without adding any packages.',
+        "`npm test` runs 109 unit tests with Node's built-in test runner and no dependencies. A fake `<audio>` element, an in-memory storage and a seeded shuffle stand in for the browser.",
+        'A **browser smoke test** drives headless Chrome through 37 checks, from playing the chart and dragging a queue row to reloading offline. Apple is replaced by fixtures, so it needs no network, and I wrote it without adding any packages.',
       ],
       stats: [
-        { value: '100', label: 'unit tests' },
-        { value: '35', label: 'browser smoke tests' },
+        { value: '109', label: 'unit tests' },
+        { value: '37', label: 'browser smoke tests' },
         { value: '0', label: 'runtime or dev dependencies' },
       ],
       notes: [
-        'The last run on GitHub was on 23 December 2026: all 100 unit tests and all 35 browser tests passed.',
+        'The last run on GitHub was on 23 December 2026: all 109 unit tests and all 37 browser tests passed.',
         'GitHub Actions runs the lint, the tests, the build and the browser test, and only publishes to GitHub Pages after they all pass.',
         'Physical media keys and phone lock screens have not been tested.',
       ],
