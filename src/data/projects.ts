@@ -397,7 +397,7 @@ tests/              109 unit tests and 37 browser tests`,
       stats: [
         { value: '206', label: 'Vitest tests across 28 files' },
         { value: '82', label: 'Playwright tests' },
-        { value: '90%', label: 'of lines covered' },
+        { value: '85%', label: 'of lines covered' },
       ],
       notes: [
         'I last ran them on 23 December 2026: all 206 Vitest tests passed, and the Playwright tests had 149 passed and 6 skipped (tests that only apply to one screen size). The passkey tests use Chrome\'s virtual authenticator.',
